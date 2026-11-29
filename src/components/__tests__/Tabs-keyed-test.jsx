@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react';
+import { Profiler, StrictMode, useState } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   cleanup,
@@ -80,6 +80,33 @@ test('preserves the selected item when another tab is inserted or removed before
   );
   expect(screen.getByRole('tabpanel', { name: 'active' })).toBe(panel);
   expect(onSelect).not.toHaveBeenCalled();
+});
+
+test('does not commit again when an earlier unselected tab becomes disabled', () => {
+  const onRender = vi.fn();
+  const renderTabs = (disabled) => (
+    <Profiler id="tabs" onRender={onRender}>
+      <Tabs defaultKey="active">
+        <TabList>
+          <Tab itemKey="before" disabled={disabled}>
+            Before
+          </Tab>
+          <Tab itemKey="active">Active</Tab>
+        </TabList>
+        <TabPanel itemKey="before" />
+        <TabPanel itemKey="active" />
+      </Tabs>
+    </Profiler>
+  );
+
+  const { rerender } = render(renderTabs(false));
+  onRender.mockClear();
+  rerender(renderTabs(true));
+
+  expect(onRender).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(
+    'Active',
+  );
 });
 
 test('recovers from removal inside a wrapper and notifies once after the replacement is applied', async () => {

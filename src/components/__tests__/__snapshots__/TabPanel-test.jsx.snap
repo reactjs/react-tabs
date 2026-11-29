@@ -58,18 +58,6 @@ exports[`<TabPanel /> > should render when selected 1`] = `
 </div>
 `;
 
-exports[`<TabPanel /> > should support being selected 1`] = `
-<div
-  aria-labelledby="tabgroup-0"
-  class="react-tabs__tab-panel react-tabs__tab-panel--selected"
-  data-rttabpanel="0"
-  id="panelgroup-0"
-  role="tabpanel"
->
-  Hola
-</div>
-`;
-
 exports[`<TabPanel /> > should support being selected with custom class name 1`] = `
 <div
   aria-labelledby="tabgroup-0"

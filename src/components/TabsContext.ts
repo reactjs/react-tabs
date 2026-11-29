@@ -18,7 +18,7 @@ export function isTabKey(key: unknown): key is TabKey {
   );
 }
 
-export function getItemIdentity(id: string | undefined, itemKey: TabKey) {
+export function getItemIdentity(groupId: string | undefined, itemKey: TabKey) {
   if (!isTabKey(itemKey)) {
     throw new Error(
       'Tab and TabPanel require a nonempty string or finite numeric itemKey.',
@@ -26,8 +26,14 @@ export function getItemIdentity(id: string | undefined, itemKey: TabKey) {
   }
 
   const token = JSON.stringify(itemKey);
+  if (groupId === undefined) {
+    return { token, tabId: undefined, panelId: undefined };
+  }
+
+  const suffix = `${groupId}-${encodeURIComponent(token)}`;
   return {
     token,
-    id: id === undefined ? undefined : `${id}-${encodeURIComponent(token)}`,
+    tabId: `tab${suffix}`,
+    panelId: `panel${suffix}`,
   };
 }

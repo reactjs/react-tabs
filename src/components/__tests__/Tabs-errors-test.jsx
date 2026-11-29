@@ -1,11 +1,12 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { Tab, TabList, TabPanel, Tabs } from '../../index';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 test.each([
@@ -44,38 +45,46 @@ test.each([undefined, '', NaN, Infinity])(
   },
 );
 
-test('diagnoses duplicate and unmatched pairs and skips them during activation', async () => {
-  const report = vi.spyOn(console, 'error').mockImplementation(() => {});
-  const onSelect = vi.fn();
-  render(
-    <Tabs defaultKey="valid" onSelect={onSelect}>
-      <TabList>
-        <div>Extra content</div>
-        <Tab itemKey="duplicate">Duplicate A</Tab>
-        <Tab itemKey="duplicate">Duplicate B</Tab>
-        <Tab itemKey="missing">Unpaired</Tab>
-        <Tab itemKey="multi-panel">Multiple panels</Tab>
-        <Tab itemKey="valid">Valid tab</Tab>
-      </TabList>
-      <TabPanel itemKey="duplicate" />
-      <TabPanel itemKey="orphan" />
-      <TabPanel itemKey="multi-panel" />
-      <TabPanel itemKey="multi-panel" />
-      <TabPanel itemKey="valid" />
-    </Tabs>,
-  );
+test.each(['development', 'production'])(
+  'skips invalid pairs during activation in %s',
+  async (mode) => {
+    vi.stubEnv('NODE_ENV', mode);
+    const report = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onSelect = vi.fn();
+    render(
+      <Tabs defaultKey="valid" onSelect={onSelect}>
+        <TabList>
+          <div>Extra content</div>
+          <Tab itemKey="duplicate">Duplicate A</Tab>
+          <Tab itemKey="duplicate">Duplicate B</Tab>
+          <Tab itemKey="missing">Unpaired</Tab>
+          <Tab itemKey="multi-panel">Multiple panels</Tab>
+          <Tab itemKey="valid">Valid tab</Tab>
+        </TabList>
+        <TabPanel itemKey="duplicate" />
+        <TabPanel itemKey="orphan" />
+        <TabPanel itemKey="multi-panel" />
+        <TabPanel itemKey="multi-panel" />
+        <TabPanel itemKey="valid" />
+      </Tabs>,
+    );
 
-  expect(report.mock.calls).toEqual([
-    ['Duplicate Tab key "duplicate".'],
-    ['Tab key "missing" has no matching TabPanel.'],
-    ['TabPanel key "orphan" has no matching Tab.'],
-    ['Duplicate TabPanel key "multi-panel".'],
-  ]);
-  await userEvent.click(screen.getByRole('tab', { name: 'Duplicate A' }));
-  await userEvent.click(screen.getByRole('tab', { name: 'Unpaired' }));
-  await userEvent.click(screen.getByRole('tab', { name: 'Multiple panels' }));
-  expect(onSelect).not.toHaveBeenCalled();
-});
+    expect(report.mock.calls).toEqual(
+      mode === 'development'
+        ? [
+            ['Duplicate Tab key "duplicate".'],
+            ['Tab key "missing" has no matching TabPanel.'],
+            ['TabPanel key "orphan" has no matching Tab.'],
+            ['Duplicate TabPanel key "multi-panel".'],
+          ]
+        : [],
+    );
+    await userEvent.click(screen.getByRole('tab', { name: 'Duplicate A' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Unpaired' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Multiple panels' }));
+    expect(onSelect).not.toHaveBeenCalled();
+  },
+);
 
 test('diagnoses tabs outside a TabList and multiple owned lists', () => {
   const report = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -93,6 +102,33 @@ test('diagnoses tabs outside a TabList and multiple owned lists', () => {
   expect(report).toHaveBeenCalledWith(
     'Every Tab must be inside its group’s TabList.',
   );
+});
+
+test('rejects activation across two owned TabLists even when every tab has a panel', () => {
+  const report = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const onSelect = vi.fn();
+  render(
+    <Tabs defaultKey="first" onSelect={onSelect}>
+      <TabList>
+        <Tab itemKey="first">First</Tab>
+      </TabList>
+      <TabList>
+        <Tab itemKey="second">Second</Tab>
+      </TabList>
+      <TabPanel itemKey="first" />
+      <TabPanel itemKey="second" />
+    </Tabs>,
+  );
+
+  const second = screen.getByRole('tab', { name: 'Second' });
+  fireEvent.click(second);
+  fireEvent.keyDown(second, { key: 'Enter' });
+
+  expect(onSelect).not.toHaveBeenCalled();
+  expect(screen.queryByRole('tab', { selected: true })).toBeNull();
+  expect(report.mock.calls).toEqual([
+    ['Only one TabList is allowed in a Tabs group.'],
+  ]);
 });
 
 test('skips DOM entries whose keys cannot identify a tab', async () => {

@@ -60,11 +60,19 @@ describe('<TabPanel />', () => {
     expectToMatchSnapshot(<TabPanel itemKey={0} className="foobar" />);
   });
 
-  test('should support being selected', () => {
-    expectToMatchSnapshot(
+  test('applies the default classes when explicitly passed undefined', () => {
+    render(
       <TabsContext.Provider value={{ id: 'group', selectedKey: 0 }}>
-        <TabPanel itemKey={0}>Hola</TabPanel>
+        <TabPanel
+          itemKey={0}
+          className={undefined}
+          selectedClassName={undefined}
+        />
       </TabsContext.Provider>,
+    );
+    expect(screen.getByRole('tabpanel')).toHaveClass(
+      'react-tabs__tab-panel react-tabs__tab-panel--selected',
+      { exact: true },
     );
   });
 

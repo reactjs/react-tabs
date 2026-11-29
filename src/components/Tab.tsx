@@ -26,7 +26,7 @@ const Tab = (props: TabProps) => {
     ...defaultProps,
     ...props,
   };
-  const { id, token } = getItemIdentity(group?.id, itemKey);
+  const { tabId, panelId, token } = getItemIdentity(group?.id, itemKey);
   const selected = group?.selectedKey === itemKey;
   const tabbable = selected || group?.fallbackKey === itemKey;
 
@@ -38,10 +38,10 @@ const Tab = (props: TabProps) => {
         [group?.disabledTabClassName || disabledClassName]: disabled,
       })}
       role="tab"
-      id={id === undefined ? ownId : `tab${id}`}
+      id={tabId ?? ownId}
       aria-selected={selected ? 'true' : 'false'}
       aria-disabled={disabled ? 'true' : 'false'}
-      aria-controls={id === undefined ? undefined : `panel${id}`}
+      aria-controls={panelId}
       tabIndex={tabIndex ?? (tabbable ? 0 : undefined)}
       data-rttab={token}
     >

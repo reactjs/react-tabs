@@ -4,28 +4,19 @@ import type { TabPanelProps } from '../types.js';
 import { getItemIdentity, TabsContext } from './TabsContext.js';
 
 const DEFAULT_CLASS = 'react-tabs__tab-panel';
-const defaultProps = {
-  className: DEFAULT_CLASS,
-  forceRender: false,
-  selectedClassName: `${DEFAULT_CLASS}--selected`,
-};
 
-const TabPanel = (props: TabPanelProps) => {
+const TabPanel = ({
+  children,
+  className = DEFAULT_CLASS,
+  forceRender,
+  hidden,
+  id: ownId,
+  itemKey,
+  selectedClassName = `${DEFAULT_CLASS}--selected`,
+  ...attributes
+}: TabPanelProps) => {
   const group = useContext(TabsContext);
-  const {
-    children,
-    className,
-    forceRender,
-    hidden,
-    id: ownId,
-    itemKey,
-    selectedClassName,
-    ...attributes
-  } = {
-    ...defaultProps,
-    ...props,
-  };
-  const { id, token } = getItemIdentity(group?.id, itemKey);
+  const { tabId, panelId, token } = getItemIdentity(group?.id, itemKey);
   const selected = group?.selectedKey === itemKey;
 
   return (
@@ -36,8 +27,8 @@ const TabPanel = (props: TabPanelProps) => {
       })}
       role="tabpanel"
       hidden={!selected || hidden}
-      id={id === undefined ? ownId : `panel${id}`}
-      aria-labelledby={id === undefined ? undefined : `tab${id}`}
+      id={panelId ?? ownId}
+      aria-labelledby={tabId}
       data-rttabpanel={token}
     >
       {group?.forceRenderTabPanel || forceRender || selected ? children : null}

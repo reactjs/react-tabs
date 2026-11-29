@@ -8,7 +8,12 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
-import { findTabTarget, getTabCollection } from '../helpers/tabCollection.js';
+import {
+  getTabCollection,
+  getTabEntries,
+  getTabEventTarget,
+  getTabProblems,
+} from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
 import { isTabKey, TabsContext } from './TabsContext.js';
 
@@ -79,7 +84,7 @@ const Tabs = (props: TabsProps) => {
   const initialFocusPendingRef = useRef(defaultFocus);
   const lastFocusedTabRef = useRef<Element | null>(null);
   const pendingRecoveryRef = useRef<Recovery | undefined>(undefined);
-  const reportedProblemsRef = useRef(new Set<string>());
+  const reportedProblemsRef = useRef<Set<string> | undefined>(undefined);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const id = useId();
   const setRoot = useCallback(
@@ -139,16 +144,21 @@ const Tabs = (props: TabsProps) => {
     if (!root) return;
 
     const refresh = () => {
-      const { entries, problems } = getTabCollection(root);
+      const collection = getTabCollection(root);
+      const entries = getTabEntries(collection);
       if (process.env.NODE_ENV !== 'production') {
+        const problems = getTabProblems(collection);
         for (const problem of problems) {
+          if (reportedProblemsRef.current?.has(problem)) continue;
           // eslint-disable-next-line no-console
-          if (!reportedProblemsRef.current.has(problem)) console.error(problem);
+          console.error(problem);
         }
         reportedProblemsRef.current = problems;
       }
       const paired = entries.some(({ key }) => key === requestedKey);
-      const firstEnabled = entries.find(({ disabled }) => !disabled)?.key;
+      const firstEnabled = paired
+        ? undefined
+        : entries.find(({ disabled }) => !disabled)?.key;
       if (!isControlled && !paired && firstEnabled !== undefined) {
         pendingRecoveryRef.current = {
           key: firstEnabled,
@@ -212,7 +222,7 @@ const Tabs = (props: TabsProps) => {
     )
       return;
 
-    const { entries } = getTabCollection(root);
+    const entries = getTabEntries(getTabCollection(root));
     const selected = entries.find(({ key }) => key === selectedKey);
     if (!selected) return;
     if (initialFocus || explicitFocus) {
@@ -250,13 +260,8 @@ const Tabs = (props: TabsProps) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
 
-    const root = event.currentTarget;
-    const tab = findTabTarget(root, event.target);
-    if (!tab) return;
-
-    const { entries } = getTabCollection(root);
-    const target = entries.find(({ node }) => node === tab);
-    if (target && !target.disabled) select(target.key, event);
+    const target = getTabEventTarget(event.currentTarget, event.target);
+    if (target && !target.entry.disabled) select(target.entry.key, event);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -277,16 +282,13 @@ const Tabs = (props: TabsProps) => {
       return;
 
     const root = event.currentTarget;
-    const tab = findTabTarget(root, event.target);
-    if (!tab) return;
-
-    const { entries } = getTabCollection(root);
-    const target = entries.find(({ node }) => node === tab);
+    const target = getTabEventTarget(root, event.target);
     if (!target) return;
+    const { entry, entries } = target;
 
     event.preventDefault();
     if (activate) {
-      if (!target.disabled) select(target.key, event);
+      if (!entry.disabled) select(entry.key, event);
       return;
     }
 
@@ -304,7 +306,7 @@ const Tabs = (props: TabsProps) => {
       : direction === 'rtl';
     const step = movesForward !== rtl ? 1 : -1;
     const start = entries.findIndex((entry) => entry.key === selectedKey);
-    const origin = start === -1 ? entries.indexOf(target) : start;
+    const origin = start === -1 ? entries.indexOf(entry) : start;
     for (let distance = 1; distance <= entries.length; distance++) {
       const next =
         entries[(origin + step * distance + entries.length) % entries.length];
