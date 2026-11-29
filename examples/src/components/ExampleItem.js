@@ -1,5 +1,4 @@
 import { Component } from 'react';
-import T from 'prop-types';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs'; // eslint-disable-line
 import { LiveProvider, LiveEditor, LivePreview, LiveError } from 'react-live';
 import classNames from 'clsx';
@@ -11,12 +10,6 @@ export default class ExampleItem extends Component {
   state = {
     editorOpen: false,
   };
-
-  toggleCheckbox({ target: { name, checked } }) {
-    this.setState({
-      [name]: checked,
-    });
-  }
 
   handleEditSourceChange = () => {
     this.setState({
@@ -74,9 +67,3 @@ export default class ExampleItem extends Component {
     );
   }
 }
-
-ExampleItem.propTypes = {
-  label: T.string.isRequired,
-  hint: T.string.isRequired,
-  code: T.string.isRequired,
-};

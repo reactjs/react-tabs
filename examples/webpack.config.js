@@ -63,22 +63,14 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.jsx?$/,
+        test: /\.[jt]sx?$/,
         exclude: [/node_modules/],
         use: [
           {
             loader: 'babel-loader',
             options: {
               babelrc: false,
-              extends: path.join(libraryDirectory, '.babelrc.js'),
-              plugins: isDev
-                ? []
-                : [
-                    [
-                      'transform-react-remove-prop-types',
-                      { removeImport: true },
-                    ],
-                  ],
+              extends: path.join(__dirname, '.babelrc.js'),
             },
           },
         ],
@@ -104,7 +96,8 @@ module.exports = {
     ],
   },
   resolve: {
-    extensions: ['.js', '.jsx', '.json', '.wasm'],
+    extensions: ['.js', '.jsx', '.ts', '.tsx', '.json', '.wasm'],
+    extensionAlias: { '.js': ['.js', '.ts', '.tsx'] },
     alias: {
       'react-tabs$': path.join(libraryDirectory, 'src/index'),
     },
