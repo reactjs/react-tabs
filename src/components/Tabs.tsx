@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
 } from 'react';
 import { findTabTarget, getTabCollection } from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
@@ -47,6 +48,8 @@ const Tabs = (props: TabsProps) => {
     environment,
     focusTabOnClick = true,
     forceRenderTabPanel,
+    onClick,
+    onKeyDown,
     onSelect,
     selectedKey: controlledKey,
     selectedTabClassName,
@@ -84,7 +87,8 @@ const Tabs = (props: TabsProps) => {
   const [focusRequest, setFocusRequest] = useState<{ key: TabKey }>();
   const handledFocusRequestRef = useRef(focusRequest);
   const previousSelectionRef = useRef<TabKey | undefined>(undefined);
-  const checkedInitialFocusRef = useRef(false);
+  const initialFocusPendingRef = useRef(defaultFocus);
+  const lastFocusedTabRef = useRef<Element | null>(null);
   const pendingRecoveryRef = useRef<Recovery | undefined>(undefined);
   const reportedProblemsRef = useRef(new Set<string>());
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -101,6 +105,45 @@ const Tabs = (props: TabsProps) => {
   const missing = availability?.key === requestedKey && !availability.paired;
   const selectedKey = missing ? undefined : requestedKey;
   const fallbackKey = missing ? availability.firstEnabled : undefined;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const document = root.ownerDocument;
+
+    function trackFocus(event: FocusEvent) {
+      const target = event.target as Element | null;
+      lastFocusedTabRef.current =
+        target?.nodeType === 1 &&
+        target.matches('li[data-rttab]') &&
+        target.closest('[data-rttabs]') === root
+          ? target
+          : null;
+      initialFocusPendingRef.current = false;
+    }
+
+    const trackBlur = (event: FocusEvent) => {
+      const tab = lastFocusedTabRef.current;
+      if (!tab || event.target !== tab) return;
+      // Some browsers blur before detaching a focused node.
+      queueMicrotask(() => {
+        if (
+          lastFocusedTabRef.current === tab &&
+          root.contains(tab) &&
+          document.activeElement !== tab
+        ) {
+          lastFocusedTabRef.current = null;
+        }
+      });
+    };
+
+    document.addEventListener('focusin', trackFocus, true);
+    document.addEventListener('focusout', trackBlur, true);
+    return () => {
+      document.removeEventListener('focusin', trackFocus, true);
+      document.removeEventListener('focusout', trackBlur, true);
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -167,8 +210,7 @@ const Tabs = (props: TabsProps) => {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const initialFocus = !checkedInitialFocusRef.current && defaultFocus;
-    checkedInitialFocusRef.current = true;
+    const initialFocus = initialFocusPendingRef.current;
     const explicitFocus =
       focusRequest !== handledFocusRequestRef.current &&
       focusRequest?.key === selectedKey;
@@ -183,19 +225,28 @@ const Tabs = (props: TabsProps) => {
 
     const { entries } = getTabCollection(root);
     const selected = entries.find(({ key }) => key === selectedKey);
+    if (!selected) return;
     if (initialFocus || explicitFocus) {
-      selected?.node.focus();
+      initialFocusPendingRef.current = false;
+      selected.node.focus();
     } else {
       // Reading activeElement may fail in a detached or cross-origin frame.
-      let active: Element | null;
+      let hadTabFocus: boolean;
       try {
-        active = (environment?.document ?? root.ownerDocument).activeElement;
+        const document = environment?.document ?? root.ownerDocument;
+        const active = document.activeElement;
+        const lastFocusedTab = lastFocusedTabRef.current;
+        hadTabFocus =
+          entries.some(({ node }) => node === active) ||
+          (lastFocusedTab !== null &&
+            !root.contains(lastFocusedTab) &&
+            (active === document.body || active === null));
       } catch {
         return;
       }
-      if (entries.some(({ node }) => node === active)) selected?.node.focus();
+      if (hadTabFocus) selected.node.focus();
     }
-  }, [defaultFocus, environment, focusRequest, selectedKey]);
+  }, [availability, environment, focusRequest, selectedKey]);
 
   function select(key: TabKey, event: TabEvent) {
     if (onSelect?.(key, requestedKey, event) === false) return;
@@ -206,14 +257,21 @@ const Tabs = (props: TabsProps) => {
     }
   }
 
-  function handleClick(event: TabEvent) {
+  function handleClick(event: MouseEvent<HTMLDivElement>) {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+
     const { entries } = getTabCollection(event.currentTarget);
     const target = findTabTarget(entries, event.target);
     if (target && !target.disabled) select(target.key, event);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const { entries } = getTabCollection(event.currentTarget);
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+
+    const root = event.currentTarget;
+    const { entries } = getTabCollection(root);
     const target = findTabTarget(entries, event.target);
     if (!target) return;
     const key = keyCodes[event.keyCode] ?? (event.code || event.key);
@@ -241,7 +299,11 @@ const Tabs = (props: TabsProps) => {
 
     event.preventDefault();
     const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
-    const step = movesForward !== (direction === 'rtl') ? 1 : -1;
+    const rtl = horizontal
+      ? (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
+          root.dir) === 'rtl'
+      : direction === 'rtl';
+    const step = movesForward !== rtl ? 1 : -1;
     const start = entries.findIndex((entry) => entry.key === selectedKey);
     const origin = start === -1 ? entries.indexOf(target) : start;
     for (let distance = 1; distance <= entries.length; distance++) {

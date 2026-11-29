@@ -146,6 +146,7 @@ test('waits for an enabled replacement after removal leaves only disabled tabs',
     );
   }
   const { rerender } = render(renderTabs(true, true));
+  screen.getByRole('tab', { name: 'Active' }).focus();
 
   rerender(renderTabs(false, true));
   expect(screen.queryByRole('tab', { selected: true })).not.toBeInTheDocument();
@@ -156,6 +157,48 @@ test('waits for an enabled replacement after removal leaves only disabled tabs',
     expect(onSelect).toHaveBeenCalledWith(0, 'active', undefined),
   );
   expect(onSelect).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole('tab', { name: 'Replacement' })).toHaveFocus();
+});
+
+test('restores keyboard focus to the selected replacement after removal', () => {
+  const { rerender } = render(group(['active', 'first', 'second']));
+  screen.getByRole('tab', { name: 'active' }).focus();
+
+  rerender(group(['first', 'second']));
+
+  expect(
+    screen.getByRole('tab', { name: 'first', selected: true }),
+  ).toHaveFocus();
+});
+
+test('applies defaultFocus to the replacement when the default key is missing', () => {
+  render(
+    group(['first', 'second'], { defaultKey: 'missing', defaultFocus: true }),
+  );
+
+  expect(
+    screen.getByRole('tab', { name: 'first', selected: true }),
+  ).toHaveFocus();
+});
+
+test('leaves focus outside when tabs appear after the user has moved on', () => {
+  const props = { defaultKey: 'first', defaultFocus: true };
+  const renderTabs = (keys) => (
+    <>
+      <input aria-label="Outside" />
+      {group(keys, props)}
+    </>
+  );
+  const { rerender } = render(renderTabs([]));
+  const outside = screen.getByRole('textbox', { name: 'Outside' });
+  outside.focus();
+
+  rerender(renderTabs(['first']));
+
+  expect(
+    screen.getByRole('tab', { name: 'first', selected: true }),
+  ).toBeVisible();
+  expect(outside).toHaveFocus();
 });
 
 test('keeps a controlled group unselected when its key disappears but leaves a keyboard entry point', async () => {

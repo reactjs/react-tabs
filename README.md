@@ -90,6 +90,8 @@ Each group uses one `TabList`. Every `Tab` in the list needs a `TabPanel` with t
 
 If you specify additional props on the `<Tabs />` component they will be forwarded to the rendered `<div />`.
 
+`onClick` and `onKeyDown` run before the built-in tab handlers. Call `event.preventDefault()` to skip the built-in handling for that event.
+
 #### className: `string | Array<string> | { [string]: boolean }`
 
 > default: `"react-tabs"`
@@ -108,11 +110,9 @@ If set to `true` the tabs will be focused on initial render. This allows immedia
 
 Required in uncontrolled mode. Use the key of the tab to select on the initial render. Set either `defaultKey` or `selectedKey` for each group.
 
-#### direction: `string`
+#### direction: `"ltr" | "rtl"`
 
-> default: `"ltr"`
-
-Provide the direction of the component, can be either rtl or ltr.
+Sets the tab group's HTML direction when the `dir` prop is omitted. When both props are omitted, the group inherits its direction from the page. Left and right arrow navigation follows the group's rendered direction, including changes made through CSS.
 
 #### disabledTabClassName: `string`
 

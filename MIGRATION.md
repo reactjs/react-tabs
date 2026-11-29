@@ -103,6 +103,16 @@ In v6, removing a tab could shift the selection to another item at the same inde
 
 Check that the event exists before reading it in `onSelect`. Returning `false` still cancels mouse and keyboard selections. The callback reports an automatic replacement after it has already been selected.
 
+### Match horizontal arrow navigation to the tab group's direction
+
+**What changed**
+
+In v6, left and right arrow keys used the `direction` prop and defaulted to LTR, even when the tab group displayed right-to-left. In v7, the keys follow the group's rendered direction, which can come from HTML or CSS. A group that inherits RTL from the page now also uses RTL arrow navigation.
+
+**How to migrate**
+
+If horizontal navigation should follow the page, let the group inherit its direction. If the group should stay left-to-right on an RTL page, set `dir="ltr"` on `<Tabs>` and make sure any CSS `direction` rule on the group also uses `ltr`.
+
 ### Pass a number for the HTML `tabindex` attribute
 
 **What changed**

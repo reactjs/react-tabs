@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import React from 'react';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import Tab from '../Tab';
@@ -117,6 +123,38 @@ describe('<Tabs />', () => {
     test('should accept className', () => {
       expectToMatchSnapshot(createTabs({ className: 'foobar' }));
     });
+
+    test.each([
+      ['onClick', () => fireEvent.click(screen.getByTestId('tab2'))],
+      [
+        'onKeyDown',
+        () =>
+          fireEvent.keyDown(screen.getByTestId('tab1'), { key: 'ArrowRight' }),
+      ],
+    ])(
+      'calls %s before selecting and respects preventDefault',
+      (prop, dispatch) => {
+        const handler = vi.fn().mockImplementationOnce((event) => {
+          event.preventDefault();
+        });
+        const onSelect = vi.fn();
+        render(createTabs({ [prop]: handler, onSelect }));
+
+        dispatch();
+
+        expect(handler).toHaveBeenCalledOnce();
+        expect(onSelect).not.toHaveBeenCalled();
+        assertTabSelected(1);
+
+        handler.mockClear();
+        dispatch();
+
+        expect(handler).toHaveBeenCalledOnce();
+        expect(handler).toHaveBeenCalledBefore(onSelect);
+        expect(onSelect).toHaveBeenCalledWith(1, 0, handler.mock.calls[0][0]);
+        assertTabSelected(2);
+      },
+    );
 
     test('should call domRef with the root on mount and null on unmount', () => {
       const domRef = vi.fn();
@@ -322,23 +360,29 @@ describe('<Tabs />', () => {
         },
       );
 
-      test('should update selectedKey when arrow left key pressed (RTL)', async () => {
-        render(createTabs({ direction: 'rtl' }));
-        const element = screen.getByTestId('tab1');
-        await userEvent.click(element);
-        await userEvent.type(element, '[ArrowLeft]');
+      test.each([
+        ['the direction prop', { direction: 'rtl' }, undefined],
+        ['the HTML dir prop', { dir: 'rtl', direction: 'ltr' }, undefined],
+        ['an inherited dir attribute', {}, 'rtl'],
+        ['inherited CSS direction', {}, undefined, { direction: 'rtl' }],
+      ])(
+        'reverses horizontal navigation with RTL from %s',
+        (_, props, dir, style) => {
+          render(
+            <div dir={dir} style={style}>
+              {/* Happy DOM does not apply HTML direction attributes to computed style. */}
+              <style>{'[dir="rtl"] { direction: rtl; }'}</style>
+              {createTabs(props)}
+            </div>,
+          );
 
-        assertTabSelected(2);
-      });
+          fireEvent.keyDown(screen.getByTestId('tab1'), { key: 'ArrowLeft' });
+          assertTabSelected(2);
 
-      test('should update selectedKey when arrow right key pressed (RTL)', async () => {
-        render(createTabs({ direction: 'rtl' }));
-        const element = screen.getByTestId('tab2');
-        await userEvent.click(element);
-        await userEvent.type(element, '[ArrowRight]');
-
-        assertTabSelected(1);
-      });
+          fireEvent.keyDown(screen.getByTestId('tab2'), { key: 'ArrowRight' });
+          assertTabSelected(1);
+        },
+      );
 
       test('should not change selectedKey when arrow left key pressed on a disabled tab', async () => {
         render(createTabs());
