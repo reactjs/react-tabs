@@ -59,7 +59,7 @@ In frameworks with React Server Components, such as the Next.js App Router, you 
 
 ## Basic Example
 
-`react-tabs` ships as native ESM. Import components from `react-tabs` and stylesheets from `react-tabs/style/`. See the [migration guide](MIGRATION.md#switch-to-the-esm-package-entry-point) for CommonJS consumers.
+`react-tabs` ships as native ESM. Import components from `react-tabs` and stylesheets from `react-tabs/style/`. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#switch-to-the-esm-package-entry-point) for CommonJS consumers.
 
 ```js
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
@@ -242,7 +242,7 @@ Overrides the tab's position in the keyboard tab order. Use `tabIndex={0}` to in
 
 If you specify additional props on the `<TabPanel />` component they will be forwarded to the rendered `<div />`.
 
-Inactive panels get the HTML `hidden` attribute and are hidden without the default stylesheet. See the [migration guide](MIGRATION.md#account-for-hidden-panels-in-exit-animations) if you animate panels when they become inactive.
+Inactive panels get the HTML `hidden` attribute and are hidden without the default stylesheet. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#account-for-hidden-panels-in-exit-animations) if you animate panels when they become inactive.
 
 #### itemKey: `TabKey`
 
