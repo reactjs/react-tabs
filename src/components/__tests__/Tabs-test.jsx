@@ -243,6 +243,16 @@ describe('<Tabs />', () => {
         assertTabSelected(2);
       });
 
+      test('uses the logical key when it differs from the physical key', () => {
+        render(createTabs());
+        fireEvent.keyDown(screen.getByTestId('tab1'), {
+          key: 'ArrowRight',
+          code: 'KeyL',
+        });
+
+        assertTabSelected(2);
+      });
+
       test('should overflow when arrow right key pressed and no right tab available', async () => {
         render(createTabs());
         const element = screen.getByTestId('tab3');

@@ -71,14 +71,6 @@ module.exports = {
             options: {
               babelrc: false,
               extends: path.join(__dirname, '.babelrc.js'),
-              plugins: isDev
-                ? []
-                : [
-                    [
-                      'transform-react-remove-prop-types',
-                      { removeImport: true },
-                    ],
-                  ],
             },
           },
         ],

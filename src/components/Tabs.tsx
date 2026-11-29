@@ -12,17 +12,6 @@ import { findTabTarget, getTabCollection } from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
 import { isTabKey, TabsContext } from './TabsContext.js';
 
-const keyCodes: Record<number, string> = {
-  13: 'Enter',
-  32: 'Space',
-  35: 'End',
-  36: 'Home',
-  37: 'ArrowLeft',
-  38: 'ArrowUp',
-  39: 'ArrowRight',
-  40: 'ArrowDown',
-};
-
 interface Availability {
   key: TabKey;
   paired: boolean;
@@ -274,8 +263,8 @@ const Tabs = (props: TabsProps) => {
     const { entries } = getTabCollection(root);
     const target = findTabTarget(entries, event.target);
     if (!target) return;
-    const key = keyCodes[event.keyCode] ?? (event.code || event.key);
-    if (key === 'Enter' || key === 'Space' || key === ' ') {
+    const { key } = event;
+    if (key === 'Enter' || key === ' ') {
       event.preventDefault();
       if (!target.disabled) select(target.key, event);
       return;

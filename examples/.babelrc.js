@@ -31,11 +31,6 @@ const options = {
     ['@babel/react', { runtime: 'automatic' }],
     '@babel/typescript',
   ],
-  plugins: [],
 };
-
-if (env !== 'test') {
-  options.plugins.push(['transform-react-remove-prop-types', { mode: 'wrap' }]);
-}
 
 module.exports = options;

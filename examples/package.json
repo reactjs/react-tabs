@@ -8,7 +8,6 @@
   "dependencies": {
     "clsx": "^2.0.0",
     "prism-react-renderer": "2.4.1",
-    "prop-types": "^15.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-live": "4.1.8",
@@ -20,7 +19,6 @@
     "@babel/preset-react": "7.29.7",
     "@babel/preset-typescript": "7.29.7",
     "babel-loader": "10.1.1",
-    "babel-plugin-transform-react-remove-prop-types": "0.4.24",
     "cross-env": "10.1.0",
     "css-loader": "7.1.5",
     "css-minimizer-webpack-plugin": "8.0.0",
