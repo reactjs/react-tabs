@@ -55,6 +55,8 @@ Use the latest patch of Node.js **22.x**, **24.x**, or **26.x**. These are the s
 
 Load the package with `import`. CommonJS servers can use `require('react-tabs')` on Node.js 22.12 and later, which can load [synchronous ES modules](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require).
 
+In frameworks with React Server Components, such as the Next.js App Router, you can import `react-tabs` from a Server Component. Define event handlers such as `onSelect` in a Client Component that renders the tabs.
+
 ## Basic Example
 
 `react-tabs` ships as native ESM. Import components from `react-tabs` and stylesheets from `react-tabs/style/`. See the [migration guide](MIGRATION.md#switch-to-the-esm-package-entry-point) for CommonJS consumers.

@@ -250,8 +250,12 @@ const Tabs = (props: TabsProps) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
 
-    const { entries } = getTabCollection(event.currentTarget);
-    const target = findTabTarget(entries, event.target);
+    const root = event.currentTarget;
+    const tab = findTabTarget(root, event.target);
+    if (!tab) return;
+
+    const { entries } = getTabCollection(root);
+    const target = entries.find(({ node }) => node === tab);
     if (target && !target.disabled) select(target.key, event);
   }
 
@@ -259,34 +263,40 @@ const Tabs = (props: TabsProps) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
 
-    const root = event.currentTarget;
-    const { entries } = getTabCollection(root);
-    const target = findTabTarget(entries, event.target);
-    if (!target) return;
     const { key } = event;
-    if (key === 'Enter' || key === ' ') {
-      event.preventDefault();
+    const activate = key === 'Enter' || key === ' ';
+    const jump = key === 'Home' || key === 'End';
+    const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
+    const vertical = key === 'ArrowUp' || key === 'ArrowDown';
+    if (
+      !activate &&
+      !jump &&
+      !(horizontal && !disableLeftRightKeys) &&
+      !(vertical && !disableUpDownKeys)
+    )
+      return;
+
+    const root = event.currentTarget;
+    const tab = findTabTarget(root, event.target);
+    if (!tab) return;
+
+    const { entries } = getTabCollection(root);
+    const target = entries.find(({ node }) => node === tab);
+    if (!target) return;
+
+    event.preventDefault();
+    if (activate) {
       if (!target.disabled) select(target.key, event);
       return;
     }
 
-    if (key === 'Home' || key === 'End') {
-      event.preventDefault();
+    if (jump) {
       const enabled = key === 'Home' ? entries : entries.reverse();
       const next = enabled.find(({ disabled }) => !disabled);
       if (next) select(next.key, event);
       return;
     }
 
-    const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
-    const vertical = key === 'ArrowUp' || key === 'ArrowDown';
-    if (
-      !(horizontal && !disableLeftRightKeys) &&
-      !(vertical && !disableUpDownKeys)
-    )
-      return;
-
-    event.preventDefault();
     const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
     const rtl = horizontal
       ? (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??

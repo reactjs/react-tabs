@@ -85,9 +85,9 @@ export function getTabCollection(root: HTMLDivElement) {
   return { entries, problems };
 }
 
-export function findTabTarget(entries: TabEntry[], target: EventTarget) {
+export function findTabTarget(root: HTMLDivElement, target: EventTarget) {
   const node = target as Node;
   const element = node.nodeType === 1 ? (node as Element) : node.parentElement;
   const tab = element?.closest('[data-rttab]');
-  return entries.find((entry) => entry.node === tab);
+  if (tab?.closest('[data-rttabs]') === root) return tab;
 }

@@ -33,7 +33,8 @@
   },
   "files": [
     "esm",
-    "style"
+    "style",
+    "MIGRATION.md"
   ],
   "homepage": "https://github.com/reactjs/react-tabs",
   "keywords": [

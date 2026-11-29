@@ -169,6 +169,27 @@ describe('<Tabs />', () => {
   });
 
   describe('interaction', () => {
+    test('skips collection queries for panel events and unused tab keys', () => {
+      const onClick = vi.fn();
+      const onKeyDown = vi.fn();
+      const { container } = render(
+        createTabs({ onClick, onKeyDown, disableUpDownKeys: true }),
+      );
+      const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
+      const panel = screen.getByTestId('panel1');
+      const tab = screen.getByTestId('tab1');
+
+      fireEvent.click(panel);
+      fireEvent.keyDown(panel, { key: 'ArrowRight' });
+      fireEvent.keyDown(tab, { key: 'a' });
+      fireEvent.keyDown(tab, { key: 'ArrowDown' });
+
+      expect(query).not.toHaveBeenCalled();
+      expect(onClick).toHaveBeenCalledOnce();
+      expect(onKeyDown).toHaveBeenCalledTimes(3);
+      assertTabSelected(1);
+    });
+
     describe('mouse', () => {
       test('should update selectedKey when clicked', async () => {
         render(createTabs());
