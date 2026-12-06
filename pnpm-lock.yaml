@@ -247,8 +247,8 @@ importers:
         specifier: 4.18.1
         version: 4.18.1(@typescript-eslint/utils@8.74.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)
       eslint-plugin-jsx-a11y-x:
-        specifier: 0.2.0
-        version: 0.2.0(eslint@10.16.0(supports-color@8.1.1))
+        specifier: 0.2.1
+        version: 0.2.1(eslint@10.16.0(supports-color@8.1.1))
       eslint-plugin-prettier:
         specifier: 5.5.7
         version: 5.5.7(eslint-config-prettier@10.1.9(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.1)
@@ -2464,8 +2464,8 @@ packages:
       eslint-import-resolver-node:
         optional: true
 
-  eslint-plugin-jsx-a11y-x@0.2.0:
-    resolution: {integrity: sha512-O/VpKt2G38VCMlBgGCH8eJGWXM05z892zGKeuPfPATMPLDZOWeVtKS8SBt98ElaeFRKcJEv2bELub+Llo3m9zw==}
+  eslint-plugin-jsx-a11y-x@0.2.1:
+    resolution: {integrity: sha512-BEYPTnldFy53uuEMVoaHlWou9BvC9ygFcFw3TXC5/0gFkXjNBvGW0R2KL89FoeUEo0I3nLK07fBoux73dKjAgg==}
     engines: {node: ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -3204,10 +3204,6 @@ packages:
     engines: {node: '>= 12.13.0'}
     peerDependencies:
       webpack: ^5.0.0
-
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
 
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
@@ -6709,7 +6705,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-jsx-a11y-x@0.2.0(eslint@10.16.0(supports-color@8.1.1)):
+  eslint-plugin-jsx-a11y-x@0.2.1(eslint@10.16.0(supports-color@8.1.1)):
     dependencies:
       aria-query: 5.3.2
       axe-core: 4.14.1
@@ -6718,7 +6714,7 @@ snapshots:
       eslint: 10.16.0(supports-color@8.1.1)
       jsx-ast-utils-x: 0.1.0
       language-tags: 1.0.9
-      minimatch: 10.2.6
+      picomatch: 4.0.7
 
   eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.9(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.1):
     dependencies:
@@ -7502,10 +7498,6 @@ snapshots:
       schema-utils: 4.8.5(webpack@5.113.0)
       tapable: 2.3.4
       webpack: 5.113.0(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)(webpack-cli@7.3.1)
-
-  minimatch@10.2.6:
-    dependencies:
-      brace-expansion: 5.1.0
 
   minimatch@11.0.9:
     dependencies:
