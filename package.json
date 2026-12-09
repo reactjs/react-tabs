@@ -17,7 +17,7 @@
     "test": "vitest run",
     "start": "pnpm --filter react-tabs-examples start"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/reactjs/react-tabs.git"
