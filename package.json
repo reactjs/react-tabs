@@ -44,10 +44,10 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@babel/cli": "7.29.17",
-    "@babel/core": "7.29.17",
-    "@babel/preset-env": "7.29.17",
-    "@babel/preset-react": "7.29.17",
+    "@babel/cli": "8.1.5",
+    "@babel/core": "8.1.5",
+    "@babel/preset-env": "8.1.5",
+    "@babel/preset-react": "8.1.5",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.1.0",
     "@eslint-react/eslint-plugin": "5.30.8",
