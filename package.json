@@ -61,7 +61,7 @@
     "cross-env": "10.1.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-import-x": "4.19.1",
+    "eslint-plugin-import-x": "4.20.1",
     "eslint-plugin-jsx-a11y-x": "0.2.1",
     "eslint-plugin-prettier": "5.5.7",
     "happy-dom": "21.0.4",
