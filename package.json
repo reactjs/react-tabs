@@ -44,9 +44,9 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@babel/cli": "7.29.17",
-    "@babel/core": "7.29.19",
-    "@babel/preset-env": "7.29.17",
+    "@babel/cli": "7.29.20",
+    "@babel/core": "7.29.20",
+    "@babel/preset-env": "7.29.20",
     "@babel/preset-react": "7.29.17",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
