@@ -108,6 +108,8 @@ If you specify additional props on the `<Tabs />` component they will be forward
 
 `onClick` and `onKeyDown` run before the built-in tab handlers. Call `event.preventDefault()` to skip the built-in handling for that event.
 
+When you render a group inside an iframe, `Tabs` uses the document and window that contain its root element. This also works when you portal the whole group into the iframe.
+
 #### className: `string | Array<string> | { [string]: boolean }`
 
 > default: `"react-tabs"`
@@ -137,10 +139,6 @@ Sets the HTML text direction of the group, including its panels. Omit `dir` to i
 Provide a custom class name for disabled tabs.
 
 > This option can also be set directly at the `<Tab />` component.
-
-#### environment: `Window`
-
-If you're rendering `react-tabs` within a different `window` context than the default one; for example, an iframe.
 
 #### focusTabOnClick: `boolean`
 

@@ -271,6 +271,21 @@ Replace string values with numbers. Keep the same numeric value to preserve the 
 + tabIndex={0}
 ```
 
+### Remove `environment` from `Tabs`
+
+**What changed**
+
+v6 let you pass an iframe's window to `Tabs` for focus handling. v7 uses the root element's own document and window. A delayed selection no longer moves focus back into the iframe after the user moves to the parent page.
+
+**How to migrate**
+
+Remove `environment` from `<Tabs>` and any wrapper defaults. No replacement prop is needed. If you use a portal, keep the whole group together inside the frame.
+
+```diff
+- <Tabs defaultIndex={0} environment={iframe.contentWindow}>
++ <Tabs defaultKey={0}>
+```
+
 ### Replace `domRef` with `ref`
 
 **What changed**

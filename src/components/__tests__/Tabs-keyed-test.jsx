@@ -1,3 +1,4 @@
+import { Window } from 'happy-dom';
 import { Profiler, startTransition, StrictMode, useState } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
@@ -433,26 +434,66 @@ test('scopes identical keys and ARIA IDs to their nearest group', () => {
   );
 });
 
-test('updates controlled selection when the supplied environment blocks focus inspection', () => {
-  const readActiveElement = vi.fn(() => {
-    throw new Error('Frame is no longer accessible');
-  });
-  const environment = {
-    document: Object.defineProperty({}, 'activeElement', {
-      get: readActiveElement,
-    }),
-  };
-  const props = { selectedKey: 'first', environment, onSelect: vi.fn() };
+test('preserves focus when a controlled update removes the previous tab’s tabIndex', async () => {
+  const props = { selectedKey: 'first', onSelect: vi.fn() };
   const { rerender } = render(group(['first', 'second'], props));
   const first = screen.getByRole('tab', { name: 'first' });
   first.focus();
-  readActiveElement.mockClear();
+
+  // Simulate Chrome blurring the tab before React runs the selection effect.
+  first.removeAttribute('tabindex');
+  first.blur();
+  await Promise.resolve();
 
   rerender(group(['first', 'second'], { ...props, selectedKey: 'second' }));
 
-  expect(readActiveElement).toHaveBeenCalledOnce();
   expect(
     screen.getByRole('tab', { name: 'second', selected: true }),
-  ).toBeVisible();
+  ).toHaveFocus();
+});
+
+test('uses the root document and cancels pending focus when its window blurs', ({
+  onTestFinished,
+}) => {
+  const frame = new Window();
+  onTestFinished(() => frame.happyDOM.close());
+  const doc = frame.document;
+  const container = doc.body.appendChild(doc.createElement('div'));
+  const onSelect = vi.fn();
+  const renderTabs = (selectedKey) =>
+    group(['first', 'second'], { selectedKey, onSelect });
+  const { rerender } = render(renderTabs('first'), { container });
+  const [first, second] = container.querySelectorAll('[role="tab"]');
+  first.focus();
+  rerender(renderTabs('second'));
+  expect(doc.activeElement).toBe(second);
+
+  first.click();
+  expect(onSelect).toHaveBeenCalledOnce();
+  second.blur();
+  frame.dispatchEvent(new frame.FocusEvent('blur'));
+  rerender(renderTabs('first'));
+  expect(doc.activeElement).toBe(doc.body);
+});
+
+test('updates controlled selection when focus inspection fails', () => {
+  const props = { selectedKey: 'first', onSelect: vi.fn() };
+  const { rerender } = render(group(['first', 'second'], props));
+  const first = screen.getByRole('tab', { name: 'first' });
+  first.focus();
+  const active = vi
+    .spyOn(first.ownerDocument, 'activeElement', 'get')
+    .mockImplementation(() => {
+      throw new Error('Frame is no longer accessible');
+    });
+  try {
+    rerender(group(['first', 'second'], { ...props, selectedKey: 'second' }));
+    expect(active).toHaveBeenCalled();
+  } finally {
+    active.mockRestore();
+  }
+  expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(
+    'second',
+  );
   expect(first).toHaveFocus();
 });

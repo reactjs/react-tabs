@@ -29,6 +29,10 @@ interface Recovery {
   previousKey: TabKey;
 }
 
+function canKeepFocus(root: HTMLDivElement, tab: Element) {
+  return root.contains(tab) && tab.hasAttribute('tabindex');
+}
+
 const Tabs = (props: TabsProps) => {
   const {
     children,
@@ -36,7 +40,6 @@ const Tabs = (props: TabsProps) => {
     defaultFocus = false,
     defaultKey,
     disabledTabClassName,
-    environment,
     focusTabOnClick = true,
     forceRenderTabPanel,
     onClick,
@@ -96,6 +99,7 @@ const Tabs = (props: TabsProps) => {
     const root = rootRef.current;
     if (!root) return;
     const document = root.ownerDocument;
+    const view = document.defaultView;
 
     function trackFocus(event: FocusEvent) {
       const target = event.target as Element | null;
@@ -113,10 +117,11 @@ const Tabs = (props: TabsProps) => {
       const tab = lastFocusedTabRef.current;
       if (!tab || event.target !== tab) return;
       // Some browsers blur before detaching a focused node.
+      // Losing tabIndex can also blur the tab before the selection effect runs.
       queueMicrotask(() => {
         if (
           lastFocusedTabRef.current === tab &&
-          root.contains(tab) &&
+          canKeepFocus(root, tab) &&
           document.activeElement !== tab
         ) {
           lastFocusedTabRef.current = null;
@@ -124,9 +129,12 @@ const Tabs = (props: TabsProps) => {
       });
     };
 
+    // Moving to the parent page doesn't fire focusin inside the frame.
+    view?.addEventListener('blur', trackFocus);
     document.addEventListener('focusin', trackFocus, true);
     document.addEventListener('focusout', trackBlur, true);
     return () => {
+      view?.removeEventListener('blur', trackFocus);
       document.removeEventListener('focusin', trackFocus, true);
       document.removeEventListener('focusout', trackBlur, true);
     };
@@ -226,20 +234,20 @@ const Tabs = (props: TabsProps) => {
       // Reading activeElement may fail in a detached or cross-origin frame.
       let hadTabFocus: boolean;
       try {
-        const document = environment?.document ?? root.ownerDocument;
+        const document = root.ownerDocument;
         const active = document.activeElement;
         const lastFocusedTab = lastFocusedTabRef.current;
         hadTabFocus =
           entries.some(({ node }) => node === active) ||
           (lastFocusedTab !== null &&
-            !root.contains(lastFocusedTab) &&
+            !canKeepFocus(root, lastFocusedTab) &&
             (active === document.body || active === null));
       } catch {
         return;
       }
       if (hadTabFocus) selected.node.focus();
     }
-  }, [environment, selectedKey]);
+  }, [selectedKey]);
 
   function select({ key, node }: TabEntry, event: TabEvent) {
     pendingFocusKeyRef.current = focusTabOnClick ? key : undefined;

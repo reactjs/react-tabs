@@ -1,7 +1,9 @@
 ---
-'react-tabs': patch
+'react-tabs': major
 ---
 
-Restore keyboard focus to the replacement when a focused tab is removed and selection changes. `defaultFocus` now waits for a selected tab to become available, including when an invalid default key falls back to the first enabled tab.
+Remove the `environment` prop from `Tabs`. The group now uses its root element's document and window automatically, including inside iframes.
 
-When a controlled tab changes selection asynchronously, the clicked tab receives focus once selected unless the user has moved focus elsewhere.
+Keyboard focus follows selection when the focused tab is removed or loses its `tabIndex` during a controlled update. `defaultFocus` waits for a selected tab to become available, including when an invalid default key falls back to the first enabled tab.
+
+When a controlled selection commits asynchronously, the selected tab receives focus unless the user has moved focus elsewhere, including back to the parent page.

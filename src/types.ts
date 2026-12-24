@@ -19,7 +19,6 @@ interface TabsOptions extends Omit<
   className?: ClassName | undefined;
   defaultFocus?: boolean | undefined;
   disabledTabClassName?: string | undefined;
-  environment?: Window | undefined;
   focusTabOnClick?: boolean | undefined;
   forceRenderTabPanel?: boolean | undefined;
   orientation?: 'horizontal' | 'vertical' | undefined;
