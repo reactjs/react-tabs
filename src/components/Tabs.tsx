@@ -13,6 +13,7 @@ import {
   getTabEntries,
   getTabEventTarget,
   getTabProblems,
+  type TabEntry,
 } from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
 import { isTabKey, TabsContext } from './TabsContext.js';
@@ -78,8 +79,7 @@ const Tabs = (props: TabsProps) => {
 
   const [localKey, setLocalKey] = useState(initialKey);
   const [availability, setAvailability] = useState<Availability>();
-  const [focusRequest, setFocusRequest] = useState<{ key: TabKey }>();
-  const handledFocusRequestRef = useRef(focusRequest);
+  const pendingFocusKeyRef = useRef<TabKey | undefined>(undefined);
   const previousSelectionRef = useRef<TabKey | undefined>(undefined);
   const initialFocusPendingRef = useRef(defaultFocus);
   const lastFocusedTabRef = useRef<Element | null>(null);
@@ -114,6 +114,7 @@ const Tabs = (props: TabsProps) => {
           ? target
           : null;
       initialFocusPendingRef.current = false;
+      pendingFocusKeyRef.current = undefined;
     }
 
     const trackBlur = (event: FocusEvent) => {
@@ -210,17 +211,14 @@ const Tabs = (props: TabsProps) => {
     const root = rootRef.current;
     if (!root) return;
     const initialFocus = initialFocusPendingRef.current;
-    const explicitFocus =
-      focusRequest !== handledFocusRequestRef.current &&
-      focusRequest?.key === selectedKey;
-    handledFocusRequestRef.current = focusRequest;
     const selectionChanged = previousSelectionRef.current !== selectedKey;
     previousSelectionRef.current = selectedKey;
-    if (
-      selectedKey === undefined ||
-      (!initialFocus && !explicitFocus && !selectionChanged)
-    )
-      return;
+    if (!initialFocus && !selectionChanged) return;
+
+    // Controlled selection can commit several renders after the click.
+    const explicitFocus = pendingFocusKeyRef.current === selectedKey;
+    pendingFocusKeyRef.current = undefined;
+    if (selectedKey === undefined) return;
 
     const entries = getTabEntries(getTabCollection(root));
     const selected = entries.find(({ key }) => key === selectedKey);
@@ -245,11 +243,19 @@ const Tabs = (props: TabsProps) => {
       }
       if (hadTabFocus) selected.node.focus();
     }
-  }, [availability, environment, focusRequest, selectedKey]);
+  }, [availability, environment, selectedKey]);
 
-  function select(key: TabKey, event: TabEvent) {
-    if (onSelect?.(key, requestedKey, event) === false) return;
-    if (focusTabOnClick) setFocusRequest({ key });
+  function select({ key, node }: TabEntry, event: TabEvent) {
+    pendingFocusKeyRef.current = focusTabOnClick ? key : undefined;
+    if (onSelect?.(key, requestedKey, event) === false) {
+      pendingFocusKeyRef.current = undefined;
+      return;
+    }
+    // Reactivating the selected tab won't trigger the selection effect.
+    if (key === selectedKey && pendingFocusKeyRef.current === key) {
+      pendingFocusKeyRef.current = undefined;
+      node.focus();
+    }
     if (!isControlled) {
       pendingRecoveryRef.current = undefined;
       setLocalKey(key);
@@ -260,8 +266,8 @@ const Tabs = (props: TabsProps) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
 
-    const target = getTabEventTarget(event.currentTarget, event.target);
-    if (target && !target.entry.disabled) select(target.entry.key, event);
+    const target = getTabEventTarget(event);
+    if (target && !target.entry.disabled) select(target.entry, event);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -281,25 +287,25 @@ const Tabs = (props: TabsProps) => {
     )
       return;
 
-    const root = event.currentTarget;
-    const target = getTabEventTarget(root, event.target);
+    const target = getTabEventTarget(event);
     if (!target) return;
     const { entry, entries } = target;
 
     event.preventDefault();
     if (activate) {
-      if (!entry.disabled) select(entry.key, event);
+      if (!entry.disabled) select(entry, event);
       return;
     }
 
     if (jump) {
       const enabled = key === 'Home' ? entries : entries.reverse();
       const next = enabled.find(({ disabled }) => !disabled);
-      if (next) select(next.key, event);
+      if (next) select(next, event);
       return;
     }
 
     const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
+    const root = event.currentTarget;
     const rtl = horizontal
       ? (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
           root.dir) === 'rtl'
@@ -311,7 +317,7 @@ const Tabs = (props: TabsProps) => {
       const next =
         entries[(origin + step * distance + entries.length) % entries.length];
       if (!next.disabled) {
-        select(next.key, event);
+        select(next, event);
         return;
       }
     }
@@ -327,7 +333,7 @@ const Tabs = (props: TabsProps) => {
       ref={setRoot}
       data-rttabs
     >
-      <TabsContext.Provider
+      <TabsContext
         value={{
           id,
           selectedKey,
@@ -339,7 +345,7 @@ const Tabs = (props: TabsProps) => {
         }}
       >
         {children}
-      </TabsContext.Provider>
+      </TabsContext>
     </div>
   );
 };

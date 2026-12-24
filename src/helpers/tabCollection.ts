@@ -1,7 +1,7 @@
 import { isTabKey } from '../components/TabsContext.js';
-import type { TabKey } from '../types.js';
+import type { TabEvent, TabKey } from '../types.js';
 
-interface TabEntry {
+export interface TabEntry {
   key: TabKey;
   node: HTMLLIElement;
   disabled: boolean;
@@ -108,10 +108,12 @@ export function getTabProblems({
   return problems;
 }
 
-export function getTabEventTarget(root: HTMLDivElement, target: EventTarget) {
-  const node = target as Node;
+export function getTabEventTarget(event: TabEvent) {
+  const root = event.currentTarget;
+  const node = event.target as Node;
   const element = node.nodeType === 1 ? (node as Element) : node.parentElement;
   const tab = element?.closest('[data-rttab]');
+  if (event.type === 'keydown' && node !== tab) return;
   if (tab?.closest('[data-rttabs]') !== root) return;
 
   const entries = getTabEntries(getTabCollection(root));

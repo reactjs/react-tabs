@@ -2,6 +2,18 @@
 
 ## v6 to v7
 
+### Upgrade to React 19
+
+**What changed**
+
+v6 supports React 18 and 19. v7 requires React 19. Its generated TypeScript declarations use React 19 types.
+
+**How to migrate**
+
+Upgrade `react` and `react-dom` together to matching 19.x versions. In TypeScript projects, also upgrade `@types/react` and `@types/react-dom` to 19.x. JavaScript projects do not need to install the type packages.
+
+If your app still uses React 18, keep `react-tabs@6` until you can upgrade React.
+
 ### Match each tab and panel with `itemKey`
 
 **What changed**

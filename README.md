@@ -4,9 +4,7 @@ An accessible and easy tab component for ReactJS.
 
 https://reactcommunity.org/react-tabs/
 
-> Version 5 or newer of `react-tabs` needs react version 18 or newer
->
-> Version 4 of `react-tabs` needs react version 16.8 or newer
+> `react-tabs` v7 requires React 19. If your app uses React 18, stay on `react-tabs@6` until you upgrade.
 
 <ins><blockquote class="rich-diff-level-zero"> <p class="rich-diff-level-one">react-tabs was tested on real mobile devices and browsers with<br>
 <img src="./examples/src/images/Browserstack-logo.svg" height="50" alt="Browserstack">
@@ -27,7 +25,14 @@ npm install --save react-tabs
 
 ## Compatibility (December 2026)
 
-`react-tabs` supports React 18 and 19.
+| react-tabs | Compatible React versions |
+| ---------- | ------------------------- |
+| v7         | 19                        |
+| v6.1       | 18 or 19                  |
+| v5.2       | 18                        |
+| v4.3       | 16.8 through 18           |
+
+For TypeScript projects using v7, install `@types/react@19`. See the [v7 migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#upgrade-to-react-19).
 
 ### Browsers
 

@@ -31,17 +31,17 @@ describe('<Tab />', () => {
 
   test('should support being selected', () => {
     expectToMatchSnapshot(
-      <TabsContext.Provider value={selectedTab}>
+      <TabsContext value={selectedTab}>
         <Tab itemKey={0}>Hello</Tab>
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
   });
 
   test('should support being selected with custom class', () => {
     expectToMatchSnapshot(
-      <TabsContext.Provider value={selectedTab}>
+      <TabsContext value={selectedTab}>
         <Tab itemKey={0} selectedClassName="cool" />
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
   });
 
@@ -78,11 +78,11 @@ describe('<Tab />', () => {
 
   test('should honor tabIndex -1 on a selected tab', () => {
     const { getByRole } = render(
-      <TabsContext.Provider value={selectedTab}>
+      <TabsContext value={selectedTab}>
         <Tab itemKey={0} tabIndex={-1}>
           Hello
         </Tab>
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
 
     expect(getByRole('tab').getAttribute('tabindex')).toBe('-1');

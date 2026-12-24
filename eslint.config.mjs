@@ -34,7 +34,7 @@ export default defineConfig([
   {
     settings: {
       // Lint against the oldest supported React version.
-      'react-x': { version: '18.0.0' },
+      'react-x': { version: '19.0.0' },
       'import-x/resolver-next': [
         createNodeResolver({
           extensions: ['.js', '.jsx', '.ts', '.tsx'],

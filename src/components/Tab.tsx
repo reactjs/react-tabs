@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { use } from 'react';
 import type { TabProps } from '../types.js';
 import { getItemIdentity, TabsContext } from './TabsContext.js';
 import cx from 'clsx';
@@ -11,7 +11,7 @@ const defaultProps = {
 };
 
 const Tab = (props: TabProps) => {
-  const group = useContext(TabsContext);
+  const group = use(TabsContext);
   const {
     children,
     className,

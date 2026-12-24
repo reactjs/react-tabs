@@ -1,5 +1,5 @@
 import cx from 'clsx';
-import { useContext } from 'react';
+import { use } from 'react';
 import type { TabPanelProps } from '../types.js';
 import { getItemIdentity, TabsContext } from './TabsContext.js';
 
@@ -15,7 +15,7 @@ const TabPanel = ({
   selectedClassName = `${DEFAULT_CLASS}--selected`,
   ...attributes
 }: TabPanelProps) => {
-  const group = useContext(TabsContext);
+  const group = use(TabsContext);
   const { tabId, panelId, token } = getItemIdentity(group?.id, itemKey);
   const selected = group?.selectedKey === itemKey;
 

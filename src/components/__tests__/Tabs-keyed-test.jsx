@@ -1,4 +1,4 @@
-import { Profiler, StrictMode, useState } from 'react';
+import { Profiler, startTransition, StrictMode, useState } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   cleanup,
@@ -226,6 +226,64 @@ test('leaves focus outside when tabs appear after the user has moved on', () => 
     screen.getByRole('tab', { name: 'first', selected: true }),
   ).toBeVisible();
   expect(outside).toHaveFocus();
+});
+
+test('focuses the clicked tab when controlled selection commits in a transition', async () => {
+  function ControlledTabs() {
+    const [selectedKey, setSelectedKey] = useState('first');
+    return group(['first', 'second'], {
+      selectedKey,
+      onSelect: (key) => startTransition(() => setSelectedKey(key)),
+    });
+  }
+  render(<ControlledTabs />);
+
+  const second = screen.getByRole('tab', { name: 'second' });
+  await userEvent.click(second);
+
+  expect(second).toHaveAttribute('aria-selected', 'true');
+  expect(second).toHaveFocus();
+});
+
+test('leaves focus outside if the user moves on before controlled selection commits', async () => {
+  const onSelect = vi.fn();
+  const renderTabs = (selectedKey) => (
+    <>
+      <input aria-label="Outside" />
+      {group(['first', 'second'], { selectedKey, onSelect })}
+    </>
+  );
+  const { rerender } = render(renderTabs('first'));
+  await userEvent.click(screen.getByRole('tab', { name: 'second' }));
+  const outside = screen.getByRole('textbox');
+  outside.focus();
+  rerender(renderTabs('second'));
+
+  expect(outside).toHaveFocus();
+});
+
+test('discards a pending focus request when a different controlled key is selected', async () => {
+  const onSelect = vi.fn();
+  const renderTabs = (selectedKey) =>
+    group(['first', 'second', 'third'], { selectedKey, onSelect });
+  const { rerender } = render(renderTabs('first'));
+  const second = screen.getByRole('tab', { name: 'second' });
+  await userEvent.click(second);
+  rerender(renderTabs('third'));
+  rerender(renderTabs('second'));
+
+  expect(second).not.toHaveFocus();
+});
+
+test('a canceled click does not focus a later programmatic selection', async () => {
+  const renderTabs = (selectedKey) =>
+    group(['first', 'second'], { selectedKey, onSelect: () => false });
+  const { rerender } = render(renderTabs('first'));
+  const second = screen.getByRole('tab', { name: 'second' });
+  await userEvent.click(second);
+  rerender(renderTabs('second'));
+
+  expect(second).not.toHaveFocus();
 });
 
 test('keeps a controlled group unselected when its key disappears but leaves a keyboard entry point', async () => {

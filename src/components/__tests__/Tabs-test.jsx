@@ -178,15 +178,17 @@ describe('<Tabs />', () => {
       const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
       const panel = screen.getByTestId('panel1');
       const tab = screen.getByTestId('tab1');
+      const link = screen.getByRole('link');
 
       fireEvent.click(panel);
       fireEvent.keyDown(panel, { key: 'ArrowRight' });
       fireEvent.keyDown(tab, { key: 'a' });
       fireEvent.keyDown(tab, { key: 'ArrowDown' });
+      expect(fireEvent.keyDown(link, { key: 'ArrowRight' })).toBe(true);
 
       expect(query).not.toHaveBeenCalled();
       expect(onClick).toHaveBeenCalledOnce();
-      expect(onKeyDown).toHaveBeenCalledTimes(3);
+      expect(onKeyDown).toHaveBeenCalledTimes(4);
       assertTabSelected(1);
     });
 
@@ -200,7 +202,7 @@ describe('<Tabs />', () => {
 
       test('should update selectedKey when tab child is clicked', async () => {
         render(createTabs());
-        await userEvent.click(screen.getByTestId('tab3'));
+        await userEvent.click(screen.getByRole('link'));
 
         assertTabSelected(3);
       });
@@ -214,6 +216,36 @@ describe('<Tabs />', () => {
     });
 
     describe('keyboard', () => {
+      test.each(['Enter', 'Space'])(
+        'lets a nested button handle %s without activating the tab',
+        async (key) => {
+          const onSelect = vi.fn();
+          const onClose = vi.fn((event) => event.stopPropagation());
+          render(
+            <Tabs defaultKey="first" onSelect={onSelect}>
+              <TabList>
+                <Tab itemKey="first">First</Tab>
+                <Tab itemKey="second">
+                  Second
+                  <button type="button" onClick={onClose}>
+                    Close
+                  </button>
+                </Tab>
+              </TabList>
+              <TabPanel itemKey="first" />
+              <TabPanel itemKey="second" />
+            </Tabs>,
+          );
+          const button = screen.getByRole('button', { name: 'Close' });
+          button.focus();
+          await userEvent.keyboard(`[${key}]`);
+
+          expect(onClose).toHaveBeenCalledOnce();
+          expect(onSelect).not.toHaveBeenCalled();
+          expect(button).toHaveFocus();
+        },
+      );
+
       test('should change focus on tab and tabindex set', async () => {
         render(
           <Tabs defaultKey={0}>

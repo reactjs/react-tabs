@@ -26,20 +26,20 @@ describe('<TabPanel />', () => {
 
   test('should render when selected', () => {
     expectToMatchSnapshot(
-      <TabsContext.Provider value={{ id: 'group', selectedKey: 0 }}>
+      <TabsContext value={{ id: 'group', selectedKey: 0 }}>
         <TabPanel itemKey={0}>Hola</TabPanel>
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
   });
 
   test('keeps forced contents mounted when the panel becomes hidden', () => {
     function panel(selectedKey) {
       return (
-        <TabsContext.Provider value={{ id: 'group', selectedKey }}>
+        <TabsContext value={{ id: 'group', selectedKey }}>
           <TabPanel itemKey={0} forceRender hidden={false}>
             <button type="button">Hola</button>
           </TabPanel>
-        </TabsContext.Provider>
+        </TabsContext>
       );
     }
 
@@ -62,13 +62,13 @@ describe('<TabPanel />', () => {
 
   test('applies the default classes when explicitly passed undefined', () => {
     render(
-      <TabsContext.Provider value={{ id: 'group', selectedKey: 0 }}>
+      <TabsContext value={{ id: 'group', selectedKey: 0 }}>
         <TabPanel
           itemKey={0}
           className={undefined}
           selectedClassName={undefined}
         />
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
     expect(screen.getByRole('tabpanel')).toHaveClass(
       'react-tabs__tab-panel react-tabs__tab-panel--selected',
@@ -78,11 +78,11 @@ describe('<TabPanel />', () => {
 
   test('should support being selected with custom class name', () => {
     expectToMatchSnapshot(
-      <TabsContext.Provider value={{ id: 'group', selectedKey: 0 }}>
+      <TabsContext value={{ id: 'group', selectedKey: 0 }}>
         <TabPanel itemKey={0} selectedClassName="selected">
           Hola
         </TabPanel>
-      </TabsContext.Provider>,
+      </TabsContext>,
     );
   });
 
