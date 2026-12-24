@@ -1,8 +1,9 @@
 import { createContext } from 'react';
-import type { TabKey } from '../types.js';
+import type { TabKey, TabsProps } from '../types.js';
 
 export const TabsContext = createContext<{
   id: string;
+  orientation: NonNullable<TabsProps['orientation']>;
   selectedKey: TabKey | undefined;
   fallbackKey: TabKey | undefined;
   disabledTabClassName?: string;

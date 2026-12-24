@@ -101,6 +101,6 @@ const code = `const Component = (
 render(Component);`;
 
 const hint =
-  'This is a simple usecase where the Luigi tab is disable by default. You can also use [tab] to focus the tabs and use arrow left/right or up/down to switch tabs.';
+  'Press Tab to focus the tabs. Left and Right switch tabs and skip Luigi, who is disabled.';
 
 export default () => <ExampleItem code={code} hint={hint} label="Super Mario Example" />;

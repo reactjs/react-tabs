@@ -35,10 +35,7 @@ const Tabs = (props: TabsProps) => {
     className = 'react-tabs',
     defaultFocus = false,
     defaultKey,
-    direction,
     disabledTabClassName,
-    disableUpDownKeys,
-    disableLeftRightKeys,
     domRef,
     environment,
     focusTabOnClick = true,
@@ -46,6 +43,7 @@ const Tabs = (props: TabsProps) => {
     onClick,
     onKeyDown,
     onSelect,
+    orientation = 'horizontal',
     selectedKey: controlledKey,
     selectedTabClassName,
     selectedTabPanelClassName,
@@ -60,10 +58,8 @@ const Tabs = (props: TabsProps) => {
       'Tabs requires either selectedKey or defaultKey with a nonempty string or finite numeric key.',
     );
   }
-  if ('selectedIndex' in props || 'defaultIndex' in props) {
-    throw new Error(
-      'Use selectedKey or defaultKey instead of selectedIndex or defaultIndex.',
-    );
+  if (orientation !== 'horizontal' && orientation !== 'vertical') {
+    throw new Error('Tabs orientation must be horizontal or vertical.');
   }
   if (onSelect !== undefined && typeof onSelect !== 'function') {
     throw new Error('Tabs onSelect must be a function.');
@@ -283,15 +279,11 @@ const Tabs = (props: TabsProps) => {
     const { key } = event;
     const activate = key === 'Enter' || key === ' ';
     const jump = key === 'Home' || key === 'End';
-    const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
-    const vertical = key === 'ArrowUp' || key === 'ArrowDown';
-    if (
-      !activate &&
-      !jump &&
-      !(horizontal && !disableLeftRightKeys) &&
-      !(vertical && !disableUpDownKeys)
-    )
-      return;
+    const horizontal = orientation === 'horizontal';
+    const arrow = horizontal
+      ? key === 'ArrowLeft' || key === 'ArrowRight'
+      : key === 'ArrowUp' || key === 'ArrowDown';
+    if (!activate && !jump && !arrow) return;
 
     const target = getTabEventTarget(event);
     if (!target) return;
@@ -312,10 +304,10 @@ const Tabs = (props: TabsProps) => {
 
     const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
     const root = event.currentTarget;
-    const rtl = horizontal
-      ? (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
-          root.dir) === 'rtl'
-      : direction === 'rtl';
+    const rtl =
+      horizontal &&
+      (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
+        root.dir) === 'rtl';
     const step = movesForward !== rtl ? 1 : -1;
     const start = entries.findIndex((entry) => entry.key === selectedKey);
     const origin = start === -1 ? entries.indexOf(entry) : start;
@@ -333,7 +325,6 @@ const Tabs = (props: TabsProps) => {
     <div
       {...attributes}
       className={cx(className)}
-      dir={attributes.dir ?? direction}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       ref={setRoot}
@@ -342,6 +333,7 @@ const Tabs = (props: TabsProps) => {
       <TabsContext
         value={{
           id,
+          orientation,
           selectedKey,
           fallbackKey,
           disabledTabClassName,

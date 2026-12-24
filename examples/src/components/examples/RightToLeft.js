@@ -2,7 +2,7 @@ import ExampleItem from '../ExampleItem';
 
 const code = `const Component = (
   <div dir="rtl">
-    <Tabs defaultKey={0} direction={'rtl'}>
+    <Tabs defaultKey={0}>
       <TabList>
         <Tab itemKey={0}>כותרת</Tab>
         <Tab itemKey={1} disabled>כותרת כבויה</Tab>
@@ -64,12 +64,11 @@ const code = `const Component = (
 render(Component);`;
 
 const hint =
-  'This is an example of a right to left option. Just pass the `direction` prop to the <Tabs /> element';
+  'These tabs inherit dir="rtl" from their parent. Press Left to select the next tab and Right to select the previous one.';
 
 export default () => (
   <ExampleItem
     code={code}
-    direction="rtl"
     hint={hint}
     label="Right To Left Example"
   />

@@ -57,10 +57,7 @@ export default class ExampleItem extends Component {
             <div className={editorClassNames}>
               <LiveEditor tabMode={editorOpen ? 'indentation' : 'focus'} />
             </div>
-            <LivePreview
-              className="react-live-preview"
-              style={{ dir: this.props.direction === 'rtl' ? 'rtl' : 'ltr' }}
-            />
+            <LivePreview className="react-live-preview" />
           </div>
         </LiveProvider>
       </div>

@@ -117,9 +117,9 @@ If set to `true` the tabs will be focused on initial render. This allows immedia
 
 Required in uncontrolled mode. Use the key of the tab to select on the initial render. Set either `defaultKey` or `selectedKey` for each group.
 
-#### direction: `"ltr" | "rtl"`
+#### dir: `"ltr" | "rtl" | "auto"`
 
-Sets the tab group's HTML direction when the `dir` prop is omitted. When both props are omitted, the group inherits its direction from the page. Left and right arrow navigation follows the group's rendered direction, including changes made through CSS.
+Sets the HTML text direction of the group, including its panels. Omit `dir` to inherit the page direction. Left and Right follow the group's rendered direction, including CSS overrides.
 
 #### disabledTabClassName: `string`
 
@@ -128,12 +128,6 @@ Sets the tab group's HTML direction when the `dir` prop is omitted. When both pr
 Provide a custom class name for disabled tabs.
 
 > This option can also be set directly at the `<Tab />` component.
-
-#### disableUpDownKeys: `bool`
-
-> default: `false`
-
-Disable up & down arrow keys to change tabs.
 
 #### domRef: `(node: HTMLDivElement | null) => void`
 
@@ -169,6 +163,17 @@ For TypeScript, import `TabsOnSelect` from `react-tabs` to type the entire callb
 
 If an uncontrolled group loses the selected pair or the initial `defaultKey` has no matching pair, the first enabled tab with a matching panel becomes selected. The callback fires once after that selection is applied, with `event` set to `undefined`. The return value has no effect on automatic recovery. If no replacement is available, the group waits until one appears.
 
+#### orientation: `"horizontal" | "vertical"`
+
+> default: `"horizontal"`
+
+Choose the orientation that matches your CSS layout. `<Tabs>` sets `aria-orientation` on its `<TabList>` and handles the corresponding arrow keys.
+
+- Horizontal lists use Left and Right. In RTL, Left selects the next tab. Up and Down remain available for scrolling.
+- Vertical lists use Down for the next tab and Up for the previous tab, including in RTL. Left and Right keep their native behavior.
+
+Both orientations skip disabled tabs and wrap at the ends. Home and End select the first and last enabled tabs.
+
 #### selectedKey: `TabKey`
 
 Required in controlled mode along with `onSelect`. Set this to the key of the selected tab. If the key has no matching pair, the group shows no selection and gives the first enabled pair the default keyboard entry point.
@@ -191,7 +196,7 @@ Provide a custom class name for the active tab panel.
 
 ### &lt;TabList /&gt;
 
-If you specify additional props on the `<TabList />` component they will be forwarded to the rendered `<ul />`.
+Additional props on `<TabList />` are forwarded to the rendered `<ul />`. Set `orientation` on `<Tabs>` to control the list's `aria-orientation`.
 
 #### className: `string | Array<string> | { [string]: boolean }`
 

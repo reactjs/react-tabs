@@ -142,7 +142,7 @@ v7 throws during rendering for invalid selection props, including in production.
 
 **How to migrate**
 
-- Remove `defaultIndex` and `selectedIndex` from JSX and from objects you spread onto `<Tabs>`. Even `defaultIndex={undefined}` throws.
+- Remove `defaultIndex` and `selectedIndex` from JSX and wrapper defaults. Removed props can reach the root `<div>` and trigger React warnings.
 - Supply exactly one of `defaultKey` or `selectedKey`. Use a nonempty string or finite number for that key and for every `itemKey`. Values such as `null`, `''`, `NaN` and `Infinity` are invalid.
 - Pass a function for `onSelect` in controlled mode. In uncontrolled mode, omit the handler or pass a function.
 - Keep the group controlled or uncontrolled for its lifetime. If the selection comes from an API, wait for a valid key before mounting or start with a controlled key.
@@ -195,19 +195,47 @@ Check for duplicate work if you already handle selection in `onSelect`. Calling 
 
 Keyboard shortcuts apply when the tab itself has focus. A nested button handles Enter and Space normally. If its click should operate only the button, call `event.stopPropagation()` in the button's click handler so the click doesn't also select the tab.
 
-### Match horizontal arrow navigation to the tab group's direction
+### Replace the arrow-key flags with `orientation`
 
 **What changed**
 
-In v6, left and right arrow keys used the `direction` prop and defaulted to LTR, even when the tab group displayed right-to-left. In v7, the keys follow the group's rendered direction, which can come from HTML or CSS. A group that inherits RTL from the page now also uses RTL arrow navigation.
-
-v7 also maps `direction="rtl"` to the HTML `dir="rtl"` attribute on the group. This can change layout and text direction inside the panels. An explicit `dir` prop takes precedence over `direction` for the HTML attribute.
+In v6, all four arrows changed tabs by default. In v7, horizontal lists use Left and Right, leaving Up and Down available for scrolling. Vertical lists use Up and Down. Home and End work in both orientations.
 
 **How to migrate**
 
-If horizontal navigation should follow the page, let the group inherit its direction. If the group should stay left-to-right on an RTL page, set `dir="ltr"` on `<Tabs>` and make sure any CSS `direction` rule on the group also uses `ltr`.
+| v6 props on `<Tabs>` | v7 |
+| --- | --- |
+| Neither flag | Choose the orientation that matches your layout. The default is horizontal. |
+| `disableUpDownKeys` | Remove the flag. Horizontal is the default. |
+| `disableLeftRightKeys` | Use `orientation="vertical"`. |
+| Both flags enabled | There is no built-in mode that disables all arrow navigation. Choose an orientation or handle the keys in your custom tabs. |
 
-If the tabs should run right-to-left but a panel contains left-to-right text, set `dir="ltr"` on that `<TabPanel>`. Check vertical navigation separately. As in v6, `direction="rtl"` reverses Up and Down, while `dir="rtl"` alone does not.
+Set `orientation` on `<Tabs>`. It controls keyboard navigation and sets `aria-orientation` on `<TabList>`, overriding any value passed directly to the list. Keep your layout in CSS.
+
+```diff
+- <Tabs defaultIndex={0} disableLeftRightKeys>
+-   <TabList aria-orientation="vertical">
++ <Tabs defaultKey={0} orientation="vertical">
++   <TabList>
+```
+
+Remove both flags from JSX and from any props you spread onto `<Tabs>`. If you set `orientation`, use `"horizontal"` or `"vertical"`.
+
+### Replace `direction` with HTML `dir`
+
+**What changed**
+
+In v6, arrow navigation used the `direction` prop and defaulted to LTR. In v7, Left and Right follow the group's rendered direction, including inherited HTML and CSS direction. Down always selects the next tab in a vertical list and Up selects the previous one, even in RTL.
+
+**How to migrate**
+
+Remove `direction` from `<Tabs>` and wrapper defaults.
+
+- Omit `dir` to follow the page direction.
+- Replace `direction="rtl"` with `dir="rtl"` to set RTL explicitly.
+- Use `dir="ltr"` to keep a group left-to-right on an RTL page. Check for CSS `direction` rules that override `dir`.
+
+The HTML `dir` attribute also affects layout and text inside panels. If the tabs run right-to-left but a panel contains left-to-right text, set `dir="ltr"` on that `<TabPanel>`.
 
 ### Update DOM selectors and keyboard tests
 

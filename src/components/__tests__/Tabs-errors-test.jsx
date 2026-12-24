@@ -16,13 +16,10 @@ test.each([
     { defaultKey: 1, selectedKey: 1 },
     'requires either selectedKey or defaultKey',
   ],
-  [
-    { defaultKey: 1, selectedIndex: 1 },
-    'instead of selectedIndex or defaultIndex',
-  ],
   [{ selectedKey: 1 }, 'requires onSelect'],
   [{ defaultKey: 1, onSelect: true }, 'onSelect must be a function'],
-])('rejects invalid selection props %j', (props, message) => {
+  [{ defaultKey: 1, orientation: 'both' }, 'horizontal or vertical'],
+])('rejects invalid Tabs props %j', (props, message) => {
   expect(() => render(<Tabs {...props} />)).toThrow(message);
 });
 

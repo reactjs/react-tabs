@@ -172,9 +172,7 @@ describe('<Tabs />', () => {
     test('skips collection queries for panel events and unused tab keys', () => {
       const onClick = vi.fn();
       const onKeyDown = vi.fn();
-      const { container } = render(
-        createTabs({ onClick, onKeyDown, disableUpDownKeys: true }),
-      );
+      const { container } = render(createTabs({ onClick, onKeyDown }));
       const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
       const panel = screen.getByTestId('panel1');
       const tab = screen.getByTestId('tab1');
@@ -424,8 +422,7 @@ describe('<Tabs />', () => {
       );
 
       test.each([
-        ['the direction prop', { direction: 'rtl' }, undefined],
-        ['the HTML dir prop', { dir: 'rtl', direction: 'ltr' }, undefined],
+        ['the HTML dir prop', { dir: 'rtl' }, undefined],
         ['an inherited dir attribute', {}, 'rtl'],
         ['inherited CSS direction', {}, undefined, { direction: 'rtl' }],
       ])(
@@ -814,23 +811,25 @@ describe('<Tabs />', () => {
     expect(outside).toHaveFocus();
   });
 
-  test('should change tabs when arrow up/down is pressed', async () => {
-    render(createTabs());
-    const firstTab = screen.getByTestId('tab1');
-    const secondTab = screen.getByTestId('tab2');
+  test.each(['ltr', 'rtl'])(
+    'vertical navigation follows DOM order in %s and skips disabled tabs',
+    async (direction) => {
+      render(createTabs({ orientation: 'vertical', style: { direction } }));
+      await userEvent.tab();
+      await userEvent.keyboard('[ArrowDown]');
+      assertTabSelected(2);
+      expect(screen.getByTestId('tab2')).toHaveFocus();
 
-    await userEvent.tab();
-    expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
+      await userEvent.keyboard('[Home][ArrowUp]');
+      assertTabSelected(3);
+      expect(screen.getByTestId('tab3')).toHaveFocus();
 
-    await userEvent.type(firstTab, '[ArrowDown]');
-    expect(secondTab).toHaveFocus();
-    assertTabSelected(2);
-
-    await userEvent.type(secondTab, '[ArrowUp]');
-    expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
-  });
+      await userEvent.keyboard('[ArrowDown]');
+      assertTabSelected(1);
+      await userEvent.keyboard('[End]');
+      assertTabSelected(3);
+    },
+  );
 
   test('should not focus tabs if focusTabOnClick is false', async () => {
     render(createTabs({ focusTabOnClick: false }));
@@ -927,45 +926,34 @@ describe('<Tabs />', () => {
     expect(input).toHaveFocus();
   });
 
-  test('should not change tabs when arrow up/down is pressed and disableUpDownKeys is passed', async () => {
-    render(
-      createTabs({
-        disableUpDownKeys: true,
-      }),
-    );
+  test('keeps keyboard navigation and aria-orientation in sync when orientation changes', () => {
+    const onSelect = vi.fn();
+    const { container, rerender } = render(createTabs({ onSelect }));
+    const list = screen.getByRole('tablist');
     const firstTab = screen.getByTestId('tab1');
+    firstTab.focus();
 
-    await userEvent.tab();
+    expect(list).toHaveAttribute('aria-orientation', 'horizontal');
+    expect(fireEvent.keyDown(firstTab, { key: 'ArrowUp' })).toBe(true);
+    expect(fireEvent.keyDown(firstTab, { key: 'ArrowDown' })).toBe(true);
+    expect(onSelect).not.toHaveBeenCalled();
     expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
 
-    await userEvent.type(firstTab, '[ArrowDown]');
+    rerender(createTabs({ onSelect, orientation: 'vertical' }));
+    expect(container.firstElementChild).not.toHaveAttribute('orientation');
+    expect(list).toHaveAttribute('aria-orientation', 'vertical');
+    expect(fireEvent.keyDown(firstTab, { key: 'ArrowLeft' })).toBe(true);
+    expect(fireEvent.keyDown(firstTab, { key: 'ArrowRight' })).toBe(true);
+    expect(onSelect).not.toHaveBeenCalled();
     expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
 
-    await userEvent.type(firstTab, '[ArrowUp]');
-    expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
-  });
-
-  test('should not change tabs when arrow left/right is pressed and disableLeftRightKeys is passed', async () => {
-    render(
-      createTabs({
-        disableLeftRightKeys: true,
-      }),
-    );
-    const firstTab = screen.getByTestId('tab1');
-
-    await userEvent.tab();
-    expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
-
-    await userEvent.type(firstTab, '[ArrowLeft]');
-    expect(firstTab).toHaveFocus();
-    assertTabSelected(1);
-
-    await userEvent.type(firstTab, '[ArrowRight]');
-    expect(firstTab).toHaveFocus();
+    expect(fireEvent.keyDown(firstTab, { key: 'ArrowDown' })).toBe(false);
+    assertTabSelected(2);
+    rerender(createTabs({ onSelect, orientation: 'horizontal' }));
+    expect(list).toHaveAttribute('aria-orientation', 'horizontal');
+    expect(
+      fireEvent.keyDown(screen.getByTestId('tab2'), { key: 'ArrowLeft' }),
+    ).toBe(false);
     assertTabSelected(1);
   });
 

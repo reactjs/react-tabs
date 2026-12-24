@@ -18,14 +18,12 @@ interface TabsOptions extends Omit<
 > {
   className?: ClassName | undefined;
   defaultFocus?: boolean | undefined;
-  direction?: 'rtl' | 'ltr' | undefined;
   disabledTabClassName?: string | undefined;
-  disableUpDownKeys?: boolean | undefined;
-  disableLeftRightKeys?: boolean | undefined;
   domRef?: ((node: HTMLDivElement | null) => void) | undefined;
   environment?: Window | undefined;
   focusTabOnClick?: boolean | undefined;
   forceRenderTabPanel?: boolean | undefined;
+  orientation?: 'horizontal' | 'vertical' | undefined;
   selectedTabClassName?: string | undefined;
   selectedTabPanelClassName?: string | undefined;
 }

@@ -6,6 +6,7 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -116,6 +117,7 @@ exports[`<Tabs /> > props > should accept className 1`] = `
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -220,6 +222,7 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -324,6 +327,7 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -428,6 +432,7 @@ exports[`<Tabs /> > should allow for higher order components 1`] = `
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -483,6 +488,7 @@ exports[`<Tabs /> > should allow string children 1`] = `
 >
   Foo
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -567,6 +573,7 @@ exports[`<Tabs /> > validation > should allow other DOM nodes 1`] = `
       class="tabs-container"
     >
       <ul
+        aria-orientation="horizontal"
         class="react-tabs__tab-list"
         data-rttablist="true"
         role="tablist"
@@ -635,6 +642,7 @@ exports[`<Tabs /> > validation > should allow random order for elements 1`] = `
     Hello Foo
   </div>
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -682,6 +690,7 @@ exports[`<Tabs /> > validation > should be okay with rendering just TabList 1`] 
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -702,6 +711,7 @@ exports[`<Tabs /> > validation > should gracefully render null 1`] = `
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
@@ -737,6 +747,7 @@ exports[`<Tabs /> > validation > should not throw a warning when wrong element i
   data-rttabs="true"
 >
   <ul
+    aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
