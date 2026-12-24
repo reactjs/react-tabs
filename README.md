@@ -91,7 +91,7 @@ export default () => (
 
 ## Components
 
-Each group uses one `TabList`. Every `Tab` in the list needs a `TabPanel` with the same `itemKey`. Panels can be rendered in a different order from the tabs.
+Each group uses one `TabList`. Every `Tab` in the list needs a `TabPanel` with the same `itemKey`. Panels can render in a different order from the tabs. Keep both elements inside the same `Tabs` group in the DOM, even when using portals.
 
 ### &lt;Tabs /&gt;
 
@@ -165,7 +165,7 @@ Panel elements stay mounted. By default only the selected panel renders its cont
 
 Called before a mouse or keyboard selection, including when a user activates the current tab. Return `false` to cancel the selection. The event is a React mouse or keyboard event.
 
-If an uncontrolled group loses the selected tab, the first enabled tab with a matching panel becomes selected. The callback fires once after that selection is applied, with `event` set to `undefined`. The return value has no effect on automatic recovery. If no replacement is available, the group waits until one appears.
+If an uncontrolled group loses the selected pair or the initial `defaultKey` has no matching pair, the first enabled tab with a matching panel becomes selected. The callback fires once after that selection is applied, with `event` set to `undefined`. The return value has no effect on automatic recovery. If no replacement is available, the group waits until one appears.
 
 #### selectedKey: `TabKey`
 
@@ -287,12 +287,14 @@ Set `defaultKey` to the initial selection. The group manages selection after tha
 
 Set `selectedKey` and update it from `onSelect`. Use controlled mode when other parts of your app need to set the selection, such as routing or removing the currently selected item.
 
-```jsx
+In TypeScript, use `useState<TabKey>` so the setter accepts both string and numeric keys. In JavaScript, omit the `type TabKey` import and the `<TabKey>` annotation.
+
+```tsx
 import { useState } from 'react';
-import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import { Tab, TabList, TabPanel, Tabs, type TabKey } from 'react-tabs';
 
 function AccountTabs() {
-  const [selectedKey, setSelectedKey] = useState('overview');
+  const [selectedKey, setSelectedKey] = useState<TabKey>('overview');
 
   return (
     <Tabs selectedKey={selectedKey} onSelect={setSelectedKey}>

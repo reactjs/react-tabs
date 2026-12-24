@@ -41,7 +41,24 @@ function AccountTabs() {
 }
 ```
 
-Keys can be nonempty strings or finite numbers. Match the type on both sides, since `1` and `'1'` are different keys. Keep the panel element mounted even if its contents load on demand.
+Keys can be nonempty strings or finite numbers. Match the type on both sides, since `1` and `'1'` are different keys.
+
+### Keep each panel mounted inside its group
+
+**What changed**
+
+In v6, a tab without a panel could still trigger `onSelect` despite a development warning. v7 checks the rendered DOM for a matching pair before activating a tab. Clicks and keyboard navigation skip unpaired tabs, even in controlled mode.
+
+**How to migrate**
+
+Use one `<TabList>` per `<Tabs>` group and put every `<Tab>` inside that list. Render exactly one matching `<TabPanel>` for each tab. If you load content on demand, move the condition inside the panel.
+
+```diff
+- {billing && <TabPanel itemKey="billing">{billing}</TabPanel>}
++ <TabPanel itemKey="billing">{billing ?? 'Loading…'}</TabPanel>
+```
+
+Keep the list, tabs and panels under the same `<Tabs>` element in the DOM. A portal that renders the panel outside the group breaks the pairing, even when the panel receives React context. If you need a portal, keep the panel in place and portal only its contents. With `forceRender` or `forceRenderTabPanel`, manage the visibility of those contents yourself because the panel's `hidden` attribute only affects its DOM descendants.
 
 ### Account for hidden panels in exit animations
 
@@ -85,6 +102,53 @@ Store the active `itemKey` in state, pass it as `selectedKey`, and update it in 
 + <Tabs selectedKey={activeKey} onSelect={setActiveKey}>
 ```
 
+In TypeScript, use `useState<TabKey>` when passing the setter directly to `onSelect`. TypeScript infers a string key from `useState('billing')`, while `onSelect` can also supply numbers.
+
+```tsx
+import { useState } from 'react';
+import { Tab, TabList, TabPanel, Tabs, type TabKey } from 'react-tabs';
+
+type Section = { id: string; label: string; content?: string };
+
+function SettingsTabs({ sections }: { sections: Section[] }) {
+  const [activeKey, setActiveKey] = useState<TabKey>('billing');
+
+  return (
+    <Tabs selectedKey={activeKey} onSelect={setActiveKey}>
+      <TabList aria-label="Settings">
+        {sections.map(({ id, label }) => (
+          <Tab key={id} itemKey={id}>
+            {label}
+          </Tab>
+        ))}
+      </TabList>
+      {sections.map(({ id, content }) => (
+        <TabPanel key={id} itemKey={id}>
+          {content ?? 'Loading…'}
+        </TabPanel>
+      ))}
+    </Tabs>
+  );
+}
+```
+
+When mapping a list, pass the stable ID twice. React uses `key` to preserve each element's identity when the list changes. `react-tabs` uses `itemKey` to pair tabs with panels and track selection.
+
+### Check selection props and wrapper defaults
+
+**What changed**
+
+v7 throws during rendering for invalid selection props, including in production. In v6, several of these checks ran only in development.
+
+**How to migrate**
+
+- Remove `defaultIndex` and `selectedIndex` from JSX and from objects you spread onto `<Tabs>`. Even `defaultIndex={undefined}` throws.
+- Supply exactly one of `defaultKey` or `selectedKey`. Use a nonempty string or finite number for that key and for every `itemKey`. Values such as `null`, `''`, `NaN` and `Infinity` are invalid.
+- Pass a function for `onSelect` in controlled mode. In uncontrolled mode, omit the handler or pass a function.
+- Keep the group controlled or uncontrolled for its lifetime. If the selection comes from an API, wait for a valid key before mounting or start with a controlled key.
+
+Duplicate `itemKey` values among tabs or among panels, missing matches and misplaced tabs produce development warnings. In production, the group still skips invalid pairs. Multiple tab lists in one group prevent all tabs in that group from activating.
+
 ### Use keys in `onSelect`
 
 **What changed**
@@ -105,15 +169,31 @@ v6 declared the `onSelect` event as a DOM `Event`. v7 types user interactions as
 
 Let TypeScript infer the event type in your handler. If a helper expects a DOM `Event`, guard against `undefined` and pass `event.nativeEvent`.
 
-### Handle automatic selection when a tab is removed
+### Handle automatic selection on mount and removal
 
 **What changed**
 
-In v6, removing a tab could shift the selection to another item at the same index. In v7, removing another tab preserves the selected key. If you remove the selected tab from an uncontrolled group, v7 selects the first enabled tab with a matching panel and calls `onSelect` with `undefined` as the event.
+In v6, removing a tab could shift the selection to another item at the same index. In v7, removing another tab preserves the selected key. If the selected pair disappears or the initial `defaultKey` has no matching pair, an uncontrolled group selects the first enabled pair in tab order. If none is available, it waits until one appears.
+
+The group reports an automatic replacement with `undefined` as the event, even before the first user interaction. For example, if `defaultKey="billing"` and only Overview is available on mount, the group calls `onSelect('overview', 'billing', undefined)` after selecting Overview.
 
 **How to migrate**
 
-Check that the event exists before reading it in `onSelect`. Returning `false` still cancels mouse and keyboard selections. The callback reports an automatic replacement after it has already been selected.
+Check that the event exists before reading it or recording a user interaction. Returning `false` cancels mouse and keyboard selections. It cannot undo an automatic replacement.
+
+If Billing loads later, the uncontrolled group stays on Overview. Changing `defaultKey` after mount also leaves the selection unchanged. To wait for Billing, use [controlled selection](#replace-selectedindex-with-selectedkey) as in the example above. With `selectedKey="billing"`, the group shows no selection until the pair appears or you choose another key.
+
+### Review click and keyboard handlers
+
+**What changed**
+
+v6 overwrote `onClick` and `onKeyDown` props on `<Tabs>`. In v7, those handlers run before the built-in handlers for events that reach the group, including events from panel content.
+
+**How to migrate**
+
+Check for duplicate work if you already handle selection in `onSelect`. Calling `event.preventDefault()` in a child handler or on `<Tabs>` skips built-in handling for that event, so it won't trigger `onSelect`. For example, a link inside a tab that prevents navigation also prevents tab selection.
+
+Keyboard shortcuts apply when the tab itself has focus. A nested button handles Enter and Space normally. If its click should operate only the button, call `event.stopPropagation()` in the button's click handler so the click doesn't also select the tab.
 
 ### Match horizontal arrow navigation to the tab group's direction
 
@@ -121,9 +201,32 @@ Check that the event exists before reading it in `onSelect`. Returning `false` s
 
 In v6, left and right arrow keys used the `direction` prop and defaulted to LTR, even when the tab group displayed right-to-left. In v7, the keys follow the group's rendered direction, which can come from HTML or CSS. A group that inherits RTL from the page now also uses RTL arrow navigation.
 
+v7 also maps `direction="rtl"` to the HTML `dir="rtl"` attribute on the group. This can change layout and text direction inside the panels. An explicit `dir` prop takes precedence over `direction` for the HTML attribute.
+
 **How to migrate**
 
 If horizontal navigation should follow the page, let the group inherit its direction. If the group should stay left-to-right on an RTL page, set `dir="ltr"` on `<Tabs>` and make sure any CSS `direction` rule on the group also uses `ltr`.
+
+If the tabs should run right-to-left but a panel contains left-to-right text, set `dir="ltr"` on that `<TabPanel>`. Check vertical navigation separately. As in v6, `direction="rtl"` reverses Up and Down, while `dir="rtl"` alone does not.
+
+### Update DOM selectors and keyboard tests
+
+**What changed**
+
+Generated tab and panel IDs now include the encoded item key in place of the tab's position. The internal `data-rttab` attribute now contains the serialized key. Keyboard shortcuts read the logical `event.key` value. A synthetic event with only `code` no longer activates a shortcut.
+
+**How to migrate**
+
+Query tabs and panels by role and accessible name. To test their association, compare the tab's `aria-controls` with the panel's actual `id`. Avoid hard-coding generated IDs or `data-rttab` values in tests and styles.
+
+```diff
+- const tab = document.querySelector('[data-rttab="true"]');
+- fireEvent.keyDown(tab, { code: 'ArrowRight' });
++ const tab = screen.getByRole('tab', { name: 'Overview' });
++ fireEvent.keyDown(tab, { key: 'ArrowRight' });
+```
+
+For Space, use `{ key: ' ' }` with a single space.
 
 ### Pass a number for the HTML `tabindex` attribute
 
@@ -209,11 +312,13 @@ type TrackedTabsProps = TabsProps & { analyticsName: string };
 
 **What changed**
 
-v6 shipped a CommonJS build and an ESM build for bundlers. v7 ships a single native ES module build and declares its public entry points with `exports`.
+v6 shipped a CommonJS build and an ESM build for bundlers. v7 ships a single native ES module build targeting ES2020 and declares its public entry points with `exports`.
 
 **How to migrate**
 
 Import components from `react-tabs`. If you used a deep import from `react-tabs/lib/` or `react-tabs/esm/`, switch to the package root. The documented stylesheet paths, such as `react-tabs/style/react-tabs.css`, still work.
+
+Check that your build tools and target browsers can parse optional chaining (`?.`) and nullish coalescing (`??`). If your build skips dependencies and your targets need older syntax, include `react-tabs` in your transpilation step. See [browser compatibility](README.md#browsers) for the syntax requirements and supported browsers.
 
 If your CommonJS app calls `require('react-tabs')`, use a Node version with synchronous ESM support, such as Node 22.12 or newer. On older versions, load the package with dynamic `import('react-tabs')`.
 
