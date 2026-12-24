@@ -871,6 +871,27 @@ describe('<Tabs />', () => {
     },
   );
 
+  test('suppresses the focus ring only for pointer clicks', async () => {
+    render(createTabs());
+    const first = screen.getByTestId('tab1');
+    const second = screen.getByTestId('tab2');
+    const focusFirst = vi.spyOn(first, 'focus');
+    const focusSecond = vi.spyOn(second, 'focus');
+
+    await userEvent.click(second);
+    expect(second).toHaveFocus();
+    expect(focusSecond).toHaveBeenLastCalledWith({ focusVisible: false });
+
+    await userEvent.keyboard('[ArrowLeft]');
+    expect(first).toHaveFocus();
+    expect(focusFirst).not.toHaveBeenCalledWith({ focusVisible: false });
+
+    focusSecond.mockClear();
+    fireEvent.click(second, { detail: 0 });
+    expect(second).toHaveFocus();
+    expect(focusSecond).not.toHaveBeenCalledWith({ focusVisible: false });
+  });
+
   test('should not focus tabs if focusTabOnClick is false', async () => {
     render(createTabs({ focusTabOnClick: false }));
     const firstTab = screen.getByTestId('tab1');

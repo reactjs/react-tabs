@@ -29,6 +29,11 @@ interface Recovery {
   previousKey: TabKey;
 }
 
+interface PendingFocus {
+  key: TabKey;
+  options: FocusOptions | undefined;
+}
+
 function canKeepFocus(root: HTMLDivElement, tab: Element) {
   return root.contains(tab) && tab.hasAttribute('tabindex');
 }
@@ -80,7 +85,7 @@ const Tabs = (props: TabsProps) => {
   const [missing, setMissing] = useState<MissingSelection>();
   // Recovery and focus reuse the entries collected by the refresh effect below.
   const entriesRef = useRef<TabEntry[]>([]);
-  const pendingFocusKeyRef = useRef<TabKey | undefined>(undefined);
+  const pendingFocusRef = useRef<PendingFocus | undefined>(undefined);
   const previousSelectionRef = useRef<TabKey | undefined>(undefined);
   const initialFocusPendingRef = useRef(defaultFocus);
   const lastFocusedTabRef = useRef<Element | null>(null);
@@ -110,7 +115,7 @@ const Tabs = (props: TabsProps) => {
           ? target
           : null;
       initialFocusPendingRef.current = false;
-      pendingFocusKeyRef.current = undefined;
+      pendingFocusRef.current = undefined;
     }
 
     const trackBlur = (event: FocusEvent) => {
@@ -220,16 +225,16 @@ const Tabs = (props: TabsProps) => {
     if (!initialFocus && !selectionChanged) return;
 
     // Controlled selection can commit several renders after the click.
-    const explicitFocus = pendingFocusKeyRef.current === selectedKey;
-    pendingFocusKeyRef.current = undefined;
+    const pending = pendingFocusRef.current;
+    pendingFocusRef.current = undefined;
     if (selectedKey === undefined) return;
 
     const entries = entriesRef.current;
     const selected = entries.find(({ key }) => key === selectedKey);
     if (!selected) return;
-    if (initialFocus || explicitFocus) {
+    if (initialFocus || pending?.key === selectedKey) {
       initialFocusPendingRef.current = false;
-      selected.node.focus();
+      selected.node.focus(initialFocus ? undefined : pending?.options);
     } else {
       // Reading activeElement may fail in a detached or cross-origin frame.
       let hadTabFocus: boolean;
@@ -250,15 +255,20 @@ const Tabs = (props: TabsProps) => {
   }, [selectedKey]);
 
   function select({ key, node }: TabEntry, event: TabEvent) {
-    pendingFocusKeyRef.current = focusTabOnClick ? key : undefined;
+    // Clicks from keyboards and assistive technology can have a zero click count.
+    const options =
+      event.type === 'click' && event.detail > 0
+        ? { focusVisible: false }
+        : undefined;
+    pendingFocusRef.current = focusTabOnClick ? { key, options } : undefined;
     if (onSelect?.(key, requestedKey, event) === false) {
-      pendingFocusKeyRef.current = undefined;
+      pendingFocusRef.current = undefined;
       return;
     }
     // Reactivating the selected tab won't trigger the selection effect.
-    if (key === selectedKey && pendingFocusKeyRef.current === key) {
-      pendingFocusKeyRef.current = undefined;
-      node.focus();
+    if (key === selectedKey && pendingFocusRef.current?.key === key) {
+      pendingFocusRef.current = undefined;
+      node.focus(options);
     }
     if (!isControlled) {
       pendingRecoveryRef.current = undefined;

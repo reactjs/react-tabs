@@ -76,7 +76,12 @@ module.exports = {
         ],
       },
       {
-        test: /\.(less|css)$/,
+        test: /\.css$/,
+        use: [MiniCssExtractPlugin.loader, 'css-loader'],
+        sideEffects: true,
+      },
+      {
+        test: /\.less$/,
         use: [MiniCssExtractPlugin.loader, 'css-loader', 'less-loader'],
         sideEffects: true,
       },

@@ -212,7 +212,7 @@ In v6, all four arrows changed tabs by default. In v7, horizontal lists use Left
 | `disableLeftRightKeys` | Use `orientation="vertical"`. |
 | Both flags enabled | There is no built-in mode that disables all arrow navigation. Choose an orientation or handle the keys in your custom tabs. |
 
-Set `orientation` on `<Tabs>`. It controls keyboard navigation and sets `aria-orientation` on `<TabList>`, overriding any value passed directly to the list. Keep your layout in CSS.
+Set `orientation` on `<Tabs>`. It controls keyboard navigation and sets `aria-orientation` on `<TabList>`, overriding any value passed directly to the list. The [example stylesheets](README.md#styling) use this attribute for layout. If you write your own CSS, make sure the layout matches the orientation.
 
 ```diff
 - <Tabs defaultIndex={0} disableLeftRightKeys>
@@ -368,11 +368,28 @@ v6 shipped a CommonJS build and an ESM build for bundlers. v7 ships a single nat
 
 **How to migrate**
 
-Import components from `react-tabs`. If you used a deep import from `react-tabs/lib/` or `react-tabs/esm/`, switch to the package root. The documented stylesheet paths, such as `react-tabs/style/react-tabs.css`, still work.
+Import components from `react-tabs`. If you used a deep import from `react-tabs/lib/` or `react-tabs/esm/`, switch to the package root.
 
 Check that your build tools and target browsers can parse optional chaining (`?.`) and nullish coalescing (`??`). If your build skips dependencies and your targets need older syntax, include `react-tabs` in your transpilation step. See [browser compatibility](README.md#browsers) for the syntax requirements and supported browsers.
 
 If your CommonJS app calls `require('react-tabs')`, use a Node version with synchronous ESM support, such as Node 22.12 or newer. On older versions, load the package with dynamic `import('react-tabs')`.
+
+### Replace the v6 stylesheet imports
+
+**What changed**
+
+v7 removes `react-tabs/style/react-tabs.css`, `react-tabs/style/react-tabs.scss` and `react-tabs/style/react-tabs.less`. The components still load no CSS automatically. The five optional examples ship as plain CSS.
+
+**How to migrate**
+
+If you already supply all your styles, no import changes are needed. Otherwise, remove the old import from your JavaScript, Sass or Less and choose one [example stylesheet](README.md#styling). Connected is closest to the old bordered tabs.
+
+```diff
+- import 'react-tabs/style/react-tabs.css';
++ import 'react-tabs/style/connected.css';
+```
+
+To keep the v6 appearance, copy the old stylesheet into your app before upgrading. If you adopt a new example, review overrides for spacing, borders and focus. The examples use modern CSS features including `@layer`, `:has()` and `light-dark()`.
 
 ### Import types from the package root
 

@@ -50,9 +50,9 @@ The npm package ships ES2020 JavaScript as native ESM. The table shows the earli
 
 These browser versions are roughly seven years old as of December 2026.
 
-The library also uses `Element.closest()` for tab navigation and `MutationObserver` to track changes to tabs and panels. Both are available in the versions above, and the default CSS adds no newer browser requirement. [Element.closest() support](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest#browser_compatibility) · [MutationObserver support](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver#browser_compatibility)
+The library also uses `Element.closest()` for tab navigation and `MutationObserver` to track changes to tabs and panels. Both are available in the versions above. [Element.closest() support](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest#browser_compatibility) · [MutationObserver support](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver#browser_compatibility)
 
-These versions describe the package's feature requirements. Your React renderer and application build can set a higher minimum. A browser build tool also needs to resolve the package's React and `clsx` imports and handle `process.env.NODE_ENV`.
+These versions describe the JavaScript requirements. The optional [example stylesheets](#styling) use newer CSS features including `@layer`, `:has()` and `light-dark()`. Your React renderer and application build can also set a higher minimum. A browser build tool needs to resolve the package's React and `clsx` imports and handle `process.env.NODE_ENV`.
 
 ### Server-side rendering
 
@@ -64,11 +64,10 @@ In frameworks with React Server Components, such as the Next.js App Router, you 
 
 ## Basic Example
 
-`react-tabs` ships as native ESM. Import components from `react-tabs` and stylesheets from `react-tabs/style/`. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#switch-to-the-esm-package-entry-point) for CommonJS consumers.
+`react-tabs` ships as native ESM and loads no CSS. Use your own styles or try an [example stylesheet](#styling). See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#switch-to-the-esm-package-entry-point) for CommonJS consumers.
 
 ```js
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import 'react-tabs/style/react-tabs.css';
 
 export default () => (
   <Tabs defaultKey="overview">
@@ -168,7 +167,7 @@ If an uncontrolled group loses the selected pair or the initial `defaultKey` has
 
 > default: `"horizontal"`
 
-Choose the orientation that matches your CSS layout. `<Tabs>` sets `aria-orientation` on its `<TabList>` and handles the corresponding arrow keys.
+Choose the orientation that matches your CSS layout. `<Tabs>` sets `aria-orientation` on its `<TabList>` and handles the corresponding arrow keys. The [example stylesheets](#styling) follow this setting automatically.
 
 - Horizontal lists use Left and Right. In RTL, Left selects the next tab. Up and Down remain available for scrolling.
 - Vertical lists use Down for the next tab and Up for the previous tab, including in RTL. Left and Right keep their native behavior.
@@ -257,7 +256,7 @@ Overrides the tab's position in the keyboard tab order. Use `tabIndex={0}` to in
 
 If you specify additional props on the `<TabPanel />` component they will be forwarded to the rendered `<div />`.
 
-Inactive panels get the HTML `hidden` attribute and are hidden without the default stylesheet. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#account-for-hidden-panels-in-exit-animations) if you animate panels when they become inactive.
+Inactive panels get the HTML `hidden` attribute and stay hidden without CSS. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#account-for-hidden-panels-in-exit-animations) if you animate panels when they become inactive.
 
 #### itemKey: `TabKey`
 
@@ -327,39 +326,37 @@ function AccountTabs() {
 
 ## Styling
 
-react-tabs does not include any style loading by default. Default stylesheets are provided and can be included in your application if desired.
+Start with your own CSS. The components expose class names and ARIA attributes for styling. For example, target `.react-tabs__tab[aria-selected="true"]` for the selected tab and `.react-tabs__tab:focus-visible` for keyboard focus. Keep focus visible even when the tab is selected.
 
-### Webpack
+### Optional example stylesheets
 
-When using webpack and an appropriate loader (`css-loader`, `sass-loader`, `less-loader` or `style-loader`) you can simply import the default stylesheet.
+For a quick start, import **one** example in your app's entry point. Each uses the default class names and applies to all matching groups.
 
 ```js
-import 'react-tabs/style/react-tabs.css';
-// or
-import 'react-tabs/style/react-tabs.scss';
-// or
-import 'react-tabs/style/react-tabs.less';
+import 'react-tabs/style/underline.css';
 ```
 
-### SASS
+| Stylesheet                           | Selected tab                                     |
+| ------------------------------------ | ------------------------------------------------ |
+| [underline.css](style/underline.css) | A line below the tab or alongside a vertical list |
+| [segmented.css](style/segmented.css) | A raised segment on a shared background           |
+| [pills.css](style/pills.css)         | A filled pill                                    |
+| [connected.css](style/connected.css) | A tab joined to the bordered panel                |
+| [soft.css](style/soft.css)           | A tinted background and a dot                     |
 
-When using SASS you can easily import the default styles
+All five examples support horizontal and vertical tabs, RTL and keyboard focus. Horizontal tabs wrap when space runs out. For vertical layout, use `<Tabs orientation="vertical">` with `<TabList>` and the panels as direct children. The list moves to the right in RTL.
 
-```scss
-@import '../../path/to/node_modules/react-tabs/style/react-tabs.scss';
+Each stylesheet imports [shared CSS](style/_base.css). Override its custom properties on the group to adjust colors and spacing. Colors follow the inherited `color-scheme`. This example gives Underline a teal accent in both light and dark mode.
+
+```css
+.react-tabs {
+  color-scheme: light dark;
+  --react-tabs-accent: light-dark(#00786a, #5addc4);
+  --react-tabs-padding: 0.75rem;
+}
 ```
 
-### LESS
-
-When using LESS you can easily import the default styles
-
-```scss
-@import '../../path/to/node_modules/react-tabs/style/react-tabs.less';
-```
-
-### Custom Style
-
-You can also always just simply copy the default style to your own css/scss/less and modify it to your own needs. The changelog will always tell you when classes change and we also consider changes that break the styling as semver major.
+The examples use the `react-tabs` cascade layer so ordinary unlayered CSS can override them. If you copy an example, copy `_base.css` alongside it. Changes that break the documented class names are semver major changes.
 
 ### Custom Components
 
