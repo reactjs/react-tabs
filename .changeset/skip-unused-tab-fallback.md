@@ -2,4 +2,4 @@
 'react-tabs': patch
 ---
 
-Avoid an extra render when the first enabled tab changes and the current selection still has a matching tab and panel.
+Avoid extra renders when mounting or selecting a tab with a matching panel, or when another tab becomes disabled. Skip rescanning the group when only panel content changes.

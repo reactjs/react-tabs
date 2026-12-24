@@ -2,4 +2,4 @@
 'react-tabs': patch
 ---
 
-Apply the default `TabPanel` classes when `className` or `selectedClassName` is explicitly `undefined`.
+Keep the default classes on `TabList`, `Tab` and `TabPanel` when a wrapper passes `undefined` for `className`, `selectedClassName` or `disabledClassName`.

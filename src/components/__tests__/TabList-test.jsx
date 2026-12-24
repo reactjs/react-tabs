@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
 import Tab from '../Tab';
 import TabList from '../TabList';
 import TabPanel from '../TabPanel';
@@ -36,6 +37,37 @@ describe('<TabList />', () => {
 
   test('should accept className', () => {
     expectToMatchSnapshot(<TabList className="foobar" />);
+  });
+
+  test('keeps the default list and tab classes for explicit undefined props', () => {
+    const { getByRole } = render(
+      <Tabs defaultKey="active">
+        <TabList className={undefined}>
+          <Tab
+            itemKey="active"
+            className={undefined}
+            selectedClassName={undefined}
+          >
+            Active
+          </Tab>
+          <Tab itemKey="disabled" disabled disabledClassName={undefined}>
+            Disabled
+          </Tab>
+        </TabList>
+        <TabPanel itemKey="active" />
+        <TabPanel itemKey="disabled" />
+      </Tabs>,
+    );
+
+    expect(getByRole('tablist')).toHaveClass('react-tabs__tab-list');
+    expect(getByRole('tab', { name: 'Active' })).toHaveClass(
+      'react-tabs__tab react-tabs__tab--selected',
+      { exact: true },
+    );
+    expect(getByRole('tab', { name: 'Disabled' })).toHaveClass(
+      'react-tabs__tab react-tabs__tab--disabled',
+      { exact: true },
+    );
   });
 
   test('should pass through custom properties', () => {

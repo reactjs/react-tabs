@@ -109,6 +109,97 @@ test('does not commit again when an earlier unselected tab becomes disabled', ()
   );
 });
 
+test('mounts and selects a paired tab in one commit each', async () => {
+  const onRender = vi.fn();
+  render(
+    <Profiler id="tabs" onRender={onRender}>
+      {group(['active', 'next'])}
+    </Profiler>,
+  );
+  expect(onRender).toHaveBeenCalledOnce();
+  onRender.mockClear();
+
+  await userEvent.click(screen.getByRole('tab', { name: 'next' }));
+
+  expect(screen.getByRole('tab', { selected: true })).toHaveFocus();
+  expect(onRender).toHaveBeenCalledOnce();
+});
+
+test('does not rescan the group when panel content changes', async () => {
+  function Content() {
+    const [expanded, setExpanded] = useState(false);
+    return (
+      <>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          Toggle
+        </button>
+        <input aria-disabled={!expanded} />
+        {expanded && <p>Details</p>}
+      </>
+    );
+  }
+  const { container } = render(
+    <Tabs defaultKey="active">
+      <TabList>
+        <Tab itemKey="active">Active</Tab>
+      </TabList>
+      <TabPanel itemKey="active">
+        <Content />
+      </TabPanel>
+    </Tabs>,
+  );
+  const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
+  const toggle = screen.getByRole('button');
+
+  await userEvent.click(toggle);
+  expect(screen.getByText('Details')).toBeVisible();
+  await userEvent.click(toggle);
+
+  expect(query).not.toHaveBeenCalled();
+});
+
+test('recovers when a child inserts a wrapper containing a tab and panel', async () => {
+  function Items() {
+    const [loaded, setLoaded] = useState(false);
+    if (!loaded) {
+      return (
+        <button type="button" onClick={() => setLoaded(true)}>
+          Load tabs
+        </button>
+      );
+    }
+    return (
+      <section>
+        <TabList>
+          <Tab itemKey="first">First</Tab>
+        </TabList>
+        <TabPanel itemKey="first">First content</TabPanel>
+      </section>
+    );
+  }
+  const onSelect = vi.fn();
+  render(
+    <Tabs defaultKey="missing" onSelect={onSelect}>
+      <Items />
+    </Tabs>,
+  );
+
+  await userEvent.click(screen.getByRole('button'));
+
+  expect(await screen.findByRole('tab', { selected: true })).toHaveTextContent(
+    'First',
+  );
+  expect(onSelect).toHaveBeenCalledExactlyOnceWith(
+    'first',
+    'missing',
+    undefined,
+  );
+});
+
 test('recovers from removal inside a wrapper and notifies once after the replacement is applied', async () => {
   function Items() {
     const [showActive, setShowActive] = useState(true);

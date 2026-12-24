@@ -9,6 +9,7 @@ import {
   type MouseEvent,
 } from 'react';
 import {
+  affectsTabCollection,
   getTabCollection,
   getTabEntries,
   getTabEventTarget,
@@ -18,9 +19,8 @@ import {
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
 import { isTabKey, TabsContext } from './TabsContext.js';
 
-interface Availability {
+interface MissingSelection {
   key: TabKey;
-  paired: boolean;
   firstEnabled: TabKey | undefined;
 }
 
@@ -78,7 +78,9 @@ const Tabs = (props: TabsProps) => {
   }
 
   const [localKey, setLocalKey] = useState(initialKey);
-  const [availability, setAvailability] = useState<Availability>();
+  const [missing, setMissing] = useState<MissingSelection>();
+  // Recovery and focus reuse the entries collected by the refresh effect below.
+  const entriesRef = useRef<TabEntry[]>([]);
   const pendingFocusKeyRef = useRef<TabKey | undefined>(undefined);
   const previousSelectionRef = useRef<TabKey | undefined>(undefined);
   const initialFocusPendingRef = useRef(defaultFocus);
@@ -96,9 +98,9 @@ const Tabs = (props: TabsProps) => {
   );
 
   const requestedKey = controlledKey ?? localKey;
-  const missing = availability?.key === requestedKey && !availability.paired;
-  const selectedKey = missing ? undefined : requestedKey;
-  const fallbackKey = missing ? availability.firstEnabled : undefined;
+  const unavailable = missing?.key === requestedKey;
+  const selectedKey = unavailable ? undefined : requestedKey;
+  const fallbackKey = unavailable ? missing.firstEnabled : undefined;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -147,6 +149,7 @@ const Tabs = (props: TabsProps) => {
     const refresh = () => {
       const collection = getTabCollection(root);
       const entries = getTabEntries(collection);
+      entriesRef.current = entries;
       if (process.env.NODE_ENV !== 'production') {
         const problems = getTabProblems(collection);
         for (const problem of problems) {
@@ -156,11 +159,12 @@ const Tabs = (props: TabsProps) => {
         }
         reportedProblemsRef.current = problems;
       }
-      const paired = entries.some(({ key }) => key === requestedKey);
-      const firstEnabled = paired
-        ? undefined
-        : entries.find(({ disabled }) => !disabled)?.key;
-      if (!isControlled && !paired && firstEnabled !== undefined) {
+      if (entries.some(({ key }) => key === requestedKey)) {
+        if (missing) setMissing(undefined);
+        return;
+      }
+      const firstEnabled = entries.find(({ disabled }) => !disabled)?.key;
+      if (!isControlled && firstEnabled !== undefined) {
         pendingRecoveryRef.current = {
           key: firstEnabled,
           previousKey: pendingRecoveryRef.current?.previousKey ?? requestedKey,
@@ -168,17 +172,20 @@ const Tabs = (props: TabsProps) => {
         setLocalKey(firstEnabled);
         return;
       }
-      setAvailability((current) =>
-        current?.key === requestedKey &&
-        current.paired === paired &&
-        current.firstEnabled === firstEnabled
-          ? current
-          : { key: requestedKey, paired, firstEnabled },
-      );
+      if (
+        missing?.key !== requestedKey ||
+        missing.firstEnabled !== firstEnabled
+      ) {
+        setMissing({ key: requestedKey, firstEnabled });
+      }
     };
 
     const Observer = root.ownerDocument.defaultView?.MutationObserver;
-    const observer = Observer && new Observer(refresh);
+    const observer =
+      Observer &&
+      new Observer((records) => {
+        if (records.some(affectsTabCollection)) refresh();
+      });
     observer?.observe(root, {
       subtree: true,
       childList: true,
@@ -192,20 +199,19 @@ const Tabs = (props: TabsProps) => {
     });
     refresh();
     return () => observer?.disconnect();
-  }, [children, isControlled, requestedKey]);
+  }, [children, isControlled, missing, requestedKey]);
 
   useEffect(() => {
     const recovery = pendingRecoveryRef.current;
     if (
       recovery &&
       recovery.key === selectedKey &&
-      availability?.key === selectedKey &&
-      availability.paired
+      entriesRef.current.some(({ key }) => key === selectedKey)
     ) {
       pendingRecoveryRef.current = undefined;
       onSelect?.(recovery.key, recovery.previousKey, undefined);
     }
-  }, [availability, onSelect, selectedKey]);
+  }, [onSelect, selectedKey]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -220,7 +226,7 @@ const Tabs = (props: TabsProps) => {
     pendingFocusKeyRef.current = undefined;
     if (selectedKey === undefined) return;
 
-    const entries = getTabEntries(getTabCollection(root));
+    const entries = entriesRef.current;
     const selected = entries.find(({ key }) => key === selectedKey);
     if (!selected) return;
     if (initialFocus || explicitFocus) {
@@ -243,7 +249,7 @@ const Tabs = (props: TabsProps) => {
       }
       if (hadTabFocus) selected.node.focus();
     }
-  }, [availability, environment, selectedKey]);
+  }, [environment, selectedKey]);
 
   function select({ key, node }: TabEntry, event: TabEvent) {
     pendingFocusKeyRef.current = focusTabOnClick ? key : undefined;

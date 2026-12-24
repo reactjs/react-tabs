@@ -4,28 +4,19 @@ import { getItemIdentity, TabsContext } from './TabsContext.js';
 import cx from 'clsx';
 
 const DEFAULT_CLASS = 'react-tabs__tab';
-const defaultProps = {
-  className: DEFAULT_CLASS,
-  disabledClassName: `${DEFAULT_CLASS}--disabled`,
-  selectedClassName: `${DEFAULT_CLASS}--selected`,
-};
 
-const Tab = (props: TabProps) => {
+const Tab = ({
+  children,
+  className = DEFAULT_CLASS,
+  disabled,
+  disabledClassName = `${DEFAULT_CLASS}--disabled`,
+  id: ownId,
+  itemKey,
+  selectedClassName = `${DEFAULT_CLASS}--selected`,
+  tabIndex,
+  ...attributes
+}: TabProps) => {
   const group = use(TabsContext);
-  const {
-    children,
-    className,
-    disabled,
-    disabledClassName,
-    id: ownId,
-    itemKey,
-    selectedClassName,
-    tabIndex,
-    ...attributes
-  } = {
-    ...defaultProps,
-    ...props,
-  };
   const { tabId, panelId, token } = getItemIdentity(group?.id, itemKey);
   const selected = group?.selectedKey === itemKey;
   const tabbable = selected || group?.fallbackKey === itemKey;

@@ -6,7 +6,7 @@ export type TabEvent =
 
 export type TabKey = string | number;
 
-type OnSelect = (
+export type TabsOnSelect = (
   key: TabKey,
   previousKey: TabKey,
   event: TabEvent | undefined,
@@ -32,8 +32,12 @@ interface TabsOptions extends Omit<
 
 export type TabsProps = TabsOptions &
   (
-    | { selectedKey: TabKey; defaultKey?: never; onSelect: OnSelect }
-    | { selectedKey?: never; defaultKey: TabKey; onSelect?: OnSelect }
+    | { selectedKey: TabKey; defaultKey?: never; onSelect: TabsOnSelect }
+    | {
+        selectedKey?: never;
+        defaultKey: TabKey;
+        onSelect?: TabsOnSelect | undefined;
+      }
   );
 
 export interface TabListProps extends Omit<

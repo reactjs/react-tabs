@@ -3,7 +3,7 @@ import type { TabEvent, TabKey } from '../types.js';
 
 export interface TabEntry {
   key: TabKey;
-  node: HTMLLIElement;
+  node: HTMLElement;
   disabled: boolean;
 }
 
@@ -28,17 +28,41 @@ function groupByToken<T extends Element>(nodes: T[], attribute: string) {
   return groups;
 }
 
+const tabSelector = 'li[data-rttab]';
+const collectionSelector = `[data-rttablist], ${tabSelector}, [data-rttabpanel]`;
+
+function containsTabElement(node: Node) {
+  if (node.nodeType !== 1) return false;
+  const element = node as Element;
+  return (
+    element.matches(collectionSelector) ||
+    !!element.querySelector(collectionSelector)
+  );
+}
+
+export function affectsTabCollection(record: MutationRecord) {
+  if (record.type === 'attributes') {
+    return (
+      record.attributeName !== 'aria-disabled' ||
+      (record.target as Element).matches(tabSelector)
+    );
+  }
+  return (
+    Array.from(record.addedNodes).some(containsTabElement) ||
+    Array.from(record.removedNodes).some(containsTabElement)
+  );
+}
+
 export function getTabCollection(root: HTMLDivElement) {
-  const owns = (node: Element) => node.closest('[data-rttabs]') === root;
-  const lists = Array.from(root.querySelectorAll('[data-rttablist]')).filter(
-    owns,
-  );
-  const tabs = Array.from(
-    root.querySelectorAll<HTMLLIElement>('li[data-rttab]'),
-  ).filter(owns);
-  const panels = Array.from(root.querySelectorAll('[data-rttabpanel]')).filter(
-    owns,
-  );
+  const lists: Element[] = [];
+  const tabs: HTMLElement[] = [];
+  const panels: Element[] = [];
+  root.querySelectorAll<HTMLElement>(collectionSelector).forEach((node) => {
+    if (node.closest('[data-rttabs]') !== root) return;
+    if (node.hasAttribute('data-rttablist')) lists.push(node);
+    if (node.matches(tabSelector)) tabs.push(node);
+    if (node.hasAttribute('data-rttabpanel')) panels.push(node);
+  });
   return {
     lists,
     tabs,

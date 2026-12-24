@@ -165,6 +165,8 @@ Panel elements stay mounted. By default only the selected panel renders its cont
 
 Called before a mouse or keyboard selection, including when a user activates the current tab. Return `false` to cancel the selection. The event is a React mouse or keyboard event.
 
+For TypeScript, import `TabsOnSelect` from `react-tabs` to type the entire callback. Use `TabEvent` for the event from a user interaction. The callback's third argument can also be `undefined` during automatic selection.
+
 If an uncontrolled group loses the selected pair or the initial `defaultKey` has no matching pair, the first enabled tab with a matching panel becomes selected. The callback fires once after that selection is applied, with `event` set to `undefined`. The return value has no effect on automatic recovery. If no replacement is available, the group waits until one appears.
 
 #### selectedKey: `TabKey`
