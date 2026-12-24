@@ -126,7 +126,7 @@ If set to `true` the tabs will be focused on initial render. This allows immedia
 
 #### defaultKey: `TabKey`
 
-Required in uncontrolled mode. Use the key of the tab to select on the initial render. Set either `defaultKey` or `selectedKey` for each group.
+Required in uncontrolled mode. Set `defaultKey` to the `itemKey` of the tab you want to open first. A matching key lets the server render the selected tab and its panel before JavaScript runs. In controlled mode, use `selectedKey` instead.
 
 #### dir: `"ltr" | "rtl" | "auto"`
 

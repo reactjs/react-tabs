@@ -78,6 +78,8 @@ If you animate an outgoing panel, keep `forceRender` or `forceRenderTabPanel` en
 
 In v6, uncontrolled tabs used `defaultIndex` and selected the first tab when it was omitted. In v7, they require an explicit `defaultKey`.
 
+The server can render the selected tab and its panel from a matching key. Finding the first enabled tab with a matching panel requires inspecting the DOM, so that fallback runs only on the client after mount.
+
 **How to migrate**
 
 Set `defaultKey` to the `itemKey` of the tab you want to open first. Add it even if you previously omitted `defaultIndex`.
