@@ -80,7 +80,7 @@ const code = `class Component extends React.Component {
       );
 
       tabPanels.push(
-        <TabPanel style={{ backgroundColor, color }} className="avengers-tab-panel" key={name} itemKey={name}>
+        <TabPanel style={{ backgroundColor, color }} className="avengers-tab-panel" key={name} itemKey={name} tabIndex={0}>
           {desc}
         </TabPanel>
       );
@@ -95,7 +95,7 @@ const code = `class Component extends React.Component {
           selectedTabClassName="avengers-tab--selected"
           selectedTabPanelClassName="avengers-tab-panel--selected"
         >
-          <TabList className="avengers-tab-list">{tabs}</TabList>
+          <TabList className="avengers-tab-list" aria-label="Avengers">{tabs}</TabList>
           {tabPanels}
         </Tabs>
       </div>

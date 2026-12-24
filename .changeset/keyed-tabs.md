@@ -8,12 +8,12 @@ For uncontrolled tabs, replace `defaultIndex` with `defaultKey`. An explicit ini
 
 ```tsx
 <Tabs defaultKey={0}>
-  <TabList>
+  <TabList aria-label="Account settings">
     <Tab itemKey={0}>Overview</Tab>
     <Tab itemKey={1}>Billing</Tab>
   </TabList>
-  <TabPanel itemKey={0}>Overview content</TabPanel>
-  <TabPanel itemKey={1}>Billing content</TabPanel>
+  <TabPanel itemKey={0} tabIndex={0}>Overview content</TabPanel>
+  <TabPanel itemKey={1} tabIndex={0}>Billing content</TabPanel>
 </Tabs>
 ```
 

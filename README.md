@@ -72,15 +72,15 @@ import 'react-tabs/style/react-tabs.css';
 
 export default () => (
   <Tabs defaultKey="overview">
-    <TabList>
+    <TabList aria-label="Project information">
       <Tab itemKey="overview">Overview</Tab>
       <Tab itemKey="details">Details</Tab>
     </TabList>
 
-    <TabPanel itemKey="overview">
+    <TabPanel itemKey="overview" tabIndex={0}>
       <h2>Any content 1</h2>
     </TabPanel>
-    <TabPanel itemKey="details">
+    <TabPanel itemKey="details" tabIndex={0}>
       <h2>Any content 2</h2>
     </TabPanel>
   </Tabs>
@@ -199,6 +199,8 @@ Provide a custom class name for the active tab panel.
 
 Additional props on `<TabList />` are forwarded to the rendered `<ul />`. Set `orientation` on `<Tabs>` to control the list's `aria-orientation`.
 
+Give each tab list an accessible name. If a visible heading names the group, reference its `id` with `<TabList aria-labelledby="account-heading">`. Otherwise, use a short label such as `<TabList aria-label="Account settings">`.
+
 #### className: `string | Array<string> | { [string]: boolean }`
 
 > default: `"react-tabs__tab-list"`
@@ -285,6 +287,12 @@ Provide a custom class name for the active tab panel.
 
 > This option can also be set for all `<TabPanel />` components with the prop `selectedTabPanelClassName` on `<Tabs />`.
 
+#### tabIndex: `number`
+
+By default, the panel itself is outside the tab order. If any panel starts with non-focusable content such as a heading or paragraph, set `tabIndex={0}` on every panel in the group. Pressing Tab from the tab list then focuses the active panel, even if a link appears later in the content.
+
+If every panel starts with a focusable element, omit `tabIndex` so Tab goes straight to that element.
+
 ## Controlled vs Uncontrolled mode
 
 ### Uncontrolled mode
@@ -306,12 +314,12 @@ function AccountTabs() {
 
   return (
     <Tabs selectedKey={selectedKey} onSelect={setSelectedKey}>
-      <TabList>
+      <TabList aria-label="Account settings">
         <Tab itemKey="overview">Overview</Tab>
         <Tab itemKey="billing">Billing</Tab>
       </TabList>
-      <TabPanel itemKey="overview">Account overview</TabPanel>
-      <TabPanel itemKey="billing">Billing settings</TabPanel>
+      <TabPanel itemKey="overview" tabIndex={0}>Account overview</TabPanel>
+      <TabPanel itemKey="billing" tabIndex={0}>Billing settings</TabPanel>
     </Tabs>
   );
 }

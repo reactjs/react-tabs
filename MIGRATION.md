@@ -30,12 +30,12 @@ import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
 function AccountTabs() {
   return (
     <Tabs defaultKey={0}>
-      <TabList>
+      <TabList aria-label="Account settings">
         <Tab itemKey={0}>Overview</Tab>
         <Tab itemKey={1}>Billing</Tab>
       </TabList>
-      <TabPanel itemKey={0}>Account overview</TabPanel>
-      <TabPanel itemKey={1}>Billing settings</TabPanel>
+      <TabPanel itemKey={0} tabIndex={0}>Account overview</TabPanel>
+      <TabPanel itemKey={1} tabIndex={0}>Billing settings</TabPanel>
     </Tabs>
   );
 }
@@ -54,8 +54,8 @@ In v6, a tab without a panel could still trigger `onSelect` despite a developmen
 Use one `<TabList>` per `<Tabs>` group and put every `<Tab>` inside that list. Render exactly one matching `<TabPanel>` for each tab. If you load content on demand, move the condition inside the panel.
 
 ```diff
-- {billing && <TabPanel itemKey="billing">{billing}</TabPanel>}
-+ <TabPanel itemKey="billing">{billing ?? 'Loading…'}</TabPanel>
+- {billing && <TabPanel itemKey="billing" tabIndex={0}>{billing}</TabPanel>}
++ <TabPanel itemKey="billing" tabIndex={0}>{billing ?? 'Loading…'}</TabPanel>
 ```
 
 Keep the list, tabs and panels under the same `<Tabs>` element in the DOM. A portal that renders the panel outside the group breaks the pairing, even when the panel receives React context. If you need a portal, keep the panel in place and portal only its contents. With `forceRender` or `forceRenderTabPanel`, manage the visibility of those contents yourself because the panel's `hidden` attribute only affects its DOM descendants.
@@ -125,7 +125,7 @@ function SettingsTabs({ sections }: { sections: Section[] }) {
         ))}
       </TabList>
       {sections.map(({ id, content }) => (
-        <TabPanel key={id} itemKey={id}>
+        <TabPanel key={id} itemKey={id} tabIndex={0}>
           {content ?? 'Loading…'}
         </TabPanel>
       ))}
@@ -216,9 +216,9 @@ Set `orientation` on `<Tabs>`. It controls keyboard navigation and sets `aria-or
 
 ```diff
 - <Tabs defaultIndex={0} disableLeftRightKeys>
--   <TabList aria-orientation="vertical">
+-   <TabList aria-label="Settings" aria-orientation="vertical">
 + <Tabs defaultKey={0} orientation="vertical">
-+   <TabList>
++   <TabList aria-label="Settings">
 ```
 
 Remove both flags from JSX and from any props you spread onto `<Tabs>`. If you set `orientation`, use `"horizontal"` or `"vertical"`.
