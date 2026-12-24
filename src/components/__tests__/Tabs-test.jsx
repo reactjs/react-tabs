@@ -156,15 +156,55 @@ describe('<Tabs />', () => {
       },
     );
 
-    test('should call domRef with the root on mount and null on unmount', () => {
-      const domRef = vi.fn();
-      const { container, unmount } = render(createTabs({ domRef }));
+    test('exposes each DOM element through its ref and clears it on unmount', () => {
+      const root = React.createRef();
+      const list = React.createRef();
+      const tab = React.createRef();
+      const panel = React.createRef();
+      const { container, unmount } = render(
+        <Tabs defaultKey={0} ref={root}>
+          <TabList ref={list}>
+            <Tab itemKey={0} ref={tab}>
+              Overview
+            </Tab>
+          </TabList>
+          <TabPanel itemKey={0} ref={panel}>
+            Content
+          </TabPanel>
+        </Tabs>,
+      );
 
-      expect(domRef).toHaveBeenLastCalledWith(container.firstElementChild);
+      expect(root.current).toBe(container.firstElementChild);
+      expect(list.current).toBe(screen.getByRole('tablist'));
+      expect(tab.current).toBe(screen.getByRole('tab'));
+      expect(panel.current).toBe(screen.getByRole('tabpanel'));
 
       unmount();
 
-      expect(domRef).toHaveBeenLastCalledWith(null);
+      for (const ref of [root, list, tab, panel]) {
+        expect(ref.current).toBeNull();
+      }
+    });
+
+    test('keeps the root ref stable across selections and cleans up replaced callbacks', () => {
+      const release = vi.fn();
+      const ref = vi.fn(() => release);
+      const nextRef = vi.fn();
+      const { container, rerender, unmount } = render(createTabs({ ref }));
+      const root = container.firstElementChild;
+
+      fireEvent.click(screen.getByTestId('tab2'));
+      assertTabSelected(2);
+      expect(ref).toHaveBeenCalledExactlyOnceWith(root);
+      expect(release).not.toHaveBeenCalled();
+
+      rerender(createTabs({ ref: nextRef }));
+      expect(release).toHaveBeenCalledOnce();
+      expect(ref).toHaveBeenCalledOnce();
+      expect(nextRef).toHaveBeenCalledExactlyOnceWith(root);
+
+      unmount();
+      expect(nextRef).toHaveBeenLastCalledWith(null);
     });
   });
 

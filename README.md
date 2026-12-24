@@ -93,6 +93,15 @@ export default () => (
 
 Each group uses one `TabList`. Every `Tab` in the list needs a `TabPanel` with the same `itemKey`. Panels can render in a different order from the tabs. Keep both elements inside the same `Tabs` group in the DOM, even when using portals.
 
+All four components accept an object or callback `ref` for their DOM element.
+
+| Component | Element | TypeScript ref target |
+| --- | --- | --- |
+| `Tabs` | `div` | `HTMLDivElement` |
+| `TabList` | `ul` | `HTMLUListElement` |
+| `Tab` | `li` | `HTMLLIElement` |
+| `TabPanel` | `div` | `HTMLDivElement` |
+
 ### &lt;Tabs /&gt;
 
 If you specify additional props on the `<Tabs />` component they will be forwarded to the rendered `<div />`.
@@ -128,12 +137,6 @@ Sets the HTML text direction of the group, including its panels. Omit `dir` to i
 Provide a custom class name for disabled tabs.
 
 > This option can also be set directly at the `<Tab />` component.
-
-#### domRef: `(node: HTMLDivElement | null) => void`
-
-> default: `null`
-
-Register a callback that will receive the underlying DOM node for every mount. It will also receive null on unmount.
 
 #### environment: `Window`
 

@@ -14,12 +14,11 @@ export type TabsOnSelect = (
 
 interface TabsOptions extends Omit<
   HTMLProps<HTMLDivElement>,
-  'className' | 'onSelect' | 'ref'
+  'className' | 'onSelect'
 > {
   className?: ClassName | undefined;
   defaultFocus?: boolean | undefined;
   disabledTabClassName?: string | undefined;
-  domRef?: ((node: HTMLDivElement | null) => void) | undefined;
   environment?: Window | undefined;
   focusTabOnClick?: boolean | undefined;
   forceRenderTabPanel?: boolean | undefined;

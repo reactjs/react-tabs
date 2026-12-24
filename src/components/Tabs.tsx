@@ -1,8 +1,8 @@
 import cx from 'clsx';
 import {
-  useCallback,
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
   type KeyboardEvent,
@@ -36,7 +36,6 @@ const Tabs = (props: TabsProps) => {
     defaultFocus = false,
     defaultKey,
     disabledTabClassName,
-    domRef,
     environment,
     focusTabOnClick = true,
     forceRenderTabPanel,
@@ -44,6 +43,7 @@ const Tabs = (props: TabsProps) => {
     onKeyDown,
     onSelect,
     orientation = 'horizontal',
+    ref,
     selectedKey: controlledKey,
     selectedTabClassName,
     selectedTabPanelClassName,
@@ -85,13 +85,7 @@ const Tabs = (props: TabsProps) => {
   const reportedProblemsRef = useRef<Set<string> | undefined>(undefined);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const id = useId();
-  const setRoot = useCallback(
-    (node: HTMLDivElement | null) => {
-      rootRef.current = node;
-      domRef?.(node);
-    },
-    [domRef],
-  );
+  useImperativeHandle(ref, () => rootRef.current!, []);
 
   const requestedKey = controlledKey ?? localKey;
   const unavailable = missing?.key === requestedKey;
@@ -327,7 +321,7 @@ const Tabs = (props: TabsProps) => {
       className={cx(className)}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      ref={setRoot}
+      ref={rootRef}
       data-rttabs
     >
       <TabsContext

@@ -271,15 +271,22 @@ Replace string values with numbers. Keep the same numeric value to preserve the 
 + tabIndex={0}
 ```
 
-### Handle `null` in `domRef`
+### Replace `domRef` with `ref`
 
 **What changed**
 
-v6 typed the `domRef` argument as an optional `HTMLElement`. v7 types it as `HTMLDivElement | null`, including the `null` React passes on unmount.
+v7 removes `domRef` from `Tabs`. All four components now accept a React `ref` to their DOM element.
 
 **How to migrate**
 
-Check for `null` before using the element. If you annotate the callback parameter, use `HTMLDivElement | null`.
+Rename the prop on `Tabs`. You can keep a callback or pass an object ref created with `useRef<HTMLDivElement>(null)`.
+
+```diff
+- <Tabs defaultIndex={0} domRef={handleRoot}>
++ <Tabs defaultKey={0} ref={handleRoot}>
+```
+
+Type the callback parameter as `HTMLDivElement | null`. When the ref detaches, React 19 calls the cleanup function returned by your callback. If the callback returns nothing, React calls it with `null`. If your callback only assigns `root.current`, pass `ref={root}` directly to avoid returning the assigned value.
 
 ### Remove `tabsRole` assignments
 
