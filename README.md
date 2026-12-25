@@ -336,15 +336,18 @@ For a quick start, import **one** example in your app's entry point. Each uses t
 import 'react-tabs/style/underline.css';
 ```
 
-| Stylesheet                           | Selected tab                                     |
-| ------------------------------------ | ------------------------------------------------ |
+**Upgrading from v6?** We recommend [Classic](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#replace-the-v6-stylesheet-imports) as the easiest replacement for the bundled stylesheet. Change your import to `react-tabs/style/classic.css` to keep the familiar rounded tabs and thin divider.
+
+| Stylesheet                           | Selected tab                                      |
+| ------------------------------------ | ------------------------------------------------- |
 | [underline.css](style/underline.css) | A line below the tab or alongside a vertical list |
 | [segmented.css](style/segmented.css) | A raised segment on a shared background           |
-| [pills.css](style/pills.css)         | A filled pill                                    |
+| [pills.css](style/pills.css)         | A filled pill                                     |
+| [classic.css](style/classic.css)     | A rounded tab that opens into the panel, like v6  |
 | [connected.css](style/connected.css) | A tab joined to the bordered panel                |
 | [soft.css](style/soft.css)           | A tinted background and a dot                     |
 
-All five examples support horizontal and vertical tabs, RTL and keyboard focus. Horizontal tabs wrap when space runs out. For vertical layout, use `<Tabs orientation="vertical">` with `<TabList>` and the panels as direct children. The list moves to the right in RTL.
+All examples support horizontal and vertical tabs, RTL and keyboard focus. Horizontal tabs wrap when space runs out. For vertical layout, use `<Tabs orientation="vertical">` with `<TabList>` and the panels as direct children. The list moves to the right in RTL.
 
 Each stylesheet imports [shared CSS](style/_base.css). Override its custom properties on the group to adjust colors and spacing. Colors follow the inherited `color-scheme`. This example gives Underline a teal accent in both light and dark mode.
 

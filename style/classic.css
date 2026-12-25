@@ -1,0 +1,52 @@
+@import './_base.css';
+
+@layer react-tabs {
+  .react-tabs {
+    --react-tabs-border: light-dark(#aaa, #737987);
+    --react-tabs-padding: clamp(0.5rem, 2.5vw, 0.75rem);
+    --react-tabs-panel-gap: 0.625rem;
+  }
+
+  .react-tabs__tab-list {
+    gap: 0;
+  }
+
+  .react-tabs__tab[aria-selected='true'] {
+    color: var(--react-tabs-text);
+    background: var(--react-tabs-surface);
+  }
+
+  @media (forced-colors: none) {
+    .react-tabs__tab {
+      border: 1px solid transparent;
+      border-radius: 0;
+      border-start-start-radius: 0.375rem;
+    }
+
+    .react-tabs__tab[aria-selected='true'] {
+      border-color: var(--react-tabs-border);
+    }
+
+    .react-tabs__tab-list[aria-orientation='horizontal'] {
+      border-block-end: 1px solid var(--react-tabs-border);
+    }
+
+    .react-tabs__tab-list[aria-orientation='horizontal'] > .react-tabs__tab {
+      margin-block-end: -1px;
+      border-block-end: 0;
+      border-start-end-radius: 0.375rem;
+    }
+
+    .react-tabs__tab-list[aria-orientation='vertical'] {
+      border-inline-end: 1px solid var(--react-tabs-border);
+    }
+
+    .react-tabs__tab-list[aria-orientation='vertical'] > .react-tabs__tab {
+      /* Let the tab stretch across the divider. */
+      max-inline-size: none;
+      margin-inline-end: -1px;
+      border-inline-end: 0;
+      border-end-start-radius: 0.375rem;
+    }
+  }
+}

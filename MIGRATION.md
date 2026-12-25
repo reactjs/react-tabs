@@ -378,18 +378,22 @@ If your CommonJS app calls `require('react-tabs')`, use a Node version with sync
 
 **What changed**
 
-v7 removes `react-tabs/style/react-tabs.css`, `react-tabs/style/react-tabs.scss` and `react-tabs/style/react-tabs.less`. The components still load no CSS automatically. The five optional examples ship as plain CSS.
+v7 removes `react-tabs/style/react-tabs.css`, `react-tabs/style/react-tabs.scss` and `react-tabs/style/react-tabs.less`. The components still load no CSS automatically. The optional examples ship as plain CSS.
 
 **How to migrate**
 
-If you already supply all your styles, no import changes are needed. Otherwise, remove the old import from your JavaScript, Sass or Less and choose one [example stylesheet](README.md#styling). Connected is closest to the old bordered tabs.
+**We recommend Classic as the easiest replacement for the bundled v6 stylesheet.** It keeps the rounded tabs and thin divider and adds support for vertical layouts, RTL and dark mode.
 
 ```diff
 - import 'react-tabs/style/react-tabs.css';
-+ import 'react-tabs/style/connected.css';
++ import 'react-tabs/style/classic.css';
 ```
 
-To keep the v6 appearance, copy the old stylesheet into your app before upgrading. If you adopt a new example, review overrides for spacing, borders and focus. The examples use modern CSS features including `@layer`, `:has()` and `light-dark()`.
+If you imported the v6 Sass or Less file, remove that import and load `classic.css` in your app's entry point. If you use only your own styles, no import changes are needed.
+
+Classic uses the shared v7 styles, so check any overrides for spacing, borders and keyboard focus. To keep the exact v6 appearance, copy the old stylesheet into your app before upgrading.
+
+All [example stylesheets](README.md#styling) use modern CSS features including `@layer`, `:has()` and `light-dark()`.
 
 ### Import types from the package root
 
