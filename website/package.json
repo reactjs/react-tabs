@@ -1,0 +1,23 @@
+{
+  "name": "react-tabs-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-live": "4.1.8",
+    "react-tabs": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  }
+}

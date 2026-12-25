@@ -1,0 +1,32 @@
+---
+title: Soft
+description: Preview the Soft stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/soft.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+A small dot and a tinted background mark the active tab. The dot follows the reading direction.
+
+<StylePreview client:load />
+
+## Import Soft
+
+Use this stylesheet with the default component classes.
+
+```js
+import 'react-tabs/style/soft.css';
+```
+
+## Customize it
+
+The label, dot and tint all come from the accent color. Choose an accent that keeps the label legible against the tint.
+
+```css
+.react-tabs {
+  --react-tabs-accent: light-dark(#a33a08, #fdba74);
+  --react-tabs-panel-gap: 1.25rem;
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).

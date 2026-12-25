@@ -1,0 +1,24 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { compiledContent, getHeadings } from '../../../MIGRATION.md';
+
+const headings = getHeadings().filter(({ depth }) => depth > 1);
+// Starlight supplies the page title. Resolve repository links from the docs site.
+const guide = (await compiledContent())
+  .replace(/^\s*<h1\b[^>]*>.*?<\/h1>/s, '')
+  .replaceAll('href="README.md#styling"', 'href="../styling/"')
+  .replaceAll('href="README.md#browsers"', 'href="../guides/compatibility/#browsers"');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Migrating to v7',
+    description: 'Upgrade from react-tabs v6 to v7 with before-and-after code examples.',
+  }}
+  headings={headings}
+>
+  <p>
+    Still using v6? See the <a href="https://github.com/reactjs/react-tabs/tree/6.x">v6 README and source</a>.
+  </p>
+  <Fragment set:html={guide} />
+</StarlightPage>

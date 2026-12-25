@@ -1,0 +1,29 @@
+.live-example details {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.live-example summary {
+  cursor: pointer;
+  padding-top: 1rem;
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+}
+
+.live-example .editor {
+  margin-top: 1rem;
+  max-height: 28rem;
+  overflow: auto;
+  border-radius: 0.5rem;
+  font: 0.8125rem/1.6 var(--sl-font-system-mono);
+}
+
+.live-example .editor:focus-within {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 3px;
+}
+
+.live-example [role='alert'] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

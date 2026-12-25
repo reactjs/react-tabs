@@ -1,0 +1,32 @@
+---
+title: Pills
+description: Preview the Pills stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/pills.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+A solid, fully rounded background highlights the current tab. The other labels sit directly on the page.
+
+<StylePreview client:load />
+
+## Import Pills
+
+Use this stylesheet with the default component classes.
+
+```js
+import 'react-tabs/style/pills.css';
+```
+
+## Customize it
+
+Set the label and background colors together. Check the contrast of the selected tab in both themes.
+
+```css
+.react-tabs {
+  --react-tabs-accent: light-dark(#0f766e, #5eead4);
+  --react-tabs-on-accent: light-dark(white, #042f2e);
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).

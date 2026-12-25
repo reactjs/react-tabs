@@ -1,0 +1,41 @@
+---
+import logo from '../../../examples/src/images/Browserstack-logo.svg?url';
+---
+
+<div class="sponsor print:hidden" data-pagefind-ignore>
+  Supported by
+  <a href="https://www.browserstack.com/" rel="sponsored">
+    <img src={logo} alt="BrowserStack" width="140" height="30" />
+  </a>
+</div>
+
+<style>
+  .sponsor {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  .sponsor a {
+    display: block;
+    width: fit-content;
+    margin-block-start: 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .sponsor img {
+    display: block;
+    height: auto;
+  }
+
+  :global([data-theme='dark']) .sponsor a {
+    padding: 0.5rem 0.75rem;
+    background: white;
+  }
+
+  :global(footer) .sponsor a {
+    margin-inline: auto;
+  }
+</style>

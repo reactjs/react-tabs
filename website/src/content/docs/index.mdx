@@ -1,0 +1,77 @@
+---
+title: Getting started
+description: Build accessible tabs with React 19, stable keys and your own CSS.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import 'react-tabs/style/underline.css';
+import InstallTabs from '../../components/InstallTabs.jsx';
+import Palette from '../../components/Palette.jsx';
+
+React Tabs connects tabs to their panels and handles keyboard navigation. Try switching palettes with a click, or focus a tab and use the left and right arrow keys.
+
+<Palette client:load />
+
+## Installation
+
+Choose your package manager and run the command in your project directory. These commands install the latest stable release, currently [v6](https://github.com/reactjs/react-tabs/blob/6.x/README.md).
+
+<InstallTabs client:load>
+  <Code slot="npm" code="npm install react-tabs" lang="bash" />
+  <Code slot="pnpm" code="pnpm add react-tabs" lang="bash" />
+  <Code slot="yarn" code="yarn add react-tabs" lang="bash" />
+  <Code slot="bun" code="bun add react-tabs" lang="bash" />
+</InstallTabs>
+
+**The examples below use v7**, which requires React 19 and is still in preview. [See what's changing from v6](./migration/).
+
+Use the package's named ESM imports. TypeScript declarations ship with the package. For TypeScript projects, use `@types/react@19`. Check [compatibility](./guides/compatibility/) and [server rendering](./guides/server-rendering/) for browser and server requirements.
+
+## Create a tab group
+
+Give each tab and its panel the same `itemKey`. Set `defaultKey` to choose which panel opens first.
+
+```jsx
+import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+
+export default function Account() {
+  return (
+    <Tabs defaultKey="profile">
+      <TabList aria-label="Account settings">
+        <Tab itemKey="profile">Profile</Tab>
+        <Tab itemKey="billing">Billing</Tab>
+      </TabList>
+      <TabPanel itemKey="profile" tabIndex={0}>
+        Your profile
+      </TabPanel>
+      <TabPanel itemKey="billing" tabIndex={0}>
+        Billing details
+      </TabPanel>
+    </Tabs>
+  );
+}
+```
+
+Give the list an accessible name with `aria-label`, or point `aria-labelledby` to a visible heading. When panels start with text, `tabIndex={0}` lets keyboard users reach the active panel. Learn how to [test keyboard navigation](./accessibility/).
+
+## Add your own styles
+
+The components load no CSS. [Style the default classes yourself](./styling/), or import one example stylesheet. The palette above uses [Underline](./styling/underline/).
+
+```js
+import 'react-tabs/style/underline.css';
+```
+
+:::tip[Upgrading from v6?]
+We recommend [Classic](./styling/classic/) as the easiest replacement for the bundled v6 stylesheet. Change your import to `react-tabs/style/classic.css` to keep the rounded tabs and thin divider.
+:::
+
+Try [Segmented](./styling/segmented/), [Pills](./styling/pills/), [Connected](./styling/connected/) or [Soft](./styling/soft/). Each stylesheet follows the [orientation setting](./api/tabs/#orientation).
+
+## Control the selection
+
+Use [`selectedKey` and `onSelect`](./guides/selection/) when your app decides which tab to show. Try [removing the selected tab](./examples/avengers/) in the editable example.
+
+## Try the examples
+
+Edit the JSX for [disabled tabs](./examples/disabled/), [nested groups](./examples/nested/) or [right-to-left navigation](./examples/rtl/). The [original examples](../) are also available.

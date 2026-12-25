@@ -1,0 +1,32 @@
+---
+title: Connected
+description: Preview the Connected stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/connected.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+A border encloses the list and the panel. The selected tab shares the panel surface so the two read as one unit.
+
+<StylePreview client:load />
+
+## Import Connected
+
+Use this stylesheet with the default component classes.
+
+```js
+import 'react-tabs/style/connected.css';
+```
+
+## Customize it
+
+The list stretches along the panel in vertical layouts. Adjust the track and border together to make the frame more prominent.
+
+```css
+.react-tabs {
+  --react-tabs-track: light-dark(#f1f5f9, #0f172a);
+  --react-tabs-border: light-dark(#cbd5e1, #475569);
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).
