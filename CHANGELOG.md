@@ -1,5 +1,130 @@
 # react-tabs
 
+## 7.0.0-rc.0
+
+### Major Changes
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - `react-tabs` now ships a single native ES module build. Import components from `react-tabs` and stylesheets from `react-tabs/style/`. Replace deep imports from `react-tabs/lib/` or `react-tabs/esm/` with imports from the package root.
+
+  If your CommonJS app uses `require('react-tabs')`, use a Node version with synchronous ESM support, such as Node 22.12 or newer, or load the package with dynamic `import()`.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Removed `react-tabs/style/react-tabs.css`, `react-tabs/style/react-tabs.scss` and `react-tabs/style/react-tabs.less`. If you used one of these files, we recommend `react-tabs/style/classic.css` as the easiest replacement. Classic keeps the rounded tabs and thin divider from v6. All six optional stylesheets support horizontal and vertical tabs, RTL and keyboard focus. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#replace-the-v6-stylesheet-imports).
+
+  Horizontal lists wrap by default. Set `data-overflow="scroll"` on `TabList` to keep tabs in one scrollable row with any of the six stylesheets.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Inactive tab panels now use the HTML `hidden` attribute, so they stay hidden without a stylesheet. `forceRender` and `forceRenderTabPanel` still keep their contents mounted. See the [migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#account-for-hidden-panels-in-exit-animations) for custom styles and exit animations.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Tabs and panels now pair by a shared `itemKey` instead of their positions. The key can be a string or a finite number. Give each item a stable key so selection survives reorder, insertion, and removal of another tab. Keyboard navigation still follows the tab list's rendered order.
+
+  For uncontrolled tabs, replace `defaultIndex` with `defaultKey`. An explicit initial key is required, even if you previously relied on the first tab being selected automatically.
+
+  ```tsx
+  <Tabs defaultKey={0}>
+    <TabList aria-label="Account settings">
+      <Tab itemKey={0}>Overview</Tab>
+      <Tab itemKey={1}>Billing</Tab>
+    </TabList>
+    <TabPanel itemKey={0} tabIndex={0}>
+      Overview content
+    </TabPanel>
+    <TabPanel itemKey={1} tabIndex={0}>
+      Billing content
+    </TabPanel>
+  </Tabs>
+  ```
+
+  For controlled tabs, replace `selectedIndex={index}` with `selectedKey={key}`. Keep `onSelect`, but update handlers to receive keys instead of positions. For example, use `<Tabs selectedKey={selectedKey} onSelect={setSelectedKey}>` and give the matching tab and panel the same key. TypeScript state can use the exported `TabKey` type.
+
+  If an uncontrolled selection disappears, the group selects the first enabled tab with a matching panel and calls `onSelect` with an undefined event. Controlled callers choose their own replacement. Returning `false` still cancels mouse and keyboard selections.
+
+  `TabsProps` is now a union. If your TypeScript wrapper used `interface CustomProps extends TabsProps`, use `type CustomProps = TabsProps & { … }` instead.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - `Tab` now uses React's numeric `tabIndex` type. Replace string values such as `<Tab tabIndex="0">Overview</Tab>` with numbers such as `<Tab tabIndex={0}>Overview</Tab>`.
+
+  When `tabIndex` is omitted, the selected tab still gets `0`. If there is no selection, the first enabled tab with a matching panel gets `0` so keyboard users can enter the group.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Remove the `environment` prop from `Tabs`. The group now uses its root element's document and window automatically, including inside iframes.
+
+  Keyboard focus follows selection when the focused tab is removed or loses its `tabIndex` during a controlled update. `defaultFocus` waits for a selected tab to become available, including when an invalid default key falls back to the first enabled tab.
+
+  When a controlled selection commits asynchronously, the selected tab receives focus unless the user has moved focus elsewhere, including back to the parent page.
+
+  Pointer clicks now focus the selected tab without requesting a visible focus ring. Keyboard navigation keeps its focus indicator.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Tab and panel state comes from React context. Custom wrappers render the built-in component and forward `itemKey`. Remove the old `tabsRole` assignment and use ordinary React component types in place of `ReactTabsFunctionComponent`.
+
+  If your wrapper reads `selected` to apply a CSS class, move that class to the built-in `selectedClassName` prop.
+
+  **Before**
+
+  ```jsx
+  import { Tab } from 'react-tabs';
+
+  function CustomTab({ selected, ...props }) {
+    return (
+      <Tab
+        {...props}
+        className={selected ? 'custom-tab is-active' : 'custom-tab'}
+      />
+    );
+  }
+
+  CustomTab.tabsRole = 'Tab';
+  ```
+
+  **After**
+
+  ```tsx
+  import { Tab } from 'react-tabs';
+  import type { TabProps } from 'react-tabs';
+
+  function CustomTab(props: TabProps) {
+    return (
+      <Tab {...props} className="custom-tab" selectedClassName="is-active" />
+    );
+  }
+  ```
+
+  The built-in `Tab` applies `is-active` when selected. If your custom UI needs the selection in JavaScript, control `<Tabs>` with `selectedKey` and `onSelect`.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Replace `disableUpDownKeys` and `disableLeftRightKeys` with `orientation` on `Tabs`. The default horizontal list uses Left and Right, leaving Up and Down available for scrolling. Use `orientation="vertical"` for Up and Down navigation. `TabList` sets `aria-orientation` automatically. Layout stays under your CSS control.
+
+  Replace `direction` with HTML `dir` or inherit direction from the page. Left and Right follow the group's rendered direction. RTL no longer reverses Up and Down.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Build `react-tabs` with TypeScript and generate its declarations from source.
+
+  Import `TabsOnSelect` and `TabEvent` from `react-tabs` to type selection handlers and their React events. Uncontrolled groups accept an explicit `onSelect={undefined}` with `exactOptionalPropertyTypes` enabled.
+
+  The callback types now match their runtime values. For user interactions, `onSelect` receives a React mouse or keyboard event. Use `event.nativeEvent` for the underlying DOM event. Automatic recovery in an uncontrolled group reports an undefined event.
+
+  Replace `domRef` on `Tabs` with `ref`. All four components accept object refs and callback refs for their DOM elements, including React 19 callback cleanup.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - `react-tabs` v7 requires React 19. TypeScript users should also upgrade to `@types/react@19`. If you use React 18, stay on `react-tabs@6` until you upgrade React.
+
+  See the [v6 to v7 migration guide](https://github.com/reactjs/react-tabs/blob/main/MIGRATION.md#v6-to-v7) for the breaking changes and migration examples.
+
+### Patch Changes
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Keep the current selection and skip `onSelect` when Home or End is pressed and all tabs are disabled.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Mark the `react-tabs` entry point with `'use client'` so React Server Components can import it directly. Put event handlers such as `onSelect` in a Client Component.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Skip tab collection scans for clicks and key presses outside the group's tabs, and for keys that the group doesn't handle. Consumer event handlers still receive these events.
+
+  Tab keyboard shortcuts apply only when the tab itself has focus. Nested controls keep their native keyboard behavior. Clicks that bubble from a tab's children still select the tab.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Skip collecting developer warnings when scanning tabs for interactions, focus, or production rendering.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Avoid extra renders when mounting or selecting a tab with a matching panel, or when another tab becomes disabled. Skip rescanning the group when only panel content changes.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Use the standard `KeyboardEvent.key` value for tab navigation and activation, including when a key has been remapped.
+
+  This removes the fallback for legacy browsers that only report `keyCode`. All [supported browsers](https://reactcommunity.org/react-tabs/guides/compatibility/#browsers) already support [`KeyboardEvent.key`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key#browser_compatibility).
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - Keep the default classes on `TabList`, `Tab` and `TabPanel` when a wrapper passes `undefined` for `className`, `selectedClassName` or `disabledClassName`.
+
+- [#641](https://github.com/reactjs/react-tabs/pull/641) [`adc4b21`](https://github.com/reactjs/react-tabs/commit/adc4b21618f69699a7499f7e46090d8df67927f5) Thanks [@danez](https://github.com/danez)! - `Tabs` now calls the provided `onClick` and `onKeyDown` handlers before its own handlers. Calling `event.preventDefault()` skips the built-in tab handling for that event.
+
 ## 6.1.3
 
 ### Patch Changes
