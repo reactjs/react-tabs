@@ -195,6 +195,7 @@ If Billing loads later, the uncontrolled group stays on Overview. Changing `defa
 
 - Replace selectors such as `ul.react-tabs__tab-list > li` with `.react-tabs__tab-list > .react-tabs__tab` or `[role="tablist"] > [role="tab"]`.
 - Update typed refs and event handlers from `HTMLUListElement` to `HTMLDivElement` for `TabList` and from `HTMLLIElement` to `HTMLButtonElement` for `Tab`.
+- TypeScript now checks HTML props against each component's rendered element. Remove invalid props such as `href` on `Tabs` or `disabled` on `TabPanel`. To disable a tab, pass `disabled` to `Tab`.
 - Keep tab labels to text, icons and other non-interactive inline content. Move links and controls such as a close button outside `Tab`. Nested buttons can cause hydration errors.
 - Check global `button` rules in your app. The v7 example styles reset browser button styles. If you write your own CSS, you can start with this reset and keep the keyboard focus outline.
 

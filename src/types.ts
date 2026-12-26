@@ -1,9 +1,4 @@
-import type {
-  ComponentPropsWithRef,
-  HTMLProps,
-  KeyboardEvent,
-  MouseEvent,
-} from 'react';
+import type { ComponentPropsWithRef, KeyboardEvent, MouseEvent } from 'react';
 
 type ClassName = string | string[] | { [name: string]: boolean } | null;
 export type TabEvent =
@@ -18,7 +13,7 @@ export type TabsOnSelect = (
 ) => boolean | void;
 
 interface TabsOptions extends Omit<
-  HTMLProps<HTMLDivElement>,
+  ComponentPropsWithRef<'div'>,
   'className' | 'onSelect'
 > {
   className?: ClassName | undefined;
@@ -59,7 +54,7 @@ export interface TabProps extends Omit<
 }
 
 export interface TabPanelProps extends Omit<
-  HTMLProps<HTMLDivElement>,
+  ComponentPropsWithRef<'div'>,
   'className'
 > {
   itemKey: TabKey;

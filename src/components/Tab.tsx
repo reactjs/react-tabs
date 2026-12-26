@@ -8,7 +8,7 @@ const DEFAULT_CLASS = 'react-tabs__tab';
 const Tab = ({
   children,
   className,
-  disabled,
+  disabled = false,
   disabledClassName = `${DEFAULT_CLASS}--disabled`,
   id: ownId,
   itemKey,
@@ -32,8 +32,8 @@ const Tab = ({
       })}
       role="tab"
       id={tabId ?? ownId}
-      aria-selected={selected ? 'true' : 'false'}
-      aria-disabled={disabled ? 'true' : 'false'}
+      aria-selected={selected}
+      aria-disabled={disabled}
       aria-controls={panelId}
       tabIndex={tabIndex ?? (tabbable ? 0 : -1)}
       onMouseDown={(event) => {
