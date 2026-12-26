@@ -17,6 +17,43 @@ Choose how long the children need to live.
 
 A mounted hidden component can keep running effects. For expensive work, pass it the active key from [controlled state](../selection/#control-the-active-panel) so it can pause when hidden.
 
+## Wait for the first user selection
+
+If opening a report starts a network request, you can show the tabs immediately and wait for the user to choose a report. Keep a matching `TabPanel` for every tab. Neither `defaultKey` nor `selectedKey` accepts `null`.
+
+Sales starts selected and shows a prompt. Activating Sales again or choosing Costs mounts the first report. In this example, your `Report` component starts the request when it mounts.
+
+```jsx
+import { useState } from 'react';
+import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import Report from './Report.jsx';
+
+export default function Reports() {
+  const [started, setStarted] = useState(false);
+
+  return (
+    <Tabs defaultKey="sales" onSelect={() => setStarted(true)}>
+      <TabList aria-label="Reports">
+        <Tab itemKey="sales">Sales</Tab>
+        <Tab itemKey="costs">Costs</Tab>
+      </TabList>
+      <TabPanel itemKey="sales" tabIndex={0}>
+        {started ? (
+          <Report name="sales" />
+        ) : (
+          <p>Choose Sales or Costs to run a report.</p>
+        )}
+      </TabPanel>
+      <TabPanel itemKey="costs" tabIndex={0}>
+        <Report name="costs" />
+      </TabPanel>
+    </Tabs>
+  );
+}
+```
+
+Try pressing Enter on Sales or moving to Costs with the arrow keys. Both call [`onSelect`](../selection/#understand-the-callback). Costs needs no extra condition because its children stay unmounted until selected. Switching away and back remounts a report, so cache its data if you want to avoid repeat requests.
+
 ## Load content on demand
 
 Keep the panel mounted and put the loading boundary inside it. Here `./History.jsx` exports your history view as its default export. React requests that module the first time someone opens History. The draft stays mounted throughout.

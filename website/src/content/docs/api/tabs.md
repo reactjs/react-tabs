@@ -9,6 +9,8 @@ description: Choose the selected tab, respond to user input and set keyboard beh
 
 Render the list and panels inside the same group. Each tab needs exactly one panel with the same `itemKey`. Their order can differ. The library skips incomplete and duplicate pairs during navigation.
 
+You can [delay loading panel content](../../guides/panels/#wait-for-the-first-user-selection) until someone activates a tab. For a control that changes a value in a single view, see [choosing a value without tab panels](../../guides/selection/#choose-a-value-without-tab-panels).
+
 ## Selection
 
 Choose either uncontrolled or controlled selection for the lifetime of the group. Both props take a `TabKey`, a nonempty string or a finite number. The keys `1` and `'1'` identify different tabs. Supplying both props or switching modes throws an error.
