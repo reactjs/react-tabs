@@ -419,6 +419,40 @@ test('keeps a controlled group unselected when its key disappears but leaves a k
   ).toHaveFocus();
 });
 
+test('restores focus to the enabled entry point when a focused disabled tab disappears while the controlled key is missing', async () => {
+  const onSelect = vi.fn();
+  const tabs = (showDisabled) => (
+    <Tabs selectedKey="missing" onSelect={onSelect}>
+      <TabList>
+        <Tab itemKey="first">First</Tab>
+        {showDisabled && (
+          <Tab itemKey="disabled" disabled>
+            Disabled
+          </Tab>
+        )}
+        <Tab itemKey="last">Last</Tab>
+      </TabList>
+      <TabPanel itemKey="first" />
+      {showDisabled && <TabPanel itemKey="disabled" />}
+      <TabPanel itemKey="last" />
+    </Tabs>
+  );
+
+  const { rerender } = render(tabs(true));
+  await userEvent.tab();
+  const first = screen.getByRole('tab', { name: 'First' });
+  expect(first).toHaveFocus();
+  await userEvent.keyboard('[ArrowRight]');
+  expect(screen.getByRole('tab', { name: 'Disabled' })).toHaveFocus();
+
+  rerender(tabs(false));
+
+  expect(first).toHaveFocus();
+  expect(first).toHaveAttribute('tabindex', '0');
+  expect(screen.queryByRole('tab', { selected: true })).not.toBeInTheDocument();
+  expect(onSelect).not.toHaveBeenCalled();
+});
+
 test('scopes identical keys and ARIA IDs to their nearest group', () => {
   render(
     <Tabs defaultKey="shared">
