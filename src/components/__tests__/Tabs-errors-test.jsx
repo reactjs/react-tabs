@@ -134,12 +134,12 @@ test('skips DOM entries whose keys cannot identify a tab', async () => {
     <Tabs defaultKey="first" onSelect={onSelect}>
       <TabList>
         <Tab itemKey="first">First</Tab>
-        <li role="tab" data-rttab="{">
+        <button type="button" role="tab" tabIndex={-1} data-rttab="{">
           Malformed JSON
-        </li>
-        <li role="tab" data-rttab="false">
+        </button>
+        <button type="button" role="tab" tabIndex={-1} data-rttab="false">
           Boolean key
-        </li>
+        </button>
         <Tab itemKey="second">Second</Tab>
       </TabList>
       <div data-rttabpanel="{" />
@@ -153,7 +153,7 @@ test('skips DOM entries whose keys cannot identify a tab', async () => {
   await userEvent.click(screen.getByRole('tab', { name: 'Boolean key' }));
   expect(onSelect).not.toHaveBeenCalled();
 
-  await userEvent.tab();
+  screen.getByRole('tab', { name: 'First' }).focus();
   await userEvent.keyboard('[ArrowRight]');
   expect(onSelect).toHaveBeenCalledWith(
     'second',

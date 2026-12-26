@@ -10,6 +10,7 @@ import {
 } from 'react';
 import {
   affectsTabCollection,
+  getOwnedTab,
   getTabCollection,
   getTabEntries,
   getTabEventTarget,
@@ -32,10 +33,6 @@ interface Recovery {
 interface PendingFocus {
   key: TabKey;
   options: FocusOptions | undefined;
-}
-
-function canKeepFocus(root: HTMLDivElement, tab: Element) {
-  return root.contains(tab) && tab.hasAttribute('tabindex');
 }
 
 const Tabs = (props: TabsProps) => {
@@ -107,17 +104,12 @@ const Tabs = (props: TabsProps) => {
     const document = root.ownerDocument;
     const view = document.defaultView;
 
-    function trackFocus(event: FocusEvent) {
-      const target = event.target as Element | null;
+    const trackFocus = (event: FocusEvent) => {
       const previous = lastFocusedTabRef.current;
-      lastFocusedTabRef.current =
-        target?.nodeType === 1 &&
-        target.matches('li[data-rttab]') &&
-        target.closest('[data-rttabs]') === root
-          ? target
-          : null;
+      const target = getOwnedTab(root, event.target);
+      lastFocusedTabRef.current = target;
       // Move the single Tab stop with focus, then restore it on exit.
-      if (lastFocusedTabRef.current?.getAttribute('aria-disabled') === 'true') {
+      if (target?.getAttribute('aria-disabled') === 'true') {
         setFocusedDisabledKey(
           entriesRef.current.find(({ node }) => node === target)?.key,
         );
@@ -126,17 +118,16 @@ const Tabs = (props: TabsProps) => {
       }
       initialFocusPendingRef.current = false;
       pendingFocusRef.current = undefined;
-    }
+    };
 
     const trackBlur = (event: FocusEvent) => {
       const tab = lastFocusedTabRef.current;
       if (!tab || event.target !== tab) return;
       // Some browsers blur before detaching a focused node.
-      // Losing tabIndex can also blur the tab before the selection effect runs.
       queueMicrotask(() => {
         if (
           lastFocusedTabRef.current === tab &&
-          canKeepFocus(root, tab) &&
+          root.contains(tab) &&
           document.activeElement !== tab
         ) {
           lastFocusedTabRef.current = null;
@@ -256,14 +247,8 @@ const Tabs = (props: TabsProps) => {
       // Reading activeElement may fail in a detached or cross-origin frame.
       let hadTabFocus: boolean;
       try {
-        const document = root.ownerDocument;
-        const active = document.activeElement;
-        const lastFocusedTab = lastFocusedTabRef.current;
-        hadTabFocus =
-          entries.some(({ node }) => node === active) ||
-          (lastFocusedTab !== null &&
-            !canKeepFocus(root, lastFocusedTab) &&
-            (active === document.body || active === null));
+        const active = root.ownerDocument.activeElement;
+        hadTabFocus = entries.some(({ node }) => node === active);
       } catch {
         return;
       }
@@ -309,24 +294,25 @@ const Tabs = (props: TabsProps) => {
     if (event.defaultPrevented) return;
 
     const { key } = event;
-    const activate = key === 'Enter' || key === ' ';
+    // Enabled buttons generate a click, which collects the tab entries.
+    if (key === 'Enter' || key === ' ') {
+      const tab = getOwnedTab(event.currentTarget, event.target);
+      if (tab?.getAttribute('aria-disabled') === 'true') event.preventDefault();
+      return;
+    }
+
     const jump = key === 'Home' || key === 'End';
     const horizontal = orientation === 'horizontal';
     const arrow = horizontal
       ? key === 'ArrowLeft' || key === 'ArrowRight'
       : key === 'ArrowUp' || key === 'ArrowDown';
-    if (!activate && !jump && !arrow) return;
+    if (!jump && !arrow) return;
 
     const target = getTabEventTarget(event);
     if (!target) return;
     const { entry, entries } = target;
 
     event.preventDefault();
-    if (activate) {
-      if (!entry.disabled) select(entry, event);
-      return;
-    }
-
     let next: TabEntry;
     if (jump) {
       next = entries[key === 'Home' ? 0 : entries.length - 1];

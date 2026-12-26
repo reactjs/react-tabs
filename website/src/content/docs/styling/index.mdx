@@ -5,7 +5,7 @@ description: Start with your own CSS or try six optional styles with live horizo
 
 import StylePreview from '../../../components/StylePreview.tsx';
 
-React Tabs loads no CSS. You can use the default classes, target the ARIA attributes or supply your own classes. Try this group without any package stylesheet. Use Up and Down to move through the vertical list. Billing is disabled.
+React Tabs loads no CSS. You can use the default classes, target the ARIA attributes or supply your own classes. Try this group without any package stylesheet. Use Left and Right to move through the native buttons. Billing is disabled.
 
 <StylePreview unstyled client:load />
 
@@ -44,15 +44,13 @@ Changing the base class leaves the selected and disabled classes alone. Use [`se
 
 ## Start with your own CSS
 
-Give your group a class with `<Tabs className="account-tabs" defaultKey="profile">`. Keep the default class names on the list, tabs and panels. The markup in [Getting started](../#create-a-tab-group) works with the following rules.
+Give your group a class with `<Tabs className="account-tabs" defaultKey="profile">`. Keep the default class names on the list, tabs and panels. The following rules reset the native button styles and preserve a visible focus outline for the [Getting started](../#create-a-tab-group) example.
 
 ```css
 .account-tabs > .react-tabs__tab-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 0;
-  list-style: none;
 }
 
 .account-tabs > .react-tabs__tab-list[aria-orientation='vertical'] {
@@ -60,6 +58,12 @@ Give your group a class with `<Tabs className="account-tabs" defaultKey="profile
 }
 
 .account-tabs > .react-tabs__tab-list > [role='tab'] {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
   padding: 0.5rem 1rem;
   cursor: pointer;
 }

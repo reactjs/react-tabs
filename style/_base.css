@@ -22,7 +22,6 @@
     overflow-wrap: anywhere;
     margin: 0;
     padding: 0;
-    list-style: none;
   }
 
   .react-tabs__tab-list[aria-orientation='horizontal'][data-overflow='scroll'] {
@@ -40,6 +39,11 @@
 
   .react-tabs__tab {
     box-sizing: border-box;
+    appearance: none;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: inherit;
     align-items: center;
     max-inline-size: 100%;
     min-block-size: 2.5rem;

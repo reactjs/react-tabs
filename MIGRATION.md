@@ -185,17 +185,43 @@ Check that the event exists before reading it or recording a user interaction. R
 
 If Billing loads later, the uncontrolled group stays on Overview. Changing `defaultKey` after mount also leaves the selection unchanged. To wait for Billing, use [controlled selection](#replace-selectedindex-with-selectedkey) as in the example above. With `selectedKey="billing"`, the group shows no selection until the pair appears or you choose another key.
 
+### Update list and tab markup
+
+**What changed**
+
+`TabList` now renders a `div` instead of a `ul`. Each `Tab` renders a `button` instead of an `li`. Its type is always `button`, so activating a tab inside a form won't submit it. The ARIA roles and default classes stay the same.
+
+**How to migrate**
+
+- Replace selectors such as `ul.react-tabs__tab-list > li` with `.react-tabs__tab-list > .react-tabs__tab` or `[role="tablist"] > [role="tab"]`.
+- Update typed refs and event handlers from `HTMLUListElement` to `HTMLDivElement` for `TabList` and from `HTMLLIElement` to `HTMLButtonElement` for `Tab`.
+- TypeScript now checks HTML props against each component's rendered element. Remove invalid props such as `href` on `Tabs` or `disabled` on `TabPanel`. To disable a tab, pass `disabled` to `Tab`.
+- Keep tab labels to text, icons and other non-interactive inline content. Move links and controls such as a close button outside `Tab`. Nested buttons can cause hydration errors.
+- Check global `button` rules in your app. The v7 example styles reset browser button styles. If you write your own CSS, you can start with this reset and keep the keyboard focus outline.
+
+```css
+.react-tabs__tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  padding: 0;
+}
+```
+
 ### Review click and keyboard handlers
 
 **What changed**
 
 v6 overwrote `onClick` and `onKeyDown` props on `<Tabs>`. In v7, those handlers run before the built-in handlers for events that reach the group, including events from panel content.
 
+Enter and Space now activate the focused button through a native click. This runs `onClick` and gives `onSelect` a React `click` event. Arrow keys, Home and End still give it a `keydown` event.
+
 **How to migrate**
 
-Check for duplicate work if you already handle selection in `onSelect`. Calling `event.preventDefault()` in a child handler or on `<Tabs>` skips built-in handling for that event, so it won't trigger `onSelect`. For example, a link inside a tab that prevents navigation also prevents tab selection.
-
-Keyboard shortcuts apply when the tab itself has focus. A nested button handles Enter and Space normally. If its click should operate only the button, call `event.stopPropagation()` in the button's click handler so the click doesn't also select the tab.
+Check for duplicate work if you already handle selection in `onSelect`. Avoid assuming that a `click` came from a pointer. Calling `event.preventDefault()` in a tab or group click handler skips selection for that click. To cancel a keyboard shortcut, call it in `onKeyDown`.
 
 ### Replace the arrow-key flags with `orientation`
 
@@ -266,7 +292,7 @@ Query tabs and panels by role and accessible name. To test their association, co
 + fireEvent.keyDown(tab, { key: 'ArrowRight' });
 ```
 
-For Space, use `{ key: ' ' }` with a single space.
+To test Enter or Space, focus the tab and use `await userEvent.keyboard('[Enter]')` or `await userEvent.keyboard('[Space]')`. Dispatching a synthetic `keydown` alone does not generate a native button click.
 
 ### Pass a number for the HTML `tabindex` attribute
 
@@ -401,7 +427,7 @@ v7 removes `react-tabs/style/react-tabs.css`, `react-tabs/style/react-tabs.scss`
 
 If you imported the v6 Sass or Less file, remove that import and load `classic.css` in your app's entry point. If you use only your own styles, no import changes are needed.
 
-Classic uses the shared v7 styles, so check any overrides for spacing, borders and keyboard focus. To keep the exact v6 appearance, copy the old stylesheet into your app before upgrading.
+Classic uses the shared v7 styles, so check any overrides for spacing, borders and keyboard focus. If you copy the v6 stylesheet into your app, apply the [button reset](#update-list-and-tab-markup) before those styles.
 
 If your wrapper passes `className={null}` or `className={undefined}`, v7 keeps the component's default base class. Pass `className=""` to remove it.
 

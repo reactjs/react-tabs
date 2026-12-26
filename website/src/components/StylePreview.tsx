@@ -26,7 +26,7 @@ export default function StylePreview({
   unstyled?: boolean;
 }) {
   const [orientation, setOrientation] = useState<(typeof orientations)[number]>(
-    unstyled ? 'vertical' : 'horizontal',
+    'horizontal',
   );
   const [rtl, setRtl] = useState(false);
   const [scroll, setScroll] = useState(false);

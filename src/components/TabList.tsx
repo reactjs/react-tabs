@@ -6,7 +6,7 @@ import { TabsContext } from './TabsContext.js';
 const TabList = ({ children, className, ...attributes }: TabListProps) => {
   const group = use(TabsContext);
   return (
-    <ul
+    <div
       {...attributes}
       className={cx(className ?? 'react-tabs__tab-list')}
       role="tablist"
@@ -14,7 +14,7 @@ const TabList = ({ children, className, ...attributes }: TabListProps) => {
       data-rttablist
     >
       {children}
-    </ul>
+    </div>
   );
 };
 

@@ -83,3 +83,42 @@ To reject a request, leave the state unchanged. To support an asynchronous check
 - If an uncontrolled group [recovers from a missing key](../dynamic-tabs/#when-a-key-disappears), the callback runs after recovery. The event is `undefined` and the return value has no effect.
 
 Use `TabsOnSelect` to type the whole callback. Check for an event before reading `event.nativeEvent`.
+
+## Choose a value without tab panels
+
+Use tabs when each choice opens its own panel. In v7, clicks and keyboard navigation skip tabs without a matching `TabPanel`, even in controlled mode. If the panel exists but its contents are expensive, [wait for the first user selection](../panels/#wait-for-the-first-user-selection).
+
+If each choice changes a setting on the same component, use a radio group. Here the reader chooses a page while your `DocumentView` component stays mounted.
+
+```jsx
+import { useId, useState } from 'react';
+import DocumentView from './DocumentView.jsx';
+
+export default function Reader() {
+  const group = useId();
+  const [page, setPage] = useState(1);
+
+  return (
+    <>
+      <fieldset>
+        <legend>Document page</legend>
+        {[1, 2, 3].map((number) => (
+          <label key={number}>
+            <input
+              type="radio"
+              name={group}
+              value={number}
+              checked={page === number}
+              onChange={() => setPage(number)}
+            />
+            Page {number}
+          </label>
+        ))}
+      </fieldset>
+      <DocumentView page={page} />
+    </>
+  );
+}
+```
+
+Press Tab to reach the selected page, then use the arrow keys to change pages. The shared `name` groups the radio buttons. `useId` keeps each reader independent if you render more than one.

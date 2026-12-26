@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`<TabList /> > should accept className 1`] = `
-<ul
+<div
   class="foobar"
   data-rttablist="true"
   role="tablist"
@@ -13,13 +13,13 @@ exports[`<TabList /> > should allow for higher order components 1`] = `
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -28,10 +28,11 @@ exports[`<TabList /> > should allow for higher order components 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -39,10 +40,12 @@ exports[`<TabList /> > should allow for higher order components 1`] = `
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -68,13 +71,13 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -83,10 +86,11 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="true"
       aria-selected="false"
@@ -95,10 +99,11 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       id="tab:r0:-1"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -124,13 +129,13 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -139,10 +144,11 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="true"
       aria-selected="false"
@@ -151,10 +157,11 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       id="tab:r0:-1"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -176,7 +183,7 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
 `;
 
 exports[`<TabList /> > should have sane defaults 1`] = `
-<ul
+<div
   class="react-tabs__tab-list"
   data-rttablist="true"
   role="tablist"
@@ -184,7 +191,7 @@ exports[`<TabList /> > should have sane defaults 1`] = `
 `;
 
 exports[`<TabList /> > should not allow overriding all default properties 1`] = `
-<ul
+<div
   class="react-tabs__tab-list"
   data-rttablist="true"
   role="tablist"
@@ -192,7 +199,7 @@ exports[`<TabList /> > should not allow overriding all default properties 1`] = 
 `;
 
 exports[`<TabList /> > should pass through custom properties 1`] = `
-<ul
+<div
   class="react-tabs__tab-list"
   data-rttablist="true"
   data-tooltip="Tooltip contents"
@@ -205,13 +212,13 @@ exports[`<TabList /> > should retain the default classnames for active and disab
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -220,10 +227,11 @@ exports[`<TabList /> > should retain the default classnames for active and disab
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="true"
       aria-selected="false"
@@ -232,10 +240,11 @@ exports[`<TabList /> > should retain the default classnames for active and disab
       id="tab:r0:-1"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"

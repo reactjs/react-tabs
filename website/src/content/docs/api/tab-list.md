@@ -3,7 +3,7 @@ title: TabList
 description: Name the list of tabs and match its orientation to keyboard navigation.
 ---
 
-`<TabList>` renders a `ul` with `role="tablist"`. Place one list inside each [Tabs](../tabs/) group. It forwards additional HTML attributes to the list. Its exported props type is `TabListProps`.
+`<TabList>` renders a `div` with `role="tablist"`. Place one list inside each [Tabs](../tabs/) group. It forwards additional HTML attributes to the list. Its exported props type is `TabListProps`.
 
 ```jsx
 <section>
@@ -51,4 +51,4 @@ This is an HTML attribute used by the CSS. If you write your own styles, you dec
 
 ## ref
 
-A React 19 ref receives the `HTMLUListElement`. Use it to measure or scroll the list.
+A React 19 ref receives the `HTMLDivElement`. Use it to measure or scroll the list.

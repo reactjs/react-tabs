@@ -290,6 +290,20 @@ test('restores keyboard focus to the selected replacement after removal', () => 
   ).toHaveFocus();
 });
 
+test('does not move focus to a replacement if the tab lost focus before removal', async () => {
+  const { rerender } = render(group(['active', 'first']));
+  const active = screen.getByRole('tab', { selected: true });
+  active.focus();
+  active.blur();
+  await Promise.resolve();
+
+  rerender(group(['first']));
+
+  expect(
+    screen.getByRole('tab', { name: 'first', selected: true }),
+  ).not.toHaveFocus();
+});
+
 test('applies defaultFocus to the replacement when the default key is missing', () => {
   render(
     group(['first', 'second'], { defaultKey: 'missing', defaultFocus: true }),
@@ -434,18 +448,19 @@ test('scopes identical keys and ARIA IDs to their nearest group', () => {
   );
 });
 
-test('preserves focus when a controlled update removes the previous tab’s tabIndex', async () => {
+test('moves focus and the single tab stop on controlled selection', () => {
   const props = { selectedKey: 'first', onSelect: vi.fn() };
   const { rerender } = render(group(['first', 'second'], props));
   const first = screen.getByRole('tab', { name: 'first' });
   first.focus();
 
-  // Simulate Chrome blurring the tab before React runs the selection effect.
-  first.removeAttribute('tabindex');
-  first.blur();
-  await Promise.resolve();
-
   rerender(group(['first', 'second'], { ...props, selectedKey: 'second' }));
+
+  expect(first).toHaveAttribute('tabindex', '-1');
+  expect(screen.getByRole('tab', { name: 'second' })).toHaveAttribute(
+    'tabindex',
+    '0',
+  );
 
   expect(
     screen.getByRole('tab', { name: 'second', selected: true }),

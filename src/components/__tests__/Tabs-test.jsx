@@ -46,7 +46,7 @@ function createTabs(props = {}) {
           Tab2
         </Tab>
         <Tab itemKey={2} data-testid="tab3">
-          <a href="a">Tab3</a>
+          <span>Tab3</span>
         </Tab>
         <Tab itemKey={3} data-testid="tab4" disabled>
           Tab4
@@ -213,6 +213,8 @@ describe('<Tabs />', () => {
 
       expect(root.current).toBe(container.firstElementChild);
       expect(list.current).toBe(screen.getByRole('tablist'));
+      expect(list.current.tagName).toBe('DIV');
+      expect(tab.current.tagName).toBe('BUTTON');
       expect(tab.current).toBe(screen.getByRole('tab'));
       expect(panel.current).toBe(screen.getByRole('tabpanel'));
 
@@ -253,13 +255,13 @@ describe('<Tabs />', () => {
       const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
       const panel = screen.getByTestId('panel1');
       const tab = screen.getByTestId('tab1');
-      const link = screen.getByRole('link');
+      const label = screen.getByText('Tab3');
 
       fireEvent.click(panel);
       fireEvent.keyDown(panel, { key: 'ArrowRight' });
       fireEvent.keyDown(tab, { key: 'a' });
       fireEvent.keyDown(tab, { key: 'ArrowDown' });
-      expect(fireEvent.keyDown(link, { key: 'ArrowRight' })).toBe(true);
+      expect(fireEvent.keyDown(label, { key: 'ArrowRight' })).toBe(true);
 
       expect(query).not.toHaveBeenCalled();
       expect(onClick).toHaveBeenCalledOnce();
@@ -277,7 +279,7 @@ describe('<Tabs />', () => {
 
       test('should update selectedKey when tab child is clicked', async () => {
         render(createTabs());
-        await userEvent.click(screen.getByRole('link'));
+        await userEvent.click(screen.getByText('Tab3'));
 
         assertTabSelected(3);
       });
@@ -291,35 +293,75 @@ describe('<Tabs />', () => {
     });
 
     describe('keyboard', () => {
+      test('only collects tabs for the native clicks from Enter and Space', async () => {
+        const onClick = vi.fn();
+        const { container } = render(
+          createTabs({ defaultFocus: true, onClick }),
+        );
+        const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
+
+        await userEvent.keyboard('[Enter][Space]');
+        expect(onClick).toHaveBeenCalledTimes(2);
+        expect(query).toHaveBeenCalledTimes(2);
+
+        await userEvent.keyboard('[ArrowLeft]');
+        expect(screen.getByTestId('tab4')).toHaveFocus();
+        query.mockClear();
+        onClick.mockClear();
+
+        await userEvent.keyboard('[Enter][Space]');
+        expect(onClick).not.toHaveBeenCalled();
+        expect(query).not.toHaveBeenCalled();
+      });
+
       test.each(['Enter', 'Space'])(
-        'lets a nested button handle %s without activating the tab',
+        'activates once through a native click on %s without submitting a form',
         async (key) => {
           const onSelect = vi.fn();
-          const onClose = vi.fn((event) => event.stopPropagation());
+          const onClick = vi.fn();
+          const onSubmit = vi.fn((event) => event.preventDefault());
           render(
-            <Tabs defaultKey="first" onSelect={onSelect}>
-              <TabList>
-                <Tab itemKey="first">First</Tab>
-                <Tab itemKey="second">
-                  Second
-                  <button type="button" onClick={onClose}>
-                    Close
-                  </button>
-                </Tab>
-              </TabList>
-              <TabPanel itemKey="first" />
-              <TabPanel itemKey="second" />
-            </Tabs>,
+            <form onSubmit={onSubmit}>
+              <Tabs defaultKey="first" onSelect={onSelect}>
+                <TabList>
+                  <Tab itemKey="first">First</Tab>
+                  <Tab itemKey="second" onClick={onClick}>
+                    Second
+                  </Tab>
+                </TabList>
+                <TabPanel itemKey="first" />
+                <TabPanel itemKey="second" />
+              </Tabs>
+            </form>,
           );
-          const button = screen.getByRole('button', { name: 'Close' });
-          button.focus();
+          const second = screen.getByRole('tab', { name: 'Second' });
+          expect(second).toHaveAttribute('type', 'button');
+          expect(second).toHaveAttribute('tabindex', '-1');
+          second.focus();
           await userEvent.keyboard(`[${key}]`);
 
-          expect(onClose).toHaveBeenCalledOnce();
-          expect(onSelect).not.toHaveBeenCalled();
-          expect(button).toHaveFocus();
+          expect(onClick).toHaveBeenCalledOnce();
+          expect(onSelect).toHaveBeenCalledExactlyOnceWith(
+            'second',
+            'first',
+            expect.objectContaining({ type: 'click' }),
+          );
+          expect(second).toHaveFocus();
+          expect(onSubmit).not.toHaveBeenCalled();
         },
       );
+
+      test('can cancel native activation before selection', async () => {
+        const onSelect = vi.fn();
+        const onClick = vi.fn((event) => event.preventDefault());
+        render(createTabs({ onSelect, onClick }));
+        screen.getByTestId('tab2').focus();
+        await userEvent.keyboard('[Enter][Space]');
+
+        expect(onClick).toHaveBeenCalledTimes(2);
+        expect(onSelect).not.toHaveBeenCalled();
+        assertTabSelected(1);
+      });
 
       test('should change focus on tab and tabindex set', async () => {
         render(
@@ -968,7 +1010,14 @@ describe('<Tabs />', () => {
   });
 
   test('should not focus tabs if focusTabOnClick is false', async () => {
-    render(createTabs({ focusTabOnClick: false }));
+    render(
+      <>
+        <input aria-label="Outside" />
+        {createTabs({ focusTabOnClick: false })}
+      </>,
+    );
+    const outside = screen.getByRole('textbox');
+    outside.focus();
     const firstTab = screen.getByTestId('tab1');
     const secondTab = screen.getByTestId('tab2');
 
@@ -979,6 +1028,7 @@ describe('<Tabs />', () => {
     await userEvent.click(secondTab);
     expect(firstTab).not.toHaveFocus();
     expect(secondTab).not.toHaveFocus();
+    expect(outside).toHaveFocus();
     assertTabSelected(2);
   });
 
