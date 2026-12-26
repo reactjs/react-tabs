@@ -159,7 +159,12 @@ const Tabs = (props: TabsProps) => {
       // A focused disabled tab can disappear without changing selection.
       if (focused && !root.contains(focused)) {
         setFocusedDisabledKey(undefined);
-        entries.find(({ key }) => key === requestedKey)?.node.focus();
+        const replacement =
+          entries.find(({ key }) => key === requestedKey) ??
+          (isControlled
+            ? entries.find(({ disabled }) => !disabled)
+            : undefined);
+        replacement?.node.focus();
       }
       if (process.env.NODE_ENV !== 'production') {
         const problems = getTabProblems(collection);
