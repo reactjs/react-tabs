@@ -25,6 +25,19 @@
     list-style: none;
   }
 
+  .react-tabs__tab-list[aria-orientation='horizontal'][data-overflow='scroll'] {
+    min-inline-size: 0;
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+  }
+
+  .react-tabs__tab-list[aria-orientation='horizontal'][data-overflow='scroll']
+    > .react-tabs__tab {
+    flex: none;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+
   .react-tabs__tab {
     box-sizing: border-box;
     align-items: center;

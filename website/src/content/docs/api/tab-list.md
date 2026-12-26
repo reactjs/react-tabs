@@ -43,6 +43,12 @@ The group sets this attribute from [orientation](../tabs/#orientation), overridi
 
 Defaults to `"react-tabs__tab-list"`. Accepts the same [class name formats](../tabs/#classname) as `Tabs`.
 
+## data-overflow
+
+With any of the six [example stylesheets](../../styling/#choose-an-example), horizontal lists wrap by default. Set `data-overflow="scroll"` to keep tabs on one line and scroll horizontally. Vertical lists ignore this setting.
+
+This is an HTML attribute used by the CSS. If you write your own styles, you decide how to handle overflow. See [scrollable tabs](../../examples/scrollable/) for optional scroll buttons.
+
 ## ref
 
 A React 19 ref receives the `HTMLUListElement`. Use it to measure or scroll the list.

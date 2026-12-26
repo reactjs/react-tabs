@@ -18,7 +18,7 @@
     "lint": "eslint src --report-unused-disable-directives",
     "prepack": "pnpm run build",
     "test": "vitest run",
-    "start": "pnpm --filter react-tabs-examples start",
+    "start": "pnpm --filter react-tabs-website dev",
     "typecheck": "tsc --noEmit"
   },
   "packageManager": "pnpm@12.30.1",
@@ -35,7 +35,7 @@
     "esm",
     "style"
   ],
-  "homepage": "https://github.com/reactjs/react-tabs",
+  "homepage": "https://reactcommunity.org/react-tabs/",
   "keywords": [
     "react",
     "tabs",

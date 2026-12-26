@@ -5,7 +5,7 @@ description: Edit a controlled React Tabs example and choose what happens when t
 
 import Avengers from '../../../components/Avengers.jsx';
 
-Choose an Avenger, then uncheck that team member. The first remaining tab becomes active. Add the member back and their tab appears at the end.
+Select an Avenger, then uncheck that team member. The first remaining tab becomes active. Check the box again to restore the tab in its original position without changing the selection.
 
 <Avengers client:visible />
 
@@ -13,7 +13,7 @@ Choose an Avenger, then uncheck that team member. The first remaining tab become
 
 ## How it works
 
-The team drives both the list and the panels. The name serves as a stable React `key` and as the `itemKey` that links each tab to its panel. A change in position keeps the same pair together.
+When you add a member back, the example filters the original `heroes` array so the tabs always follow the checkbox order. The team drives both the list and the panels. Each name serves as a stable React `key` and as the `itemKey` that links the tab to its panel.
 
 In [controlled mode](../../api/tabs/#selectedkey), your app chooses the next selection. Removing the last team member replaces the whole group with a prompt. Choosing a member again mounts a fresh group.
 

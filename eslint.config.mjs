@@ -13,7 +13,7 @@ export default defineConfig([
   importPlugin.flatConfigs.react,
   jsxA11yPlugin.configs.recommended,
   {
-    ignores: ['webpack.*', '**/lib', '**/dist', '**/esm'],
+    ignores: ['**/lib', '**/dist', '**/esm'],
   },
   {
     files: ['src/**/*.jsx'],
@@ -53,12 +53,7 @@ export default defineConfig([
       'import-x/no-extraneous-dependencies': [
         'error',
         {
-          devDependencies: [
-            '**/__tests__/**/*',
-            'examples/src/**/*.js',
-            'rollup.config.js',
-            'webpack.config.js',
-          ],
+          devDependencies: ['**/__tests__/**/*', 'rollup.config.js'],
 
           optionalDependencies: false,
         },

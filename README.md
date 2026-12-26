@@ -2,7 +2,7 @@
 
 Accessible, unstyled tabs for React with keyboard navigation, vertical layouts and right-to-left support.
 
-[Documentation](https://reactcommunity.org/react-tabs/docs/) · [API](https://reactcommunity.org/react-tabs/docs/api/tabs/) · [Examples](https://reactcommunity.org/react-tabs/) · [Migration guide](https://reactcommunity.org/react-tabs/docs/migration/) · [v6 README and source](https://github.com/reactjs/react-tabs/tree/6.x)
+[Documentation](https://reactcommunity.org/react-tabs/) · [API](https://reactcommunity.org/react-tabs/api/tabs/) · [Examples](https://reactcommunity.org/react-tabs/#try-the-examples) · [Migration guide](https://reactcommunity.org/react-tabs/migration/) · [v6 README and source](https://github.com/reactjs/react-tabs/tree/6.x)
 
 ## Installing
 
@@ -12,7 +12,7 @@ Accessible, unstyled tabs for React with keyboard navigation, vertical layouts a
 npm install react-tabs
 ```
 
-[Other package managers](https://reactcommunity.org/react-tabs/docs/#installation) · [Compatibility](https://reactcommunity.org/react-tabs/docs/guides/compatibility/)
+[Other package managers](https://reactcommunity.org/react-tabs/#installation) · [Compatibility](https://reactcommunity.org/react-tabs/guides/compatibility/)
 
 ## Basic example
 
@@ -41,11 +41,11 @@ export default function Account() {
 
 ### Controlled vs uncontrolled mode
 
-Use `defaultKey` to let the group manage selection or `selectedKey` with `onSelect` to [control it yourself](https://reactcommunity.org/react-tabs/docs/guides/selection/).
+Use `defaultKey` to let the group manage selection or `selectedKey` with `onSelect` to [control it yourself](https://reactcommunity.org/react-tabs/guides/selection/).
 
 ## Styling
 
-Bring your own CSS or [choose one of six styles](https://reactcommunity.org/react-tabs/docs/styling/). For the familiar v6 look, we recommend [Classic](https://reactcommunity.org/react-tabs/docs/styling/classic/).
+Bring your own CSS or [choose one of six styles](https://reactcommunity.org/react-tabs/styling/). For the familiar v6 look, we recommend [Classic](https://reactcommunity.org/react-tabs/styling/classic/).
 
 ```js
 import 'react-tabs/style/classic.css';
@@ -53,7 +53,7 @@ import 'react-tabs/style/classic.css';
 
 ## Browsers
 
-We support the current and previous stable releases of Chrome, Edge, Firefox and Safari, plus Firefox ESR. See [mobile support and build requirements](https://reactcommunity.org/react-tabs/docs/guides/compatibility/#browsers).
+We support the current and previous stable releases of Chrome, Edge, Firefox and Safari, plus Firefox ESR. See [mobile support and build requirements](https://reactcommunity.org/react-tabs/guides/compatibility/#browsers).
 
 ## Contributing
 
@@ -63,7 +63,7 @@ Include a [changeset](https://github.com/reactjs/react-tabs/blob/main/.changeset
 
 BrowserStack supports testing react-tabs on real browsers and mobile devices.
 
-<a href="https://www.browserstack.com/"><img src="https://raw.githubusercontent.com/reactjs/react-tabs/main/examples/src/images/Browserstack-logo.svg" alt="BrowserStack" width="140"></a>
+<a href="https://www.browserstack.com/"><img src="https://raw.githubusercontent.com/reactjs/react-tabs/main/website/src/assets/browserstack-logo.svg" alt="BrowserStack" width="140"></a>
 
 ## License
 

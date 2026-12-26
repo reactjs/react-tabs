@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://reactcommunity.org',
-  base: '/react-tabs/docs',
+  base: '/react-tabs',
   trailingSlash: 'always',
   integrations: [
     react(),
@@ -65,6 +65,7 @@ export default defineConfig({
           items: [
             { slug: 'examples/disabled' },
             { slug: 'examples/nested' },
+            { slug: 'examples/scrollable' },
             { slug: 'examples/avengers' },
             { slug: 'examples/rtl' },
           ],

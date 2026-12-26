@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import ScrollableTabList from '../examples/ScrollableTabList.jsx';
 import './style-preview.css';
 
 const sections = [
@@ -9,11 +10,23 @@ const sections = [
   ['Billing', 'Only workspace owners can manage billing'],
 ];
 
+const extendedSections = [
+  ...sections,
+  ['Permissions', 'Choose who can invite new members'],
+  ['Integrations', 'Connect your team’s tools'],
+  ['Notifications', 'Choose which updates to receive'],
+  ['Security', 'Review recent sign-ins'],
+];
+
 export default function StylePreview({ unstyled = false }) {
   const [orientation, setOrientation] = useState(
     unstyled ? 'vertical' : 'horizontal',
   );
   const [rtl, setRtl] = useState(false);
+  const [scroll, setScroll] = useState(false);
+  const scrolling = scroll && orientation === 'horizontal';
+  const List = scrolling ? ScrollableTabList : TabList;
+  const items = scrolling ? extendedSections : sections;
 
   return (
     <div className="demo style-preview not-content" data-pagefind-ignore>
@@ -34,6 +47,15 @@ export default function StylePreview({ unstyled = false }) {
           <label>
             <input
               type="checkbox"
+              disabled={orientation === 'vertical'}
+              checked={scrolling}
+              onChange={(event) => setScroll(event.target.checked)}
+            />
+            Scroll
+          </label>
+          <label>
+            <input
+              type="checkbox"
               checked={rtl}
               onChange={(event) => setRtl(event.target.checked)}
             />
@@ -46,14 +68,14 @@ export default function StylePreview({ unstyled = false }) {
         orientation={orientation}
         dir={rtl ? 'rtl' : 'ltr'}
       >
-        <TabList aria-label="Workspace">
-          {sections.map(([name]) => (
+        <List aria-label="Workspace">
+          {items.map(([name]) => (
             <Tab key={name} itemKey={name} disabled={name === 'Billing'}>
               {name}
             </Tab>
           ))}
-        </TabList>
-        {sections.map(([name, text]) => (
+        </List>
+        {items.map(([name, text]) => (
           <TabPanel key={name} itemKey={name} tabIndex={0}>
             <span dir="auto">{text}</span>
           </TabPanel>

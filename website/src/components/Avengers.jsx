@@ -1,13 +1,13 @@
 import LiveExample from './LiveExample.jsx';
-import antMan from '../../../examples/src/images/ant_man.png?url';
-import blackWidow from '../../../examples/src/images/black_widow.png?url';
-import captain from '../../../examples/src/images/captain_america.png?url';
-import fury from '../../../examples/src/images/fury.png?url';
-import hawkeye from '../../../examples/src/images/hawkeye.png?url';
-import ironMan from '../../../examples/src/images/ironman.png?url';
-import loki from '../../../examples/src/images/loki.png?url';
-import thor from '../../../examples/src/images/thor.png?url';
-import warMachine from '../../../examples/src/images/war_machine.png?url';
+import antMan from '../assets/avengers/ant_man.png?url';
+import blackWidow from '../assets/avengers/black_widow.png?url';
+import captain from '../assets/avengers/captain_america.png?url';
+import fury from '../assets/avengers/fury.png?url';
+import hawkeye from '../assets/avengers/hawkeye.png?url';
+import ironMan from '../assets/avengers/ironman.png?url';
+import loki from '../assets/avengers/loki.png?url';
+import thor from '../assets/avengers/thor.png?url';
+import warMachine from '../assets/avengers/war_machine.png?url';
 import './avengers.css';
 
 const heroes = [
@@ -29,7 +29,7 @@ const code = `function Team() {
   function toggle(hero) {
     const next = team.includes(hero)
       ? team.filter(member => member !== hero)
-      : [...team, hero];
+      : heroes.filter(member => member === hero || team.includes(member));
     setTeam(next);
     if (hero.name === selected || team.length === 0) {
       setSelected(next[0]?.name);

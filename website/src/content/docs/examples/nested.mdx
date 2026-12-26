@@ -3,7 +3,9 @@ title: Nested tabs
 description: Keep two tab groups independent and preserve each group's selection while switching between series.
 ---
 
-import 'react-tabs/style/underline.css';
+import { Code } from '@astrojs/starlight/components';
+import '../../../examples/nested.css';
+import css from '../../../examples/nested.css?raw';
 import LiveExample from '../../../components/LiveExample.jsx';
 import code from '../../../examples/nested.jsx?raw';
 
@@ -12,6 +14,14 @@ Select **Leela** in Futurama. Switch to The Simpsons, select **Lisa**, then retu
 <LiveExample code={code} client:visible />
 
 <noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+<details>
+  <summary>Style the two levels differently</summary>
+
+  Start with [Underline](../../styling/underline/) for the series. Add `character-tabs` to each inner `TabList` to give the characters a compact pill shape.
+
+  <Code code={css} lang="css" />
+</details>
 
 ## Follow focus through the groups
 

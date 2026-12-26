@@ -1,7 +1,10 @@
 function Characters({ series, names }) {
   return (
     <Tabs defaultKey={names[0]}>
-      <TabList aria-label={series + ' characters'}>
+      <TabList
+        aria-label={series + ' characters'}
+        className={['react-tabs__tab-list', 'character-tabs']}
+      >
         {names.map((name) => (
           <Tab key={name} itemKey={name}>
             {name}

@@ -54,7 +54,7 @@ Keep the keyboard focus indicator distinct from selection. Inactive panels have 
 
 ## Choose an example
 
-Import **one** stylesheet in your app's entry point. Each uses the default class names and applies across the page. Open any preview to switch orientation, try RTL and copy its import.
+Import **one** stylesheet in your app's entry point. Each uses the default class names and applies across the page. Open any preview to switch orientation, try scrolling and RTL, or copy its import.
 
 | Style                     | Selected tab                               |
 | ------------------------- | ------------------------------------------ |
@@ -94,3 +94,17 @@ Each style uses a subset of these properties. The colors follow the inherited `c
 ## Switch the layout
 
 Set `orientation="vertical"` on [Tabs](../api/tabs/#orientation) to change both the layout and the arrow keys. Keep `TabList` and the panels as direct children for the example styles. Set `dir="rtl"` on the group or a parent to put the vertical list on the right. [Check keyboard behavior](../accessibility/#check-the-keyboard-path) after changing the layout.
+
+## Keep tabs on one line
+
+All six styles wrap horizontal tabs by default. Add [`data-overflow="scroll"`](../api/tab-list/#data-overflow) to keep one list on a single row. Labels keep their full width and the list scrolls when space runs out. Nested lists and vertical layouts keep their own settings.
+
+```jsx
+<TabList aria-label="Account settings" data-overflow="scroll">
+  <Tab itemKey="profile">Profile</Tab>
+  <Tab itemKey="security">Security</Tab>
+  <Tab itemKey="notifications">Email notifications</Tab>
+</TabList>
+```
+
+Native scrolling needs only CSS. Choose **Scroll** in any style preview to try a longer list. The [scrollable tabs example](../examples/scrollable/) shows how to add optional React buttons and keep the selected tab in view.
