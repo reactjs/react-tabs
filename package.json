@@ -54,7 +54,7 @@
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "@eslint-react/eslint-plugin": "5.30.9",
+    "@eslint-react/eslint-plugin": "5.30.10",
     "@eslint/js": "10.0.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
