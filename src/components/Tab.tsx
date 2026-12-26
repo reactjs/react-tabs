@@ -7,7 +7,7 @@ const DEFAULT_CLASS = 'react-tabs__tab';
 
 const Tab = ({
   children,
-  className = DEFAULT_CLASS,
+  className,
   disabled,
   disabledClassName = `${DEFAULT_CLASS}--disabled`,
   id: ownId,
@@ -24,7 +24,7 @@ const Tab = ({
   return (
     <li
       {...attributes}
-      className={cx(className, {
+      className={cx(className ?? DEFAULT_CLASS, {
         [group?.selectedTabClassName || selectedClassName]: selected,
         [group?.disabledTabClassName || disabledClassName]: disabled,
       })}

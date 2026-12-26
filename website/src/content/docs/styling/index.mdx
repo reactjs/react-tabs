@@ -9,9 +9,40 @@ React Tabs loads no CSS. You can use the default classes, target the ARIA attrib
 
 <StylePreview unstyled client:load />
 
-## Start with your own CSS
+## Replace or extend class names
+
+Each component has its own base class. Setting `className` on `Tabs` changes only the outer element. To keep an example stylesheet working, include the default class alongside your own.
+
+| Component  | Default base class      |
+| ---------- | ----------------------- |
+| `Tabs`     | `react-tabs`            |
+| `TabList`  | `react-tabs__tab-list`  |
+| `Tab`      | `react-tabs__tab`       |
+| `TabPanel` | `react-tabs__tab-panel` |
 
 The default class names are part of the public API. Breaking changes to documented class names require a major release.
+
+For example, choose how to style the group with the [`className` prop](../api/tabs/#classname) on `Tabs`.
+
+| Goal                      | What to pass                                             |
+| ------------------------- | -------------------------------------------------------- |
+| Keep the default          | Omit `className` or pass `undefined` or `null`           |
+| Replace the default       | `className="account-tabs"`                               |
+| Extend the default        | `className={['react-tabs', 'account-tabs']}`             |
+| Add a class conditionally | `className={{ 'react-tabs': true, compact: isCompact }}` |
+| Remove the base class     | `className=""`                                           |
+
+The same rules apply to the list, tabs and panels. For example, this tab keeps its default class and adds `billing-tab`. When selected, it also gets `react-tabs__tab--selected`.
+
+```jsx
+<Tab itemKey="billing" className={['react-tabs__tab', 'billing-tab']}>
+  Billing
+</Tab>
+```
+
+Changing the base class leaves the selected and disabled classes alone. Use [`selectedClassName` and `disabledClassName`](../api/tab/#selectedclassname) to customize those separately.
+
+## Start with your own CSS
 
 Give your group a class with `<Tabs className="account-tabs" defaultKey="profile">`. Keep the default class names on the list, tabs and panels. The markup in [Getting started](../#create-a-tab-group) works with the following rules.
 

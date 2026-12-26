@@ -124,6 +124,43 @@ describe('<Tabs />', () => {
       expectToMatchSnapshot(createTabs({ className: 'foobar' }));
     });
 
+    test.each([undefined, null])(
+      'keeps the default classes when className is %s',
+      (className) => {
+        const { container } = render(
+          <Tabs defaultKey="profile" className={className}>
+            <TabList className={className}>
+              <Tab itemKey="profile" className={className}>
+                Profile
+              </Tab>
+            </TabList>
+            <TabPanel itemKey="profile" className={className} />
+          </Tabs>,
+        );
+
+        expect(container.firstChild).toHaveClass('react-tabs');
+        expect(screen.getByRole('tablist')).toHaveClass('react-tabs__tab-list');
+        expect(screen.getByRole('tab')).toHaveClass(
+          'react-tabs__tab react-tabs__tab--selected',
+        );
+        expect(screen.getByRole('tabpanel')).toHaveClass(
+          'react-tabs__tab-panel react-tabs__tab-panel--selected',
+        );
+      },
+    );
+
+    test.each([
+      ['', ''],
+      [['react-tabs', 'account'], 'react-tabs account'],
+      [
+        { 'react-tabs': true, account: true, compact: false },
+        'react-tabs account',
+      ],
+    ])('respects an explicit className of %j', (className, expected) => {
+      const { container } = render(createTabs({ className }));
+      expect(container.firstChild.className).toBe(expected);
+    });
+
     test.each([
       ['onClick', () => fireEvent.click(screen.getByTestId('tab2'))],
       [

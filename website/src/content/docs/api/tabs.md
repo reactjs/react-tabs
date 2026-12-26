@@ -95,9 +95,9 @@ Boolean, defaults to `false`. The panels stay mounted but only the selected pane
 
 ### className
 
-Defaults to `"react-tabs"`. On all four components, `className` accepts a string, a string array or a map of class names to booleans. Passing a value replaces the base class. Include the default class to keep the example styles.
+Defaults to `"react-tabs"`. All four components keep their own default base class when you omit `className` or pass `undefined` or `null`. Pass `className=""` to remove the base class.
 
-For example, `className={['react-tabs', 'account']}` keeps the default class and adds a hook for your account page.
+A string, a string array or a map of class names to booleans replaces the base class. Include the default class to extend it, as in `className={['react-tabs', 'account']}`. See [Replace or extend class names](../../styling/#replace-or-extend-class-names) for examples.
 
 ### selectedTabClassName
 
