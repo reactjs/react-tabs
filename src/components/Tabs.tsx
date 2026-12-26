@@ -10,11 +10,11 @@ import {
 } from 'react';
 import {
   affectsTabCollection,
+  getOwnedTab,
   getTabCollection,
   getTabEntries,
   getTabEventTarget,
   getTabProblems,
-  tabSelector,
   type TabEntry,
 } from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
@@ -104,17 +104,12 @@ const Tabs = (props: TabsProps) => {
     const document = root.ownerDocument;
     const view = document.defaultView;
 
-    function trackFocus(event: FocusEvent) {
-      const target = event.target as Element | null;
+    const trackFocus = (event: FocusEvent) => {
       const previous = lastFocusedTabRef.current;
-      lastFocusedTabRef.current =
-        target?.nodeType === 1 &&
-        target.matches(tabSelector) &&
-        target.closest('[data-rttabs]') === root
-          ? target
-          : null;
+      const target = getOwnedTab(root, event.target);
+      lastFocusedTabRef.current = target;
       // Move the single Tab stop with focus, then restore it on exit.
-      if (lastFocusedTabRef.current?.getAttribute('aria-disabled') === 'true') {
+      if (target?.getAttribute('aria-disabled') === 'true') {
         setFocusedDisabledKey(
           entriesRef.current.find(({ node }) => node === target)?.key,
         );
@@ -123,7 +118,7 @@ const Tabs = (props: TabsProps) => {
       }
       initialFocusPendingRef.current = false;
       pendingFocusRef.current = undefined;
-    }
+    };
 
     const trackBlur = (event: FocusEvent) => {
       const tab = lastFocusedTabRef.current;
@@ -305,23 +300,23 @@ const Tabs = (props: TabsProps) => {
     if (event.defaultPrevented) return;
 
     const { key } = event;
-    const activate = key === 'Enter' || key === ' ';
+    // Enabled buttons generate a click, which collects the tab entries.
+    if (key === 'Enter' || key === ' ') {
+      const tab = getOwnedTab(event.currentTarget, event.target);
+      if (tab?.getAttribute('aria-disabled') === 'true') event.preventDefault();
+      return;
+    }
+
     const jump = key === 'Home' || key === 'End';
     const horizontal = orientation === 'horizontal';
     const arrow = horizontal
       ? key === 'ArrowLeft' || key === 'ArrowRight'
       : key === 'ArrowUp' || key === 'ArrowDown';
-    if (!activate && !jump && !arrow) return;
+    if (!jump && !arrow) return;
 
     const target = getTabEventTarget(event);
     if (!target) return;
     const { entry, entries } = target;
-
-    if (activate) {
-      // Enabled buttons generate their own click on Enter and Space.
-      if (entry.disabled) event.preventDefault();
-      return;
-    }
 
     event.preventDefault();
     let next: TabEntry;

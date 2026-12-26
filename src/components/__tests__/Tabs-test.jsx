@@ -293,6 +293,27 @@ describe('<Tabs />', () => {
     });
 
     describe('keyboard', () => {
+      test('only collects tabs for the native clicks from Enter and Space', async () => {
+        const onClick = vi.fn();
+        const { container } = render(
+          createTabs({ defaultFocus: true, onClick }),
+        );
+        const query = vi.spyOn(container.firstElementChild, 'querySelectorAll');
+
+        await userEvent.keyboard('[Enter][Space]');
+        expect(onClick).toHaveBeenCalledTimes(2);
+        expect(query).toHaveBeenCalledTimes(2);
+
+        await userEvent.keyboard('[ArrowLeft]');
+        expect(screen.getByTestId('tab4')).toHaveFocus();
+        query.mockClear();
+        onClick.mockClear();
+
+        await userEvent.keyboard('[Enter][Space]');
+        expect(onClick).not.toHaveBeenCalled();
+        expect(query).not.toHaveBeenCalled();
+      });
+
       test.each(['Enter', 'Space'])(
         'activates once through a native click on %s without submitting a form',
         async (key) => {
