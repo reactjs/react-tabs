@@ -19,7 +19,7 @@ const Tab = ({
   const group = use(TabsContext);
   const { tabId, panelId, token } = getItemIdentity(group?.id, itemKey);
   const selected = group?.selectedKey === itemKey;
-  const tabbable = selected || group?.fallbackKey === itemKey;
+  const tabbable = group?.tabStopKey === itemKey;
 
   return (
     <li
@@ -33,7 +33,9 @@ const Tab = ({
       aria-selected={selected ? 'true' : 'false'}
       aria-disabled={disabled ? 'true' : 'false'}
       aria-controls={panelId}
-      tabIndex={tabIndex ?? (tabbable ? 0 : undefined)}
+      tabIndex={
+        tabIndex ?? (tabbable ? 0 : disabled || selected ? -1 : undefined)
+      }
       data-rttab={token}
     >
       {children}

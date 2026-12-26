@@ -7,7 +7,7 @@ import 'react-tabs/style/underline.css';
 import LiveExample from '../../../components/LiveExample.jsx';
 import code from '../../../examples/disabled.jsx?raw';
 
-Select Mario, then press Right. Selection skips Luigi and lands on Peach. Clicking Luigi also leaves the current selection unchanged.
+Select Mario, then press Right. Focus moves to Luigi, but Mario's panel stays open. Press Enter or Space to check that Luigi stays inactive. Press Right again to select Peach.
 
 <LiveExample code={code} client:visible />
 
@@ -15,10 +15,10 @@ Select Mario, then press Right. Selection skips Luigi and lands on Peach. Clicki
 
 ## Try enabling Luigi
 
-Open **Edit JSX** and remove `disabled` from Luigi's tab. The preview updates as you type. Press Tab to leave the editor. Click Mario and press Right again to reach Luigi.
+Luigi's tab uses `aria-describedby` to give screen reader users a reason why it is disabled. To enable it, open **Edit JSX** and remove both `disabled` and `aria-describedby` from the tab. Press Tab to leave the editor. Click Mario and press Right again to open Luigi's panel.
 
 ## Start on a disabled tab
 
-Restore `disabled` and change `defaultKey` to `"luigi"`. The group can display a disabled tab when you explicitly choose its key. Once you leave it, user navigation skips it again.
+Restore `disabled` and change `defaultKey` to `"luigi"`. The group can display a disabled tab when you explicitly choose its key. Press Right and then Left. Focus returns to Luigi while Peach stays selected.
 
 Keep a matching panel for every [disabled tab](../../api/tab/#disabled). The editor supplies React and the four tab components. This example uses [Underline](../../styling/underline/).

@@ -5,7 +5,7 @@ export const TabsContext = createContext<{
   id: string;
   orientation: NonNullable<TabsProps['orientation']>;
   selectedKey: TabKey | undefined;
-  fallbackKey: TabKey | undefined;
+  tabStopKey: TabKey | undefined;
   disabledTabClassName?: string;
   selectedTabClassName?: string;
   selectedTabPanelClassName?: string;

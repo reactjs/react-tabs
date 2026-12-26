@@ -82,6 +82,7 @@ const Tabs = (props: TabsProps) => {
   }
 
   const [localKey, setLocalKey] = useState(initialKey);
+  const [focusedDisabledKey, setFocusedDisabledKey] = useState<TabKey>();
   const [missing, setMissing] = useState<MissingSelection>();
   // Recovery and focus reuse the entries collected by the refresh effect below.
   const entriesRef = useRef<TabEntry[]>([]);
@@ -98,7 +99,7 @@ const Tabs = (props: TabsProps) => {
   const requestedKey = controlledKey ?? localKey;
   const unavailable = missing?.key === requestedKey;
   const selectedKey = unavailable ? undefined : requestedKey;
-  const fallbackKey = unavailable ? missing.firstEnabled : undefined;
+  const tabStopKey = focusedDisabledKey ?? selectedKey ?? missing?.firstEnabled;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -108,12 +109,21 @@ const Tabs = (props: TabsProps) => {
 
     function trackFocus(event: FocusEvent) {
       const target = event.target as Element | null;
+      const previous = lastFocusedTabRef.current;
       lastFocusedTabRef.current =
         target?.nodeType === 1 &&
         target.matches('li[data-rttab]') &&
         target.closest('[data-rttabs]') === root
           ? target
           : null;
+      // Move the single Tab stop with focus, then restore it on exit.
+      if (lastFocusedTabRef.current?.getAttribute('aria-disabled') === 'true') {
+        setFocusedDisabledKey(
+          entriesRef.current.find(({ node }) => node === target)?.key,
+        );
+      } else if (previous) {
+        setFocusedDisabledKey(undefined);
+      }
       initialFocusPendingRef.current = false;
       pendingFocusRef.current = undefined;
     }
@@ -130,6 +140,7 @@ const Tabs = (props: TabsProps) => {
           document.activeElement !== tab
         ) {
           lastFocusedTabRef.current = null;
+          setFocusedDisabledKey(undefined);
         }
       });
     };
@@ -153,6 +164,12 @@ const Tabs = (props: TabsProps) => {
       const collection = getTabCollection(root);
       const entries = getTabEntries(collection);
       entriesRef.current = entries;
+      const focused = lastFocusedTabRef.current;
+      // A focused disabled tab can disappear without changing selection.
+      if (focused && !root.contains(focused)) {
+        setFocusedDisabledKey(undefined);
+        entries.find(({ key }) => key === requestedKey)?.node.focus();
+      }
       if (process.env.NODE_ENV !== 'production') {
         const problems = getTabProblems(collection);
         for (const problem of problems) {
@@ -260,7 +277,10 @@ const Tabs = (props: TabsProps) => {
       event.type === 'click' && event.detail > 0
         ? { focusVisible: false }
         : undefined;
-    pendingFocusRef.current = focusTabOnClick ? { key, options } : undefined;
+    pendingFocusRef.current =
+      event.type === 'keydown' || focusTabOnClick
+        ? { key, options }
+        : undefined;
     if (onSelect?.(key, requestedKey, event) === false) {
       pendingFocusRef.current = undefined;
       return;
@@ -307,30 +327,22 @@ const Tabs = (props: TabsProps) => {
       return;
     }
 
+    let next: TabEntry;
     if (jump) {
-      const enabled = key === 'Home' ? entries : entries.reverse();
-      const next = enabled.find(({ disabled }) => !disabled);
-      if (next) select(next, event);
-      return;
+      next = entries[key === 'Home' ? 0 : entries.length - 1];
+    } else {
+      const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
+      const root = event.currentTarget;
+      const rtl =
+        horizontal &&
+        (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
+          root.dir) === 'rtl';
+      const step = movesForward !== rtl ? 1 : -1;
+      const index = entries.indexOf(entry);
+      next = entries[(index + step + entries.length) % entries.length];
     }
-
-    const movesForward = key === 'ArrowRight' || key === 'ArrowDown';
-    const root = event.currentTarget;
-    const rtl =
-      horizontal &&
-      (root.ownerDocument.defaultView?.getComputedStyle(root).direction ??
-        root.dir) === 'rtl';
-    const step = movesForward !== rtl ? 1 : -1;
-    const start = entries.findIndex((entry) => entry.key === selectedKey);
-    const origin = start === -1 ? entries.indexOf(entry) : start;
-    for (let distance = 1; distance <= entries.length; distance++) {
-      const next =
-        entries[(origin + step * distance + entries.length) % entries.length];
-      if (!next.disabled) {
-        select(next, event);
-        return;
-      }
-    }
+    if (next.disabled) next.node.focus();
+    else select(next, event);
   }
 
   return (
@@ -347,7 +359,7 @@ const Tabs = (props: TabsProps) => {
           id,
           orientation,
           selectedKey,
-          fallbackKey,
+          tabStopKey,
           disabledTabClassName,
           selectedTabClassName,
           selectedTabPanelClassName,

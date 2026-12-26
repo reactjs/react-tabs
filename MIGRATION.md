@@ -239,6 +239,16 @@ Remove `direction` from `<Tabs>` and wrapper defaults.
 
 The HTML `dir` attribute also affects layout and text inside panels. If the tabs run right-to-left but a panel contains left-to-right text, set `dir="ltr"` on that `<TabPanel>`.
 
+### Account for focus on disabled tabs
+
+**What changed**
+
+In v6, arrow keys, Home and End skipped disabled tabs. In v7, they can focus a disabled tab so keyboard users can discover it. The selected tab and visible panel stay the same. Clicks, Enter and Space cannot activate a disabled tab.
+
+**How to migrate**
+
+Update keyboard tests to expect one arrow press per tab, including disabled tabs. Style keyboard focus with `:focus-visible`. If you use `[tabindex="0"]` to style selection, switch to `[aria-selected="true"]` because the Tab stop now follows focus onto a disabled tab.
+
 ### Update DOM selectors and keyboard tests
 
 **What changed**

@@ -27,11 +27,11 @@ Use a short label that names the panel. Include a text alternative for an icon-o
 
 ## disabled
 
-Boolean, defaults to `false`. Disabled tabs ignore clicks and activation keys. Arrows, Home and End skip them. Disabling a selected tab keeps its panel visible. A key supplied through `defaultKey` or `selectedKey` can also select a disabled tab.
+Boolean, defaults to `false`. Arrows, Home and End can focus a [disabled tab](../../examples/disabled/) without selecting it or calling `onSelect`. Clicks, Enter and Space leave selection unchanged. Disabling a selected tab keeps its panel visible. A key supplied through `defaultKey` or `selectedKey` can also select a disabled tab.
 
 ## tabIndex
 
-Number. The selected tab gets `0`. If a requested key is missing, the first enabled pair gets `0` after the group checks the DOM. Other tabs omit the attribute.
+Number. The selected tab normally gets `0`. If a requested key is missing, the first enabled pair gets `0` after the group checks the DOM. Unselected disabled tabs get `-1` so they can receive focus. When focus moves to one of them, it gets `0` and the selected tab gets `-1`. Leaving the list restores the original Tab stop.
 
 Leave this unset for the usual single stop in the Tab sequence. An explicit `tabIndex={-1}` removes a tab from that sequence but still allows programmatic focus.
 
