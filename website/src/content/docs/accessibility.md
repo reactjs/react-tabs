@@ -16,14 +16,16 @@ Use a short text label inside each tab. An icon-only tab needs an accessible nam
 | Key                 | Expected behavior                                                                  |
 | ------------------- | ---------------------------------------------------------------------------------- |
 | Tab into the group  | Focus the selected tab, or the first enabled pair when a requested key is missing. |
-| Right / Left        | Select the next or previous enabled tab in a horizontal LTR list.                  |
-| Down / Up           | Select the next or previous enabled tab in a vertical list.                        |
-| Home / End          | Select the first or last enabled tab in list order.                                |
+| Right / Left        | Focus the next or previous tab in a horizontal LTR list.                          |
+| Down / Up           | Focus the next or previous tab in a vertical list.                                |
+| Home / End          | Focus the first or last tab in list order.                                        |
 | Enter / Space       | Activate the focused tab unless it is disabled.                                    |
 | Tab out of the list | Move to the next focusable element, usually the active panel or its first control. |
 | Shift + Tab         | Move backward through the page's focus order.                                      |
 
-Arrows wrap around and skip [disabled tabs](../examples/disabled/). The other axis keeps its browser behavior. Activating an already selected tab can still call [onSelect](../api/tabs/#onselect).
+Arrows wrap around. The other axis keeps its browser behavior. Moving to an enabled tab selects it. Moving to a [disabled tab](../examples/disabled/) lets keyboard users discover it while the current panel stays open. Use `aria-describedby` to explain why it is unavailable.
+
+Disabled tabs never trigger [onSelect](../api/tabs/#onselect). Activating an already selected, enabled tab can still call it.
 
 ## Make the panel reachable
 
@@ -43,6 +45,6 @@ Try [right-to-left navigation](../examples/rtl/) or switch orientation in the [C
 ## Test your implementation
 
 1. Switch tabs with arrows. Check that the focus ring and selected state are distinguishable with and without forced colors.
-2. Disable a tab and check that pointer and keyboard activation both skip it. Disabling the current tab leaves its panel selected.
+2. Focus a disabled tab with an arrow key. Check that the focus ring moves, the selected panel stays visible and clicks, Enter and Space leave selection unchanged.
 3. Press Tab from the list. Confirm you can reach the start of the active content and leave the group.
 4. Check the list name, tab labels, selected state and panel name with your screen reader. Repeat for each nested group.

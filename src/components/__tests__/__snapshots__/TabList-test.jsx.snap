@@ -94,6 +94,7 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
     >
       Bar
     </li>
@@ -149,6 +150,7 @@ exports[`<TabList /> > should display the custom classnames for selected and dis
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
     >
       Bar
     </li>
@@ -229,6 +231,7 @@ exports[`<TabList /> > should retain the default classnames for active and disab
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
     >
       Bar
     </li>

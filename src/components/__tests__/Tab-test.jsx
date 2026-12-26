@@ -11,7 +11,7 @@ function expectToMatchSnapshot(component) {
 
 afterEach(cleanup);
 
-const selectedTab = { id: 'group', selectedKey: 0 };
+const selectedTab = { id: 'group', selectedKey: 0, tabStopKey: 0 };
 
 describe('<Tab />', () => {
   beforeAll(() => {

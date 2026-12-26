@@ -381,75 +381,40 @@ describe('<Tabs />', () => {
         assertTabSelected(2);
       });
 
-      test('should overflow when arrow right key pressed and no right tab available', async () => {
-        render(createTabs());
-        const element = screen.getByTestId('tab3');
-        await userEvent.click(element);
-        await userEvent.type(element, '[ArrowRight]');
+      test.each([
+        ['ArrowRight', 3, 1],
+        ['ArrowLeft', 1, 3],
+      ])(
+        'wraps with %s through a disabled tab without activating it',
+        async (key, from, to) => {
+          const onSelect = vi.fn();
+          render(
+            createTabs({ defaultKey: from - 1, defaultFocus: true, onSelect }),
+          );
+          const disabled = screen.getByTestId('tab4');
+          await userEvent.keyboard(`[${key}]`);
+          expect(disabled).toHaveFocus();
+          expect(disabled).toHaveAttribute('aria-disabled', 'true');
+          expect(disabled).toHaveAttribute('aria-selected', 'false');
+          expect(disabled).toHaveAttribute('tabindex', '0');
+          expect(screen.getByRole('tab', { selected: true })).toHaveAttribute(
+            'tabindex',
+            '-1',
+          );
+          await userEvent.keyboard('[Enter][Space]');
+          assertTabSelected(from);
+          expect(onSelect).not.toHaveBeenCalled();
 
-        assertTabSelected(1);
-      });
-
-      test('should not do anything when arrow right key pressed and no other tab available', async () => {
-        render(
-          <Tabs defaultKey={0}>
-            <TabList>
-              <Tab itemKey={0} data-testid="tab1">
-                Tab1
-              </Tab>
-              <Tab itemKey={1} data-testid="tab2" disabled>
-                Tab2
-              </Tab>
-            </TabList>
-            <TabPanel itemKey={0} data-testid="panel1">
-              Hello Tab1
-            </TabPanel>
-            <TabPanel itemKey={1} data-testid="panel2">
-              Hello Tab2
-            </TabPanel>
-          </Tabs>,
-        );
-        const element = screen.getByTestId('tab1');
-        await userEvent.click(element);
-        await userEvent.keyboard('[ArrowRight]');
-
-        assertTabSelected(1);
-      });
-
-      test('should overflow when arrow left key pressed and no left tab available', async () => {
-        render(createTabs());
-        const element = screen.getByTestId('tab1');
-        await userEvent.click(element);
-        await userEvent.keyboard('[ArrowLeft]');
-
-        assertTabSelected(3);
-      });
-
-      test('should not do anything when arrow left key pressed and no other tab available', async () => {
-        render(
-          <Tabs defaultKey={0}>
-            <TabList>
-              <Tab itemKey={0} data-testid="tab1" disabled>
-                Tab1
-              </Tab>
-              <Tab itemKey={1} data-testid="tab2">
-                Tab2
-              </Tab>
-            </TabList>
-            <TabPanel itemKey={0} data-testid="panel1">
-              Hello Tab1
-            </TabPanel>
-            <TabPanel itemKey={1} data-testid="panel2">
-              Hello Tab2
-            </TabPanel>
-          </Tabs>,
-        );
-        const element = screen.getByTestId('tab2');
-        await userEvent.click(element);
-        await userEvent.keyboard('[ArrowLeft]');
-
-        assertTabSelected(2);
-      });
+          await userEvent.keyboard(`[${key}]`);
+          assertTabSelected(to);
+          expect(screen.getByRole('tab', { selected: true })).toHaveFocus();
+          expect(onSelect).toHaveBeenCalledExactlyOnceWith(
+            to - 1,
+            from - 1,
+            expect.anything(),
+          );
+        },
+      );
 
       test('should move to first tab on home key', async () => {
         render(createTabs());
@@ -460,13 +425,11 @@ describe('<Tabs />', () => {
         assertTabSelected(1);
       });
 
-      test('should move to first tab on end key', async () => {
-        render(createTabs());
-        const element = screen.getByTestId('tab1');
-        await userEvent.click(element);
-        await userEvent.type(element, '[End]');
-
-        assertTabSelected(3);
+      test('End focuses the last tab even when disabled', async () => {
+        render(createTabs({ defaultFocus: true }));
+        await userEvent.keyboard('[End]');
+        expect(screen.getByTestId('tab4')).toHaveFocus();
+        assertTabSelected(1);
       });
 
       test.each(['Home', 'End'])(
@@ -492,7 +455,9 @@ describe('<Tabs />', () => {
 
           expect(screen.getByTestId('tab1')).toHaveFocus();
           await userEvent.keyboard(`[${key}]`);
-
+          expect(
+            screen.getAllByRole('tab')[key === 'Home' ? 0 : 1],
+          ).toHaveFocus();
           expect(onSelect).not.toHaveBeenCalled();
           assertTabSelected(1);
         },
@@ -521,13 +486,82 @@ describe('<Tabs />', () => {
         },
       );
 
-      test('should not change selectedKey when arrow left key pressed on a disabled tab', async () => {
-        render(createTabs());
-        const element = screen.getByTestId('tab4');
-        await userEvent.click(element);
-        await userEvent.type(element, '[ArrowLeft]');
+      test('leaves a disabled tab in either direction and re-enters on selection', async () => {
+        render(
+          <>
+            <button type="button">Before</button>
+            <Tabs defaultKey="active" defaultFocus>
+              <TabList>
+                <Tab itemKey="first" disabled>
+                  First
+                </Tab>
+                <Tab itemKey="active">Active</Tab>
+                <Tab itemKey="last" disabled>
+                  Last
+                </Tab>
+              </TabList>
+              <TabPanel itemKey="first" />
+              <TabPanel itemKey="active" tabIndex={0}>
+                Active panel
+              </TabPanel>
+              <TabPanel itemKey="last" />
+            </Tabs>
+          </>,
+        );
+        const selected = screen.getByRole('tab', { selected: true });
+        await userEvent.keyboard('[End]');
+        await userEvent.tab({ shift: true });
+        expect(screen.getByText('Before')).toHaveFocus();
+        await userEvent.tab();
+        expect(selected).toHaveFocus();
+        await userEvent.keyboard('[Home]');
+        await userEvent.tab();
+        expect(screen.getByRole('tabpanel')).toHaveFocus();
+        await userEvent.tab({ shift: true });
+        expect(selected).toHaveFocus();
+      });
 
+      test('returns to the selected tab when the focused disabled tab disappears', async () => {
+        const onSelect = vi.fn();
+        const tabs = (visible) => (
+          <Tabs selectedKey="active" onSelect={onSelect} defaultFocus>
+            <TabList>
+              <Tab itemKey="active">Active</Tab>
+              {visible && (
+                <Tab itemKey="disabled" disabled>
+                  Disabled
+                </Tab>
+              )}
+            </TabList>
+            <TabPanel itemKey="active" />
+            {visible && <TabPanel itemKey="disabled" />}
+          </Tabs>
+        );
+        const { rerender } = render(tabs(true));
+        await userEvent.keyboard('[ArrowRight]');
+        expect(screen.getByText('Disabled')).toHaveFocus();
+        rerender(tabs(false));
+        expect(screen.getByText('Active')).toHaveFocus();
+        expect(screen.getByText('Active')).toHaveAttribute('tabindex', '0');
+        expect(onSelect).not.toHaveBeenCalled();
+      });
+
+      test('keeps focus on a disabled tab until controlled selection commits', async () => {
+        const onSelect = vi.fn();
+        const props = { selectedKey: 0, onSelect, defaultFocus: true };
+        const { rerender } = render(createTabs(props));
+        await userEvent.keyboard('[ArrowLeft][ArrowLeft]');
+        expect(screen.getByTestId('tab4')).toHaveFocus();
         assertTabSelected(1);
+        expect(onSelect).toHaveBeenCalledExactlyOnceWith(
+          2,
+          0,
+          expect.anything(),
+        );
+        rerender(createTabs({ ...props, selectedKey: 2 }));
+        expect(screen.getByTestId('tab3')).toHaveFocus();
+        expect(screen.getByTestId('tab3')).toHaveAttribute('tabindex', '0');
+        assertTabSelected(3);
       });
     });
   });
@@ -889,7 +923,7 @@ describe('<Tabs />', () => {
   });
 
   test.each(['ltr', 'rtl'])(
-    'vertical navigation follows DOM order in %s and skips disabled tabs',
+    'vertical navigation follows DOM order in %s including disabled tabs',
     async (direction) => {
       render(createTabs({ orientation: 'vertical', style: { direction } }));
       await userEvent.tab();
@@ -898,13 +932,17 @@ describe('<Tabs />', () => {
       expect(screen.getByTestId('tab2')).toHaveFocus();
 
       await userEvent.keyboard('[Home][ArrowUp]');
+      assertTabSelected(1);
+      expect(screen.getByTestId('tab4')).toHaveFocus();
+      await userEvent.keyboard('[ArrowUp]');
       assertTabSelected(3);
       expect(screen.getByTestId('tab3')).toHaveFocus();
 
       await userEvent.keyboard('[ArrowDown]');
-      assertTabSelected(1);
-      await userEvent.keyboard('[End]');
       assertTabSelected(3);
+      expect(screen.getByTestId('tab4')).toHaveFocus();
+      await userEvent.keyboard('[ArrowDown]');
+      assertTabSelected(1);
     },
   );
 

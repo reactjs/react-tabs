@@ -55,6 +55,10 @@
     opacity: 0.55;
   }
 
+  .react-tabs__tab[aria-disabled='true']:where(:focus-visible) {
+    opacity: 0.75;
+  }
+
   .react-tabs__tab[aria-disabled='false'][aria-selected='false']:hover {
     background: color-mix(in srgb, var(--react-tabs-text) 6%, transparent);
     color: var(--react-tabs-text);

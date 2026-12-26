@@ -71,6 +71,7 @@ exports[`<Tab /> > should support being disabled 1`] = `
   class="react-tabs__tab react-tabs__tab--disabled"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
 />
 `;
 
@@ -81,6 +82,7 @@ exports[`<Tab /> > should support being disabled with custom class name 1`] = `
   class="react-tabs__tab coolDisabled"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
 />
 `;
 

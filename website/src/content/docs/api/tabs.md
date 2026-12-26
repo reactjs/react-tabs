@@ -59,7 +59,7 @@ Automatic recovery in uncontrolled mode calls the handler **after** applying the
 
 ### orientation
 
-Defaults to `"horizontal"`. Left and Right move between tabs. Use `orientation="vertical"` for Up and Down. Both modes skip disabled tabs, wrap at either end and support Home and End.
+Defaults to `"horizontal"`. Left and Right move between tabs. Use `orientation="vertical"` for Up and Down. Both modes wrap at either end and support Home and End. Navigation focuses [disabled tabs](../tab/#disabled) without selecting them.
 
 The group sets `aria-orientation` on its list. Match your CSS layout to that value. All six [example stylesheets](../../styling/#choose-an-example) do this automatically.
 

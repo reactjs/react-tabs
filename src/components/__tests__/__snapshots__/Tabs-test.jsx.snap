@@ -61,6 +61,7 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
       data-testid="tab4"
       id="tab:r0:-3"
       role="tab"
+      tabindex="-1"
     >
       Tab4
     </li>
@@ -172,6 +173,7 @@ exports[`<Tabs /> > props > should accept className 1`] = `
       data-testid="tab4"
       id="tab:r0:-3"
       role="tab"
+      tabindex="-1"
     >
       Tab4
     </li>
@@ -277,6 +279,7 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
       data-testid="tab4"
       id="tab:r0:-3"
       role="tab"
+      tabindex="-1"
     >
       Tab4
     </li>
@@ -382,6 +385,7 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
       data-testid="tab4"
       id="tab:r0:-3"
       role="tab"
+      tabindex="-1"
     >
       Tab4
     </li>

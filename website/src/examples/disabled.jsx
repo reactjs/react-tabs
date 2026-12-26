@@ -2,7 +2,7 @@ render(
   <Tabs defaultKey="mario">
     <TabList aria-label="Super Mario characters">
       <Tab itemKey="mario">Mario</Tab>
-      <Tab itemKey="luigi" disabled>
+      <Tab itemKey="luigi" disabled aria-describedby="luigi-reason">
         Luigi
       </Tab>
       <Tab itemKey="peach">Peach</Tab>
@@ -24,5 +24,6 @@ render(
     <TabPanel itemKey="toad" tabIndex={0}>
       Toad has a spotted cap. Press Right to return to Mario.
     </TabPanel>
+    <span id="luigi-reason" hidden>Finish the first level to unlock Luigi.</span>
   </Tabs>,
 );
