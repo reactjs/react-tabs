@@ -1,4 +1,4 @@
-import{t as e}from"./ScrollableTabList.CSnT-oL2.js";import{t}from"./LiveExample.DBOdC88T.js";/* empty css                               */import{a as n}from"./src.J1oLxlDy.js";var r=n(),i=`const sections = {
+import{t as e}from"./ScrollableTabList.Ce1fF_0X.js";import{t}from"./LiveExample.sdjrgF5_.js";/* empty css                               */import{a as n}from"./src.DhJqMSg8.js";var r=n(),i=`const sections = {
   Overview: 'Your workspace has four active projects.',
   Members: 'Eight people have access to this workspace.',
   Permissions: 'Choose who can invite new members.',
