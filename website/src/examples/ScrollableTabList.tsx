@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { TabList } from 'react-tabs';
+import { TabList, type TabKey, type TabListProps } from 'react-tabs';
 import './scrollable.css';
 
-function direction(list) {
+function direction(list: HTMLUListElement) {
   return getComputedStyle(list).direction === 'rtl' ? -1 : 1;
 }
 
-function reveal(list, tab) {
+function reveal(list: HTMLUListElement, tab: Element) {
   const view = list.getBoundingClientRect();
   const item = tab.getBoundingClientRect();
   const left = item.left - view.left;
@@ -19,37 +19,43 @@ function reveal(list, tab) {
   }
 }
 
+interface ScrollableTabListProps extends Omit<TabListProps, 'ref' | 'onFocus'> {
+  selectedKey?: TabKey;
+  showButtons?: boolean;
+}
+
 export default function ScrollableTabList({
   children,
   selectedKey,
   showButtons = true,
   ...props
-}) {
-  const ref = useRef(null);
+}: ScrollableTabListProps) {
+  const ref = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState(false);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
 
   useEffect(() => {
     const list = ref.current;
+    if (!list) return;
     const sign = direction(list);
 
-    function updateEdges() {
+    const updateEdges = () => {
       const offset = sign * list.scrollLeft;
       // Scroll positions can round differently from the list's integer widths.
       setAtStart(offset <= 1);
       setAtEnd(list.scrollWidth - list.clientWidth - offset <= 1);
-    }
+    };
 
-    function measure() {
+    const measure = () => {
       const selected = list.querySelector('[aria-selected="true"]');
       if (selected) reveal(list, selected);
-      if (showButtons) {
+      if (showButtons && list.parentElement) {
         // Compare with the full row so the buttons don't cause their own overflow.
         setOverflow(list.scrollWidth > list.parentElement.clientWidth);
         updateEdges();
       }
-    }
+    };
 
     const observer = new ResizeObserver(measure);
     observer.observe(list);
@@ -62,10 +68,11 @@ export default function ScrollableTabList({
     };
   }, [children, selectedKey, showButtons]);
 
-  function button(step, disabled) {
+  function button(step: -1 | 1, disabled: boolean) {
     function scroll() {
       if (disabled) return;
       const list = ref.current;
+      if (!list) return;
       list.scrollBy({ left: step * direction(list) * list.clientWidth * 0.8 });
     }
 

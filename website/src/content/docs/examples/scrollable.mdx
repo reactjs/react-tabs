@@ -5,8 +5,8 @@ description: Keep tabs in one row with CSS and add optional scroll buttons witho
 
 import { Code } from '@astrojs/starlight/components';
 import 'react-tabs/style/underline.css';
-import ScrollableExample from '../../../components/ScrollableExample.jsx';
-import source from '../../../examples/ScrollableTabList.jsx?raw';
+import ScrollableExample from '../../../components/ScrollableExample.tsx';
+import source from '../../../examples/ScrollableTabList.tsx?raw';
 import css from '../../../examples/scrollable.css?raw';
 
 Use the chevrons to browse the workspace without switching panels. Select a tab, then press Home or End. Switch to **Wrap** to compare the same tabs across multiple rows.
@@ -29,8 +29,8 @@ With any [example stylesheet](../../styling/#choose-an-example), add `data-overf
 
 The demo wraps [TabList](../../api/tab-list/) in a local `ScrollableTabList` component. Copy the two files below into your project. Pass the same `selectedKey` as the parent [controlled group](../../guides/selection/#control-the-active-panel) so the list can reveal a selection made elsewhere in your app.
 
-```jsx
-import ScrollableTabList from './ScrollableTabList.jsx';
+```tsx
+import ScrollableTabList from './ScrollableTabList';
 import 'react-tabs/style/underline.css';
 
 <ScrollableTabList aria-label="Workspace" selectedKey={selected}>
@@ -40,7 +40,7 @@ import 'react-tabs/style/underline.css';
 
 <details>
   <summary>Copy the React component</summary>
-  <Code code={source} lang="jsx" title="ScrollableTabList.jsx" />
+  <Code code={source} lang="tsx" title="ScrollableTabList.tsx" />
 </details>
 
 <details>

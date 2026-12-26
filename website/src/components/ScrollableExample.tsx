@@ -1,5 +1,5 @@
-import ScrollableTabList from '../examples/ScrollableTabList.jsx';
-import LiveExample from './LiveExample.jsx';
+import ScrollableTabList from '../examples/ScrollableTabList.tsx';
+import LiveExample from './LiveExample.tsx';
 import './style-preview.css';
 
 const code = `const sections = {

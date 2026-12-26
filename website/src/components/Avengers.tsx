@@ -1,4 +1,4 @@
-import LiveExample from './LiveExample.jsx';
+import LiveExample from './LiveExample.tsx';
 import antMan from '../assets/avengers/ant_man.png?url';
 import blackWidow from '../assets/avengers/black_widow.png?url';
 import captain from '../assets/avengers/captain_america.png?url';

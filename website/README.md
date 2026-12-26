@@ -16,15 +16,16 @@ Open the server's `/react-tabs/` URL. The site imports the workspace source dire
 - Update the [migration guide](../MIGRATION.md) at the repository root. [The migration page](src/pages/migration.astro) uses that file for its content and table of contents.
 - Use Markdown for guides and API pages. Interactive MDX pages hydrate a complete tab group as one React component.
 - Import one example stylesheet per [style preview](src/content/docs/styling/). The custom CSS guide deliberately imports none.
-- The [editable examples](src/content/docs/examples/) share [LiveExample](src/components/LiveExample.jsx). Import JSX from `src/examples/` with `?raw` to pass the source to the editor. [Avengers](src/components/Avengers.jsx) also supplies its team data and local image URLs.
+- Write React components in TSX. Keep the [editable examples](src/content/docs/examples/) in JSX so readers can copy them into JavaScript projects. Import the snippets from `src/examples/` with `?raw` and pass them to [LiveExample](src/components/LiveExample.tsx). [Avengers](src/components/Avengers.tsx) also supplies its team data and local image URLs.
 
 ## Checking the build
 
-To check the static site and its Pagefind search index, run
+To check types, build the static site and preview its Pagefind search index, run
 
 ```sh
+pnpm --filter react-tabs-website typecheck
 pnpm --filter react-tabs-website build
 pnpm --filter react-tabs-website preview
 ```
 
-The [website workflow](../.github/workflows/website.yml) checks the build on pull requests. On pushes to `main` it publishes `website/dist/` to the `gh-pages` branch. Keep `public/.nojekyll` so GitHub Pages serves Astro's `_astro/` assets.
+The [website workflow](../.github/workflows/website.yml) runs `astro check` before building on pull requests and before deployment. On pushes to `main` it publishes `website/dist/` to the `gh-pages` branch. Keep `public/.nojekyll` so GitHub Pages serves Astro's `_astro/` assets.

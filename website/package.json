@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "typecheck": "astro check",
     "build": "astro build",
     "preview": "astro preview"
   },
@@ -17,7 +18,9 @@
     "react-tabs": "workspace:*"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3"
   }
 }

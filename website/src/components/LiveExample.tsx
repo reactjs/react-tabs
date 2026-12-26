@@ -2,7 +2,12 @@ import { LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
 import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
 import './live-example.css';
 
-export default function LiveExample({ code, scope }) {
+interface LiveExampleProps {
+  code: string;
+  scope?: Record<string, unknown>;
+}
+
+export default function LiveExample({ code, scope }: LiveExampleProps) {
   return (
     <div className="demo live-example not-content" data-pagefind-ignore>
       <LiveProvider

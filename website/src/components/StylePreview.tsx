@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
-import ScrollableTabList from '../examples/ScrollableTabList.jsx';
+import ScrollableTabList from '../examples/ScrollableTabList.tsx';
 import './style-preview.css';
+
+const orientations = ['horizontal', 'vertical'] as const;
 
 const sections = [
   ['Overview', '4 projects in this workspace'],
@@ -18,8 +20,12 @@ const extendedSections = [
   ['Security', 'Review recent sign-ins'],
 ];
 
-export default function StylePreview({ unstyled = false }) {
-  const [orientation, setOrientation] = useState(
+export default function StylePreview({
+  unstyled = false,
+}: {
+  unstyled?: boolean;
+}) {
+  const [orientation, setOrientation] = useState<(typeof orientations)[number]>(
     unstyled ? 'vertical' : 'horizontal',
   );
   const [rtl, setRtl] = useState(false);
@@ -33,7 +39,7 @@ export default function StylePreview({ unstyled = false }) {
       {!unstyled && (
         <div className="preview-controls">
           <div role="group" aria-label="Orientation">
-            {['horizontal', 'vertical'].map((value) => (
+            {orientations.map((value) => (
               <button
                 type="button"
                 key={value}
