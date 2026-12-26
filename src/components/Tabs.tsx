@@ -247,14 +247,8 @@ const Tabs = (props: TabsProps) => {
       // Reading activeElement may fail in a detached or cross-origin frame.
       let hadTabFocus: boolean;
       try {
-        const document = root.ownerDocument;
-        const active = document.activeElement;
-        const lastFocusedTab = lastFocusedTabRef.current;
-        hadTabFocus =
-          entries.some(({ node }) => node === active) ||
-          (lastFocusedTab !== null &&
-            !root.contains(lastFocusedTab) &&
-            (active === document.body || active === null));
+        const active = root.ownerDocument.activeElement;
+        hadTabFocus = entries.some(({ node }) => node === active);
       } catch {
         return;
       }
