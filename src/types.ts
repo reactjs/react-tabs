@@ -1,6 +1,6 @@
 import type { HTMLProps, KeyboardEvent, MouseEvent } from 'react';
 
-type ClassName = string | string[] | { [name: string]: boolean };
+type ClassName = string | string[] | { [name: string]: boolean } | null;
 export type TabEvent =
   KeyboardEvent<HTMLDivElement> | MouseEvent<HTMLDivElement>;
 

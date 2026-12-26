@@ -7,7 +7,7 @@ const DEFAULT_CLASS = 'react-tabs__tab-panel';
 
 const TabPanel = ({
   children,
-  className = DEFAULT_CLASS,
+  className,
   forceRender,
   hidden,
   id: ownId,
@@ -22,7 +22,7 @@ const TabPanel = ({
   return (
     <div
       {...attributes}
-      className={cx(className, {
+      className={cx(className ?? DEFAULT_CLASS, {
         [group?.selectedTabPanelClassName || selectedClassName]: selected,
       })}
       role="tabpanel"

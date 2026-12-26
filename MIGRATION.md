@@ -393,6 +393,8 @@ If you imported the v6 Sass or Less file, remove that import and load `classic.c
 
 Classic uses the shared v7 styles, so check any overrides for spacing, borders and keyboard focus. To keep the exact v6 appearance, copy the old stylesheet into your app before upgrading.
 
+If your wrapper passes `className={null}` or `className={undefined}`, v7 keeps the component's default base class. Pass `className=""` to remove it.
+
 All [example stylesheets](README.md#styling) use modern CSS features including `@layer`, `:has()` and `light-dark()`.
 
 ### Import types from the package root

@@ -41,7 +41,7 @@ function canKeepFocus(root: HTMLDivElement, tab: Element) {
 const Tabs = (props: TabsProps) => {
   const {
     children,
-    className = 'react-tabs',
+    className,
     defaultFocus = false,
     defaultKey,
     disabledTabClassName,
@@ -336,7 +336,7 @@ const Tabs = (props: TabsProps) => {
   return (
     <div
       {...attributes}
-      className={cx(className)}
+      className={cx(className ?? 'react-tabs')}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       ref={rootRef}
