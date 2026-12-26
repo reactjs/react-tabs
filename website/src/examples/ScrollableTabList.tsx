@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { TabList, type TabKey, type TabListProps } from 'react-tabs';
 import './scrollable.css';
 
-function direction(list: HTMLUListElement) {
+function direction(list: HTMLDivElement) {
   return getComputedStyle(list).direction === 'rtl' ? -1 : 1;
 }
 
-function reveal(list: HTMLUListElement, tab: Element) {
+function reveal(list: HTMLDivElement, tab: Element) {
   const view = list.getBoundingClientRect();
   const item = tab.getBoundingClientRect();
   const left = item.left - view.left;
@@ -30,7 +30,7 @@ export default function ScrollableTabList({
   showButtons = true,
   ...props
 }: ScrollableTabListProps) {
-  const ref = useRef<HTMLUListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);

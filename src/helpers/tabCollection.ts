@@ -28,7 +28,7 @@ function groupByToken<T extends Element>(nodes: T[], attribute: string) {
   return groups;
 }
 
-const tabSelector = 'li[data-rttab]';
+export const tabSelector = 'button[data-rttab]';
 const collectionSelector = `[data-rttablist], ${tabSelector}, [data-rttabpanel]`;
 
 function containsTabElement(node: Node) {
@@ -136,7 +136,7 @@ export function getTabEventTarget(event: TabEvent) {
   const root = event.currentTarget;
   const node = event.target as Node;
   const element = node.nodeType === 1 ? (node as Element) : node.parentElement;
-  const tab = element?.closest('[data-rttab]');
+  const tab = element?.closest(tabSelector);
   if (event.type === 'keydown' && node !== tab) return;
   if (tab?.closest('[data-rttabs]') !== root) return;
 

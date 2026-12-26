@@ -77,7 +77,7 @@ Boolean, defaults to `true` so users can continue with arrow keys after a click.
 
 ### onClick
 
-Your React click handler runs before the built-in handler. Call `event.preventDefault()` to skip selection for that click.
+Your React click handler runs before the built-in handler. Enter and Space on an enabled tab also generate a click, so `onSelect` receives a click event for these keys. Call `event.preventDefault()` in `onClick` to skip selection for that click.
 
 ### onKeyDown
 

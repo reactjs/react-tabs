@@ -1,93 +1,106 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`<Tab /> > override the tabIndex if it was provided 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="react-tabs__tab"
   data-rttab="0"
   role="tab"
   tabindex="0"
+  type="button"
 >
   Hello
-</li>
+</button>
 `;
 
 exports[`<Tab /> > should accept className 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="foobar"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should allow to be wrapped in higher-order-component 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="react-tabs__tab"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should have sane defaults 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="react-tabs__tab"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should not allow overriding all default properties 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="react-tabs__tab"
   data-rttab="0"
   role="tab"
+  tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should pass through custom properties 1`] = `
-<li
+<button
   aria-disabled="false"
   aria-selected="false"
   class="react-tabs__tab"
   data-rttab="0"
   data-tooltip="Tooltip contents"
   role="tab"
+  tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should support being disabled 1`] = `
-<li
+<button
   aria-disabled="true"
   aria-selected="false"
   class="react-tabs__tab react-tabs__tab--disabled"
   data-rttab="0"
   role="tab"
   tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should support being disabled with custom class name 1`] = `
-<li
+<button
   aria-disabled="true"
   aria-selected="false"
   class="react-tabs__tab coolDisabled"
   data-rttab="0"
   role="tab"
   tabindex="-1"
+  type="button"
 />
 `;
 
 exports[`<Tab /> > should support being selected 1`] = `
-<li
+<button
   aria-controls="panelgroup-0"
   aria-disabled="false"
   aria-selected="true"
@@ -96,13 +109,14 @@ exports[`<Tab /> > should support being selected 1`] = `
   id="tabgroup-0"
   role="tab"
   tabindex="0"
+  type="button"
 >
   Hello
-</li>
+</button>
 `;
 
 exports[`<Tab /> > should support being selected with custom class 1`] = `
-<li
+<button
   aria-controls="panelgroup-0"
   aria-disabled="false"
   aria-selected="true"
@@ -111,5 +125,6 @@ exports[`<Tab /> > should support being selected with custom class 1`] = `
   id="tabgroup-0"
   role="tab"
   tabindex="0"
+  type="button"
 />
 `;

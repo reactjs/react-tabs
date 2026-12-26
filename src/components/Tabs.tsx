@@ -14,6 +14,7 @@ import {
   getTabEntries,
   getTabEventTarget,
   getTabProblems,
+  tabSelector,
   type TabEntry,
 } from '../helpers/tabCollection.js';
 import type { TabEvent, TabKey, TabsProps } from '../types.js';
@@ -32,10 +33,6 @@ interface Recovery {
 interface PendingFocus {
   key: TabKey;
   options: FocusOptions | undefined;
-}
-
-function canKeepFocus(root: HTMLDivElement, tab: Element) {
-  return root.contains(tab) && tab.hasAttribute('tabindex');
 }
 
 const Tabs = (props: TabsProps) => {
@@ -112,7 +109,7 @@ const Tabs = (props: TabsProps) => {
       const previous = lastFocusedTabRef.current;
       lastFocusedTabRef.current =
         target?.nodeType === 1 &&
-        target.matches('li[data-rttab]') &&
+        target.matches(tabSelector) &&
         target.closest('[data-rttabs]') === root
           ? target
           : null;
@@ -132,11 +129,10 @@ const Tabs = (props: TabsProps) => {
       const tab = lastFocusedTabRef.current;
       if (!tab || event.target !== tab) return;
       // Some browsers blur before detaching a focused node.
-      // Losing tabIndex can also blur the tab before the selection effect runs.
       queueMicrotask(() => {
         if (
           lastFocusedTabRef.current === tab &&
-          canKeepFocus(root, tab) &&
+          root.contains(tab) &&
           document.activeElement !== tab
         ) {
           lastFocusedTabRef.current = null;
@@ -262,7 +258,7 @@ const Tabs = (props: TabsProps) => {
         hadTabFocus =
           entries.some(({ node }) => node === active) ||
           (lastFocusedTab !== null &&
-            !canKeepFocus(root, lastFocusedTab) &&
+            !root.contains(lastFocusedTab) &&
             (active === document.body || active === null));
       } catch {
         return;
@@ -321,12 +317,13 @@ const Tabs = (props: TabsProps) => {
     if (!target) return;
     const { entry, entries } = target;
 
-    event.preventDefault();
     if (activate) {
-      if (!entry.disabled) select(entry, event);
+      // Enabled buttons generate their own click on Enter and Space.
+      if (entry.disabled) event.preventDefault();
       return;
     }
 
+    event.preventDefault();
     let next: TabEntry;
     if (jump) {
       next = entries[key === 'Home' ? 0 : entries.length - 1];

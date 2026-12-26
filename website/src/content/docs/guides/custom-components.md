@@ -24,7 +24,7 @@ function CountTab({ count, children, ...props }: CountTabProps) {
 }
 
 export default function Inbox() {
-  const list = useRef<HTMLUListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -58,12 +58,12 @@ Destructure wrapper-only props such as `count` so they stay off the DOM element.
 
 ## Choose a ref target
 
-| Component                        | Props type      | Ref target         |
-| -------------------------------- | --------------- | ------------------ |
-| [Tabs](../../api/tabs/)          | `TabsProps`     | `HTMLDivElement`   |
-| [TabList](../../api/tab-list/)   | `TabListProps`  | `HTMLUListElement` |
-| [Tab](../../api/tab/)            | `TabProps`      | `HTMLLIElement`    |
-| [TabPanel](../../api/tab-panel/) | `TabPanelProps` | `HTMLDivElement`   |
+| Component                        | Props type      | Ref target          |
+| -------------------------------- | --------------- | ------------------- |
+| [Tabs](../../api/tabs/)          | `TabsProps`     | `HTMLDivElement`    |
+| [TabList](../../api/tab-list/)   | `TabListProps`  | `HTMLDivElement`    |
+| [Tab](../../api/tab/)            | `TabProps`      | `HTMLButtonElement` |
+| [TabPanel](../../api/tab-panel/) | `TabPanelProps` | `HTMLDivElement`    |
 
 All types come from `react-tabs`. Use an intersection such as `type CardProps = TabsProps & { compact?: boolean }` to preserve the two selection modes when wrapping `Tabs`.
 

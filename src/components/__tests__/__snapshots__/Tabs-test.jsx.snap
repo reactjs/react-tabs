@@ -5,13 +5,13 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -21,10 +21,11 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Tab1
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -33,10 +34,12 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
       data-testid="tab2"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Tab2
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-2"
       aria-disabled="false"
       aria-selected="false"
@@ -45,14 +48,14 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
       data-testid="tab3"
       id="tab:r0:-2"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
-      <a
-        href="a"
-      >
+      <span>
         Tab3
-      </a>
-    </li>
-    <li
+      </span>
+    </button>
+    <button
       aria-controls="panel:r0:-3"
       aria-disabled="true"
       aria-selected="false"
@@ -62,10 +65,11 @@ exports[`<Tabs /> > performance > should render all tabs if forceRenderTabPanel 
       id="tab:r0:-3"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Tab4
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -117,13 +121,13 @@ exports[`<Tabs /> > props > should accept className 1`] = `
   class="foobar"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -133,10 +137,11 @@ exports[`<Tabs /> > props > should accept className 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Tab1
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -145,10 +150,12 @@ exports[`<Tabs /> > props > should accept className 1`] = `
       data-testid="tab2"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Tab2
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-2"
       aria-disabled="false"
       aria-selected="false"
@@ -157,14 +164,14 @@ exports[`<Tabs /> > props > should accept className 1`] = `
       data-testid="tab3"
       id="tab:r0:-2"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
-      <a
-        href="a"
-      >
+      <span>
         Tab3
-      </a>
-    </li>
-    <li
+      </span>
+    </button>
+    <button
       aria-controls="panel:r0:-3"
       aria-disabled="true"
       aria-selected="false"
@@ -174,10 +181,11 @@ exports[`<Tabs /> > props > should accept className 1`] = `
       id="tab:r0:-3"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Tab4
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -223,13 +231,13 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -239,10 +247,11 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Tab1
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -251,10 +260,12 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
       data-testid="tab2"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Tab2
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-2"
       aria-disabled="false"
       aria-selected="false"
@@ -263,14 +274,14 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
       data-testid="tab3"
       id="tab:r0:-2"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
-      <a
-        href="a"
-      >
+      <span>
         Tab3
-      </a>
-    </li>
-    <li
+      </span>
+    </button>
+    <button
       aria-controls="panel:r0:-3"
       aria-disabled="true"
       aria-selected="false"
@@ -280,10 +291,11 @@ exports[`<Tabs /> > props > should have sane defaults 1`] = `
       id="tab:r0:-3"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Tab4
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -329,13 +341,13 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="false"
@@ -344,10 +356,12 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
       data-testid="tab1"
       id="tab:r0:-0"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Tab1
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="true"
@@ -357,10 +371,11 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
       id="tab:r0:-1"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Tab2
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-2"
       aria-disabled="false"
       aria-selected="false"
@@ -369,14 +384,14 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
       data-testid="tab3"
       id="tab:r0:-2"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
-      <a
-        href="a"
-      >
+      <span>
         Tab3
-      </a>
-    </li>
-    <li
+      </span>
+    </button>
+    <button
       aria-controls="panel:r0:-3"
       aria-disabled="true"
       aria-selected="false"
@@ -386,10 +401,11 @@ exports[`<Tabs /> > props > should honor positive defaultKey prop 1`] = `
       id="tab:r0:-3"
       role="tab"
       tabindex="-1"
+      type="button"
     >
       Tab4
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel"
@@ -435,13 +451,13 @@ exports[`<Tabs /> > should allow for higher order components 1`] = `
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -450,10 +466,11 @@ exports[`<Tabs /> > should allow for higher order components 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -461,10 +478,12 @@ exports[`<Tabs /> > should allow for higher order components 1`] = `
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -491,14 +510,14 @@ exports[`<Tabs /> > should allow string children 1`] = `
   data-rttabs="true"
 >
   Foo
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
     Foo
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -507,11 +526,12 @@ exports[`<Tabs /> > should allow string children 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
+    </button>
     Foo
-    <li
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -519,11 +539,13 @@ exports[`<Tabs /> > should allow string children 1`] = `
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
+    </button>
     Foo
-  </ul>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -576,13 +598,13 @@ exports[`<Tabs /> > validation > should allow other DOM nodes 1`] = `
     <div
       class="tabs-container"
     >
-      <ul
+      <div
         aria-orientation="horizontal"
         class="react-tabs__tab-list"
         data-rttablist="true"
         role="tablist"
       >
-        <li
+        <button
           aria-controls="panel:r0:-0"
           aria-disabled="false"
           aria-selected="true"
@@ -591,8 +613,9 @@ exports[`<Tabs /> > validation > should allow other DOM nodes 1`] = `
           id="tab:r0:-0"
           role="tab"
           tabindex="0"
+          type="button"
         />
-        <li
+        <button
           aria-controls="panel:r0:-1"
           aria-disabled="false"
           aria-selected="false"
@@ -600,8 +623,10 @@ exports[`<Tabs /> > validation > should allow other DOM nodes 1`] = `
           data-rttab="1"
           id="tab:r0:-1"
           role="tab"
+          tabindex="-1"
+          type="button"
         />
-      </ul>
+      </div>
     </div>
     <button
       type="button"
@@ -645,13 +670,13 @@ exports[`<Tabs /> > validation > should allow random order for elements 1`] = `
   >
     Hello Foo
   </div>
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -660,10 +685,11 @@ exports[`<Tabs /> > validation > should allow random order for elements 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Foo
-    </li>
-    <li
+    </button>
+    <button
       aria-controls="panel:r0:-1"
       aria-disabled="false"
       aria-selected="false"
@@ -671,10 +697,12 @@ exports[`<Tabs /> > validation > should allow random order for elements 1`] = `
       data-rttab="1"
       id="tab:r0:-1"
       role="tab"
+      tabindex="-1"
+      type="button"
     >
       Bar
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-1"
     class="react-tabs__tab-panel"
@@ -693,7 +721,7 @@ exports[`<Tabs /> > validation > should be okay with rendering just TabList 1`] 
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
@@ -714,13 +742,13 @@ exports[`<Tabs /> > validation > should gracefully render null 1`] = `
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -729,10 +757,11 @@ exports[`<Tabs /> > validation > should gracefully render null 1`] = `
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     >
       Tab A
-    </li>
-  </ul>
+    </button>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"
@@ -750,13 +779,13 @@ exports[`<Tabs /> > validation > should not throw a warning when wrong element i
   class="react-tabs"
   data-rttabs="true"
 >
-  <ul
+  <div
     aria-orientation="horizontal"
     class="react-tabs__tab-list"
     data-rttablist="true"
     role="tablist"
   >
-    <li
+    <button
       aria-controls="panel:r0:-0"
       aria-disabled="false"
       aria-selected="true"
@@ -765,9 +794,10 @@ exports[`<Tabs /> > validation > should not throw a warning when wrong element i
       id="tab:r0:-0"
       role="tab"
       tabindex="0"
+      type="button"
     />
     <div />
-  </ul>
+  </div>
   <div
     aria-labelledby="tab:r0:-0"
     class="react-tabs__tab-panel react-tabs__tab-panel--selected"

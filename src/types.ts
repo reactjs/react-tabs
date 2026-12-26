@@ -1,4 +1,9 @@
-import type { HTMLProps, KeyboardEvent, MouseEvent } from 'react';
+import type {
+  ComponentPropsWithRef,
+  HTMLProps,
+  KeyboardEvent,
+  MouseEvent,
+} from 'react';
 
 type ClassName = string | string[] | { [name: string]: boolean } | null;
 export type TabEvent =
@@ -37,16 +42,18 @@ export type TabsProps = TabsOptions &
   );
 
 export interface TabListProps extends Omit<
-  HTMLProps<HTMLUListElement>,
+  ComponentPropsWithRef<'div'>,
   'className'
 > {
   className?: ClassName | undefined;
 }
 
-export interface TabProps extends Omit<HTMLProps<HTMLLIElement>, 'className'> {
+export interface TabProps extends Omit<
+  ComponentPropsWithRef<'button'>,
+  'className' | 'type'
+> {
   itemKey: TabKey;
   className?: ClassName | undefined;
-  disabled?: boolean | undefined;
   disabledClassName?: string | undefined;
   selectedClassName?: string | undefined;
 }

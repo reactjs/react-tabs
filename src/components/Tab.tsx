@@ -12,6 +12,7 @@ const Tab = ({
   disabledClassName = `${DEFAULT_CLASS}--disabled`,
   id: ownId,
   itemKey,
+  onMouseDown,
   selectedClassName = `${DEFAULT_CLASS}--selected`,
   tabIndex,
   ...attributes
@@ -22,8 +23,9 @@ const Tab = ({
   const tabbable = group?.tabStopKey === itemKey;
 
   return (
-    <li
+    <button
       {...attributes}
+      type="button"
       className={cx(className ?? DEFAULT_CLASS, {
         [group?.selectedTabClassName || selectedClassName]: selected,
         [group?.disabledTabClassName || disabledClassName]: disabled,
@@ -33,13 +35,16 @@ const Tab = ({
       aria-selected={selected ? 'true' : 'false'}
       aria-disabled={disabled ? 'true' : 'false'}
       aria-controls={panelId}
-      tabIndex={
-        tabIndex ?? (tabbable ? 0 : disabled || selected ? -1 : undefined)
-      }
+      tabIndex={tabIndex ?? (tabbable ? 0 : -1)}
+      onMouseDown={(event) => {
+        onMouseDown?.(event);
+        // Let Tabs move focus after the click's selection is accepted.
+        if (event.button === 0 && !disabled) event.preventDefault();
+      }}
       data-rttab={token}
     >
       {children}
-    </li>
+    </button>
   );
 };
 
