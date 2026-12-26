@@ -1,0 +1,113 @@
+@layer react-tabs {
+  .react-tabs {
+    --react-tabs-accent: light-dark(#5343dd, #b2a7ff);
+    --react-tabs-on-accent: light-dark(white, #10131a);
+    --react-tabs-text: light-dark(#191c29, #f4f5fb);
+    --react-tabs-surface: light-dark(white, #1b1e27);
+    --react-tabs-muted: light-dark(#4a5265, #ced2df);
+    --react-tabs-track: light-dark(#eff1f6, #10131a);
+    --react-tabs-border: light-dark(#d8dce6, #414754);
+    --react-tabs-padding: clamp(0.5rem, 2.5vw, 1rem);
+    --react-tabs-panel-gap: 1rem;
+  }
+
+  .react-tabs__tab-list:not([hidden]),
+  .react-tabs__tab:not([hidden]) {
+    display: flex;
+  }
+
+  .react-tabs__tab-list {
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .react-tabs__tab-list[aria-orientation='horizontal'][data-overflow='scroll'] {
+    min-inline-size: 0;
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+  }
+
+  .react-tabs__tab-list[aria-orientation='horizontal'][data-overflow='scroll']
+    > .react-tabs__tab {
+    flex: none;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+
+  .react-tabs__tab {
+    box-sizing: border-box;
+    align-items: center;
+    max-inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding: 0.5rem var(--react-tabs-padding);
+    border-radius: 0.5rem;
+    color: var(--react-tabs-muted);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .react-tabs__tab[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .react-tabs__tab[aria-disabled='false'][aria-selected='false']:hover {
+    background: color-mix(in srgb, var(--react-tabs-text) 6%, transparent);
+    color: var(--react-tabs-text);
+  }
+
+  .react-tabs__tab:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .react-tabs__tab-panel {
+    margin-block-start: var(--react-tabs-panel-gap);
+  }
+
+  .react-tabs__tab-panel:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .react-tabs:not([hidden]):has(
+      > .react-tabs__tab-list[aria-orientation='vertical']
+    ) {
+    display: grid;
+    grid-template-columns: min(40%, 9rem) minmax(0, 1fr);
+    column-gap: var(--react-tabs-panel-gap);
+  }
+
+  .react-tabs__tab-list[aria-orientation='vertical'] {
+    flex-flow: column nowrap;
+    align-self: start;
+  }
+
+  .react-tabs__tab-list[aria-orientation='vertical'] ~ .react-tabs__tab-panel {
+    margin-block-start: 0;
+  }
+
+  @media (forced-colors: active) {
+    .react-tabs__tab {
+      border: 2px solid transparent;
+    }
+
+    .react-tabs__tab[aria-selected='true'] {
+      border-color: Highlight;
+    }
+
+    .react-tabs__tab[aria-disabled='true'] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .react-tabs__tab:focus-visible {
+      outline: 2px dashed CanvasText;
+      outline-offset: -6px;
+    }
+  }
+}

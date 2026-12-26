@@ -1,0 +1,24 @@
+---
+title: Dynamic tabs
+description: Edit a controlled React Tabs example and choose what happens when the active tab disappears.
+---
+
+import Avengers from '../../../components/Avengers.jsx';
+
+Select an Avenger, then uncheck that team member. The first remaining tab becomes active. Check the box again to restore the tab in its original position without changing the selection.
+
+<Avengers client:visible />
+
+<noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+## How it works
+
+When you add a member back, the example filters the original `heroes` array so the tabs always follow the checkbox order. The team drives both the list and the panels. Each name serves as a stable React `key` and as the `itemKey` that links the tab to its panel.
+
+In [controlled mode](../../api/tabs/#selectedkey), your app chooses the next selection. Removing the last team member replaces the whole group with a prompt. Choosing a member again mounts a fresh group.
+
+## Try a different selection rule
+
+Open **Edit JSX** and replace `next[0]?.name` with `next.at(-1)?.name`. Remove the selected tab again. The last remaining member now becomes active.
+
+The editor supplies React, the four tab components and the `heroes` array. Use the Tab key to leave the editor.

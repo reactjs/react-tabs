@@ -1,0 +1,57 @@
+---
+title: Scrollable tabs
+description: Keep tabs in one row with CSS and add optional scroll buttons without changing selection.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import 'react-tabs/style/underline.css';
+import ScrollableExample from '../../../components/ScrollableExample.jsx';
+import source from '../../../examples/ScrollableTabList.jsx?raw';
+import css from '../../../examples/scrollable.css?raw';
+
+Use the chevrons to browse the workspace without switching panels. Select a tab, then press Home or End. Switch to **Wrap** to compare the same tabs across multiple rows.
+
+<ScrollableExample client:visible />
+
+<noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+## Start with CSS
+
+With any [example stylesheet](../../styling/#choose-an-example), add `data-overflow="scroll"` to a horizontal list. Try turning off **Show scroll buttons** and swiping the row or using a trackpad. Your operating system may hide the scrollbar until you scroll.
+
+```jsx
+<TabList aria-label="Workspace" data-overflow="scroll">
+  {tabs}
+</TabList>
+```
+
+## Add scroll buttons
+
+The demo wraps [TabList](../../api/tab-list/) in a local `ScrollableTabList` component. Copy the two files below into your project. Pass the same `selectedKey` as the parent [controlled group](../../guides/selection/#control-the-active-panel) so the list can reveal a selection made elsewhere in your app.
+
+```jsx
+import ScrollableTabList from './ScrollableTabList.jsx';
+import 'react-tabs/style/underline.css';
+
+<ScrollableTabList aria-label="Workspace" selectedKey={selected}>
+  {tabs}
+</ScrollableTabList>
+```
+
+<details>
+  <summary>Copy the React component</summary>
+  <Code code={source} lang="jsx" title="ScrollableTabList.jsx" />
+</details>
+
+<details>
+  <summary>Copy the button styles</summary>
+  <Code code={css} lang="css" title="scrollable.css" />
+</details>
+
+The buttons sit outside the tab list. A `ResizeObserver` checks whether the labels fit, and scrolling updates which buttons are available. When all tabs fit, both buttons disappear. Set `showButtons={false}` to keep automatic scrolling without the buttons.
+
+## Navigate with the keyboard
+
+Focus a tab and press Left or Right to change selection. The list skips Billing because it is disabled. Try **RTL** to reverse the horizontal keys and the chevrons together.
+
+Browsers can leave a focused tab partly clipped. The example scrolls only the list to reveal the tab. If one label is wider than the list, you see its beginning first. Changing selection from elsewhere in your app leaves focus where it was.

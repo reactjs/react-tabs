@@ -1,0 +1,12 @@
+@import './_base.css';
+
+@layer react-tabs {
+  .react-tabs__tab {
+    border-radius: 100vmax;
+  }
+
+  .react-tabs__tab[aria-selected='true'] {
+    color: var(--react-tabs-on-accent);
+    background: var(--react-tabs-accent);
+  }
+}

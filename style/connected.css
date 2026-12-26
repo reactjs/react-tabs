@@ -1,0 +1,54 @@
+@import './_base.css';
+
+@layer react-tabs {
+  .react-tabs {
+    --react-tabs-panel-gap: 0;
+    overflow: clip;
+    border: 1px solid var(--react-tabs-border);
+    border-radius: 0.75rem;
+    background: var(--react-tabs-surface);
+    color: var(--react-tabs-text);
+  }
+
+  .react-tabs__tab-list {
+    gap: 0;
+    background: var(--react-tabs-track);
+    box-shadow: inset 0 -1px var(--react-tabs-border);
+  }
+
+  .react-tabs__tab {
+    border-radius: 0;
+  }
+
+  .react-tabs__tab[aria-selected='true'] {
+    color: var(--react-tabs-text);
+    background: var(--react-tabs-surface);
+    box-shadow:
+      -1px 0 var(--react-tabs-border),
+      1px 0 var(--react-tabs-border);
+  }
+
+  .react-tabs__tab-list[aria-orientation='vertical'] {
+    align-self: stretch;
+    box-shadow: inset -1px 0 var(--react-tabs-border);
+  }
+
+  .react-tabs__tab-list[aria-orientation='vertical']:dir(rtl) {
+    box-shadow: inset 1px 0 var(--react-tabs-border);
+  }
+
+  .react-tabs__tab-list[aria-orientation='vertical']
+    > .react-tabs__tab[aria-selected='true'] {
+    box-shadow:
+      0 -1px var(--react-tabs-border),
+      0 1px var(--react-tabs-border);
+  }
+
+  .react-tabs__tab-panel {
+    padding: 0.75rem 1rem;
+  }
+
+  .react-tabs__tab-panel:focus-visible {
+    outline-offset: -3px;
+  }
+}

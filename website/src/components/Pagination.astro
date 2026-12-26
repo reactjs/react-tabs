@@ -1,0 +1,15 @@
+---
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import BrowserStack from './BrowserStack.astro';
+---
+
+<Pagination />
+<div class:list={['credit', { 'lg:sl-hidden': Astro.locals.starlightRoute.toc }]}>
+  <BrowserStack />
+</div>
+
+<style>
+  .credit {
+    text-align: center;
+  }
+</style>

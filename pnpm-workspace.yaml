@@ -1,5 +1,9 @@
 packages:
   - '.' # Include the publishable root package in Changesets.
-  - examples
+  - website
 
 minimumReleaseAge: 4320
+
+overrides:
+  # Starlight 0.43.4 uses markdown-satteri 0.4. MDX 8.2 requires 0.5.
+  '@astrojs/starlight@0.43.4>@astrojs/mdx': 8.1.6

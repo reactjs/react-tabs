@@ -32,7 +32,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build website
-        run: pnpm --filter react-tabs-examples build
+        run: pnpm --filter react-tabs-website build
 
   deploy:
     name: Deploy
@@ -56,11 +56,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm --filter react-tabs-examples build
+      - name: Build website
+        run: pnpm --filter react-tabs-website build
+
+      - name: Check Pages output
+        working-directory: website/dist
+        run: |
+          test -f .nojekyll
+          test -s index.html
+          test -s examples/disabled/index.html
+          test -s pagefind/pagefind.js
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4
         with:
           branch: gh-pages
-          folder: examples/dist
+          folder: website/dist
+          clean: true

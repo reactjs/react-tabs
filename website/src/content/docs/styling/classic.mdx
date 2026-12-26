@@ -1,0 +1,32 @@
+---
+title: Classic
+description: Preview the Classic stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/classic.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+Rounded corners and a thin divider leave the selected tab open toward its panel. This is the closest match to the bundled v6 stylesheet.
+
+<StylePreview client:load />
+
+## Import Classic
+
+[Migrating from v6?](../../migration/#replace-the-v6-stylesheet-imports) Replace your old stylesheet import with this one.
+
+```js
+import 'react-tabs/style/classic.css';
+```
+
+## Customize it
+
+Keep the panel background and the selected tab on the same surface. The shared edge moves to the side in vertical layouts.
+
+```css
+.react-tabs {
+  --react-tabs-border: light-dark(#94a3b8, #64748b);
+  --react-tabs-panel-gap: 0.875rem;
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).

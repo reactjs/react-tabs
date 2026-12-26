@@ -1,0 +1,31 @@
+---
+title: Underline
+description: Preview the Underline stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/underline.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+A single accent line marks the selection. The label and line use the same color.
+
+<StylePreview client:load />
+
+## Import Underline
+
+Use this stylesheet with the default component classes.
+
+```js
+import 'react-tabs/style/underline.css';
+```
+
+## Customize it
+
+Try a teal accent. In a vertical list the line moves to the start of the row and follows the text direction.
+
+```css
+.react-tabs {
+  --react-tabs-accent: light-dark(#00786a, #5addc4);
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).

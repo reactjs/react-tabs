@@ -1,0 +1,36 @@
+---
+title: Nested tabs
+description: Keep two tab groups independent and preserve each group's selection while switching between series.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import '../../../examples/nested.css';
+import css from '../../../examples/nested.css?raw';
+import LiveExample from '../../../components/LiveExample.jsx';
+import code from '../../../examples/nested.jsx?raw';
+
+Select **Leela** in Futurama. Switch to The Simpsons, select **Lisa**, then return to Futurama. Leela is still selected.
+
+<LiveExample code={code} client:visible />
+
+<noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+<details>
+  <summary>Style the two levels differently</summary>
+
+  Start with [Underline](../../styling/underline/) for the series. Add `character-tabs` to each inner `TabList` to give the characters a compact pill shape.
+
+  <Code code={css} lang="css" />
+</details>
+
+## Follow focus through the groups
+
+Focus the selected series and press Tab. The character list receives focus. Arrow keys there change only the character. Press Tab again to reach the character description, or Shift + Tab from the list to return to the series.
+
+Each list has its own accessible name. Each outer panel starts with a focusable tab, so the outer panels need no additional `tabIndex`.
+
+## Reset the character on each visit
+
+Open **Edit JSX** and remove `forceRenderTabPanel` from the outer group. Repeat the first steps. Leaving a series now unmounts its character group, so returning to Futurama starts on Fry.
+
+The editor supplies React and the four tab components. Press Tab to leave the editor. Learn more about [nested groups and panel state](../../guides/panels/#nest-a-second-group).

@@ -1,0 +1,32 @@
+@import './_base.css';
+
+@layer react-tabs {
+  .react-tabs {
+    --react-tabs-surface: light-dark(white, #353b48);
+  }
+
+  .react-tabs__tab-list {
+    box-sizing: border-box;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+    background: var(--react-tabs-track);
+  }
+
+  .react-tabs__tab-list[aria-orientation='horizontal'] {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .react-tabs__tab {
+    min-block-size: 2.25rem;
+  }
+
+  .react-tabs__tab[aria-selected='true'] {
+    color: var(--react-tabs-text);
+    background: var(--react-tabs-surface);
+    box-shadow:
+      0 1px 3px #0e142526,
+      0 0 0 1px #0e142509;
+  }
+}

@@ -1,0 +1,51 @@
+.avengers fieldset {
+  border: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.avengers legend {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.avengers label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.avengers [role='tablist'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.avengers [role='tab'] {
+  display: flex;
+  padding: 0.4rem;
+  background: var(--sl-color-bg-sidebar);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.avengers [aria-selected='true'] {
+  background: var(--sl-color-accent-low);
+  box-shadow: inset 0 0 0 2px var(--sl-color-text-accent);
+}
+
+@media (forced-colors: active) {
+  .avengers [aria-selected='true'] {
+    border: 2px solid Highlight;
+  }
+}
+
+.avengers [role='tabpanel'] {
+  margin-top: 1rem;
+}

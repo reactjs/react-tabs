@@ -1,0 +1,33 @@
+---
+title: Segmented
+description: Preview the Segmented stylesheet in horizontal, vertical and RTL layouts and customize it with CSS.
+---
+
+import 'react-tabs/style/segmented.css';
+import StylePreview from '../../../components/StylePreview.jsx';
+
+A raised tab sits on a shared track. The horizontal track fits its labels and wraps on narrow screens by default.
+
+<StylePreview client:load />
+
+## Import Segmented
+
+Use this stylesheet with the default component classes.
+
+```js
+import 'react-tabs/style/segmented.css';
+```
+
+## Customize it
+
+Choose a surface that stands out against the track. Use a smaller padding value for short labels.
+
+```css
+.react-tabs {
+  --react-tabs-track: light-dark(#e2e8f0, #111827);
+  --react-tabs-surface: light-dark(white, #334155);
+  --react-tabs-padding: 0.75rem;
+}
+```
+
+[Compare the six styles](../#choose-an-example) or [write your own CSS](../#start-with-your-own-css).

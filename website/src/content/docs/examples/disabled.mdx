@@ -1,0 +1,24 @@
+---
+title: Disabled tabs
+description: See how disabled tabs behave with clicks, arrow keys and explicit selection.
+---
+
+import 'react-tabs/style/underline.css';
+import LiveExample from '../../../components/LiveExample.jsx';
+import code from '../../../examples/disabled.jsx?raw';
+
+Select Mario, then press Right. Selection skips Luigi and lands on Peach. Clicking Luigi also leaves the current selection unchanged.
+
+<LiveExample code={code} client:visible />
+
+<noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+## Try enabling Luigi
+
+Open **Edit JSX** and remove `disabled` from Luigi's tab. The preview updates as you type. Press Tab to leave the editor. Click Mario and press Right again to reach Luigi.
+
+## Start on a disabled tab
+
+Restore `disabled` and change `defaultKey` to `"luigi"`. The group can display a disabled tab when you explicitly choose its key. Once you leave it, user navigation skips it again.
+
+Keep a matching panel for every [disabled tab](../../api/tab/#disabled). The editor supplies React and the four tab components. This example uses [Underline](../../styling/underline/).

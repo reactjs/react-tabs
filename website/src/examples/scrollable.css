@@ -1,0 +1,47 @@
+.scrollable-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scrollable-tabs > [role='tablist'] {
+  flex: 1;
+}
+
+.scrollable-tabs > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--react-tabs-border);
+  border-radius: 50%;
+  background: var(--react-tabs-surface);
+  color: var(--react-tabs-accent);
+  cursor: pointer;
+}
+
+.scrollable-tabs > button:hover {
+  background: var(--react-tabs-track);
+}
+
+.scrollable-tabs > button[aria-disabled='true'] {
+  color: var(--react-tabs-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.scrollable-tabs > button:first-child svg {
+  transform: scaleX(-1);
+}
+
+.scrollable-tabs:dir(rtl) > button {
+  transform: scaleX(-1);
+}
+
+@media (forced-colors: active) {
+  .scrollable-tabs > button[aria-disabled='true'] {
+    color: GrayText;
+    opacity: 1;
+  }
+}

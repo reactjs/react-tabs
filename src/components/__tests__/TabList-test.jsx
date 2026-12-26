@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
 import Tab from '../Tab';
 import TabList from '../TabList';
 import TabPanel from '../TabPanel';
@@ -38,6 +39,37 @@ describe('<TabList />', () => {
     expectToMatchSnapshot(<TabList className="foobar" />);
   });
 
+  test('keeps the default list and tab classes for explicit undefined props', () => {
+    const { getByRole } = render(
+      <Tabs defaultKey="active">
+        <TabList className={undefined}>
+          <Tab
+            itemKey="active"
+            className={undefined}
+            selectedClassName={undefined}
+          >
+            Active
+          </Tab>
+          <Tab itemKey="disabled" disabled disabledClassName={undefined}>
+            Disabled
+          </Tab>
+        </TabList>
+        <TabPanel itemKey="active" />
+        <TabPanel itemKey="disabled" />
+      </Tabs>,
+    );
+
+    expect(getByRole('tablist')).toHaveClass('react-tabs__tab-list');
+    expect(getByRole('tab', { name: 'Active' })).toHaveClass(
+      'react-tabs__tab react-tabs__tab--selected',
+      { exact: true },
+    );
+    expect(getByRole('tab', { name: 'Disabled' })).toHaveClass(
+      'react-tabs__tab react-tabs__tab--disabled',
+      { exact: true },
+    );
+  });
+
   test('should pass through custom properties', () => {
     expectToMatchSnapshot(<TabList data-tooltip="Tooltip contents" />);
   });
@@ -49,13 +81,15 @@ describe('<TabList />', () => {
 
   test('should retain the default classnames for active and disabled tab', () => {
     expectToMatchSnapshot(
-      <Tabs defaultIndex={0}>
+      <Tabs defaultKey={0}>
         <TabList>
-          <Tab>Foo</Tab>
-          <Tab disabled>Bar</Tab>
+          <Tab itemKey={0}>Foo</Tab>
+          <Tab itemKey={1} disabled>
+            Bar
+          </Tab>
         </TabList>
-        <TabPanel>Foo</TabPanel>
-        <TabPanel>Bar</TabPanel>
+        <TabPanel itemKey={0}>Foo</TabPanel>
+        <TabPanel itemKey={1}>Bar</TabPanel>
       </Tabs>,
     );
   });
@@ -63,46 +97,57 @@ describe('<TabList />', () => {
   test('should display the custom classnames for selected and disabled tab specified on tabs', () => {
     expectToMatchSnapshot(
       <Tabs
-        defaultIndex={0}
+        defaultKey={0}
         selectedTabClassName="active"
         disabledTabClassName="disabled"
       >
         <TabList>
-          <Tab>Foo</Tab>
-          <Tab disabled>Bar</Tab>
+          <Tab itemKey={0}>Foo</Tab>
+          <Tab itemKey={1} disabled>
+            Bar
+          </Tab>
         </TabList>
-        <TabPanel>Foo</TabPanel>
-        <TabPanel>Bar</TabPanel>
+        <TabPanel itemKey={0}>Foo</TabPanel>
+        <TabPanel itemKey={1}>Bar</TabPanel>
       </Tabs>,
     );
   });
 
   test('should display the custom classnames for selected and disabled tab', () => {
     expectToMatchSnapshot(
-      <Tabs defaultIndex={0}>
+      <Tabs defaultKey={0}>
         <TabList>
-          <Tab selectedClassName="active" disabledClassName="disabled">
+          <Tab
+            itemKey={0}
+            selectedClassName="active"
+            disabledClassName="disabled"
+          >
             Foo
           </Tab>
-          <Tab disabled selectedClassName="active" disabledClassName="disabled">
+          <Tab
+            itemKey={1}
+            disabled
+            selectedClassName="active"
+            disabledClassName="disabled"
+          >
             Bar
           </Tab>
         </TabList>
-        <TabPanel>Foo</TabPanel>
-        <TabPanel>Bar</TabPanel>
+        <TabPanel itemKey={0}>Foo</TabPanel>
+        <TabPanel itemKey={1}>Bar</TabPanel>
       </Tabs>,
     );
   });
 
   test('should allow for higher order components', () => {
     expectToMatchSnapshot(
-      <Tabs>
+      <Tabs defaultKey={0}>
         <TabListWrapper>
-          <TabWrapper>Foo</TabWrapper>
-          <TabWrapper>Bar</TabWrapper>
+          <TabWrapper itemKey={0}>Foo</TabWrapper>
+          <TabWrapper itemKey={1}>Bar</TabWrapper>
         </TabListWrapper>
-        <TabPanel>Foo</TabPanel>
-        <TabPanel>Bar</TabPanel>
+        <TabPanel itemKey={0}>Foo</TabPanel>
+        <TabPanel itemKey={1}>Bar</TabPanel>
       </Tabs>,
     );
   });

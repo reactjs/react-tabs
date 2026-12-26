@@ -1,0 +1,23 @@
+.palette .react-tabs__tab-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.375rem;
+  text-align: center;
+}
+
+.palette .react-tabs__tab-panel > div > div {
+  block-size: clamp(5rem, 11vw, 8rem);
+  border-radius: 0.5rem;
+}
+
+.palette code {
+  display: block;
+  margin-block-start: 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 34rem) {
+  .palette .react-tabs__tab-panel:not([hidden]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

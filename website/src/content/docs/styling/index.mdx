@@ -1,0 +1,110 @@
+---
+title: Styling tabs
+description: Start with your own CSS or try six optional styles with live horizontal, vertical and right-to-left layouts.
+---
+
+import StylePreview from '../../../components/StylePreview.jsx';
+
+React Tabs loads no CSS. You can use the default classes, target the ARIA attributes or supply your own classes. Try this group without any package stylesheet. Use Up and Down to move through the vertical list. Billing is disabled.
+
+<StylePreview unstyled client:load />
+
+## Start with your own CSS
+
+The default class names are part of the public API. Breaking changes to documented class names require a major release.
+
+Give your group a class with `<Tabs className="account-tabs" defaultKey="profile">`. Keep the default class names on the list, tabs and panels. The markup in [Getting started](../#create-a-tab-group) works with the following rules.
+
+```css
+.account-tabs > .react-tabs__tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.account-tabs > .react-tabs__tab-list[aria-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.account-tabs > .react-tabs__tab-list > [role='tab'] {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.account-tabs [aria-selected='true'] {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.account-tabs [aria-disabled='true'] {
+  color: GrayText;
+  cursor: default;
+}
+
+.account-tabs :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+```
+
+Keep the keyboard focus indicator distinct from selection. Inactive panels have `hidden`. If a panel needs a grid or flex layout, apply `display` to `.react-tabs__tab-panel:not([hidden])` so the other panels stay hidden.
+
+## Choose an example
+
+Import **one** stylesheet in your app's entry point. Each uses the default class names and applies across the page. Open any preview to switch orientation, try scrolling and RTL, or copy its import.
+
+| Style                     | Selected tab                               |
+| ------------------------- | ------------------------------------------ |
+| [Classic](./classic/)     | Rounded edges and the thin divider from v6 |
+| [Underline](./underline/) | A line below or beside the label           |
+| [Segmented](./segmented/) | A raised segment on a shared track         |
+| [Pills](./pills/)         | A solid pill behind the label              |
+| [Connected](./connected/) | A tab joined to a framed panel             |
+| [Soft](./soft/)           | A dot on a tinted background               |
+
+[Upgrading from v6?](../migration/#replace-the-v6-stylesheet-imports) We recommend Classic as the easiest replacement for the bundled stylesheet.
+
+## Change colors and spacing
+
+The examples live in the `react-tabs` cascade layer. Override the custom properties in your ordinary CSS. Each group defines its own defaults, so put the override on the group itself. For instance, keep the default class with `className={['react-tabs', 'account-tabs']}` and add these rules.
+
+```css
+.account-tabs {
+  color-scheme: light dark;
+  --react-tabs-accent: light-dark(#006859, #79e7d5);
+  --react-tabs-padding: 0.75rem;
+  --react-tabs-panel-gap: 1.25rem;
+}
+```
+
+| Property                                        | Controls                                |
+| ----------------------------------------------- | --------------------------------------- |
+| `--react-tabs-accent`, `--react-tabs-on-accent` | The accent and text on a solid accent   |
+| `--react-tabs-text`, `--react-tabs-muted`       | Main and secondary text                 |
+| `--react-tabs-surface`, `--react-tabs-track`    | Raised surfaces and the list background |
+| `--react-tabs-border`                           | Dividers and frames                     |
+| `--react-tabs-padding`                          | Space on either side of a tab label     |
+| `--react-tabs-panel-gap`                        | Space between the list and the panel    |
+
+Each style uses a subset of these properties. The colors follow the inherited `color-scheme`. Use the site's theme menu to compare light and dark previews. If you copy an example into your own project, copy `_base.css` alongside it.
+
+## Switch the layout
+
+Set `orientation="vertical"` on [Tabs](../api/tabs/#orientation) to change both the layout and the arrow keys. Keep `TabList` and the panels as direct children for the example styles. Set `dir="rtl"` on the group or a parent to put the vertical list on the right. [Check keyboard behavior](../accessibility/#check-the-keyboard-path) after changing the layout.
+
+## Keep tabs on one line
+
+All six styles wrap horizontal tabs by default. Add [`data-overflow="scroll"`](../api/tab-list/#data-overflow) to keep one list on a single row. Labels keep their full width and the list scrolls when space runs out. Nested lists and vertical layouts keep their own settings.
+
+```jsx
+<TabList aria-label="Account settings" data-overflow="scroll">
+  <Tab itemKey="profile">Profile</Tab>
+  <Tab itemKey="security">Security</Tab>
+  <Tab itemKey="notifications">Email notifications</Tab>
+</TabList>
+```
+
+Native scrolling needs only CSS. Choose **Scroll** in any style preview to try a longer list. The [scrollable tabs example](../examples/scrollable/) shows how to add optional React buttons and keep the selected tab in view.
