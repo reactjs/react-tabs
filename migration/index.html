@@ -246,6 +246,7 @@
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="diff"><code><div class="ec-line highlight del"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">import 'react-tabs/style/react-tabs.css';</span></div></div><div class="ec-line highlight ins"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">import 'react-tabs/style/classic.css';</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="import &#x27;react-tabs/style/react-tabs.css&#x27;;import &#x27;react-tabs/style/classic.css&#x27;;"><div></div></button></div></figure></div>
 <p>If you imported the v6 Sass or Less file, remove that import and load <code>classic.css</code> in your app’s entry point. If you use only your own styles, no import changes are needed.</p>
 <p>Classic uses the shared v7 styles, so check any overrides for spacing, borders and keyboard focus. To keep the exact v6 appearance, copy the old stylesheet into your app before upgrading.</p>
+<p>If your wrapper passes <code>className={null}</code> or <code>className={undefined}</code>, v7 keeps the component’s default base class. Pass <code>className=""</code> to remove it.</p>
 <p>All <a href="../styling/">example stylesheets</a> use modern CSS features including <code>@layer</code>, <code>:has()</code> and <code>light-dark()</code>.</p>
 <h3 id="import-types-from-the-package-root">Import types from the package root</h3>
 <p><strong>What changed</strong></p>
