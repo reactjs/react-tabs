@@ -74,15 +74,15 @@
 </tr>
 <tr>
 <td>Right / Left</td>
-<td>Select the next or previous enabled tab in a horizontal LTR list.</td>
+<td>Focus the next or previous tab in a horizontal LTR list.</td>
 </tr>
 <tr>
 <td>Down / Up</td>
-<td>Select the next or previous enabled tab in a vertical list.</td>
+<td>Focus the next or previous tab in a vertical list.</td>
 </tr>
 <tr>
 <td>Home / End</td>
-<td>Select the first or last enabled tab in list order.</td>
+<td>Focus the first or last tab in list order.</td>
 </tr>
 <tr>
 <td>Enter / Space</td>
@@ -98,7 +98,8 @@
 </tr>
 </tbody>
 </table>
-<p>Arrows wrap around and skip <a href="../examples/disabled/">disabled tabs</a>. The other axis keeps its browser behavior. Activating an already selected tab can still call <a href="../api/tabs/#onselect">onSelect</a>.</p>
+<p>Arrows wrap around. The other axis keeps its browser behavior. Moving to an enabled tab selects it. Moving to a <a href="../examples/disabled/">disabled tab</a> lets keyboard users discover it while the current panel stays open. Use <code dir="auto">aria-describedby</code> to explain why it is unavailable.</p>
+<p>Disabled tabs never trigger <a href="../api/tabs/#onselect">onSelect</a>. Activating an already selected, enabled tab can still call it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="make-the-panel-reachable">Make the panel reachable</h2><a class="sl-anchor-link" href="#make-the-panel-reachable"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Make the panel reachable”</span></a></div>
 <p>If any panel begins with a heading or text, put <code dir="auto">tabIndex={0}</code> on each panel. If every panel begins with a focusable control, leave the panel out of the Tab sequence. Avoid adding <code dir="auto">tabIndex={0}</code> to every tab. The group manages a single keyboard entry point.</p>
 <p>The library links each tab and panel through <code dir="auto">aria-controls</code> and <code dir="auto">aria-labelledby</code>. Keep inactive panels hidden and preserve a visible <code dir="auto">:focus-visible</code> outline, including on the selected tab.</p>
@@ -112,7 +113,7 @@
 <div class="sl-heading-wrapper level-h2"><h2 id="test-your-implementation">Test your implementation</h2><a class="sl-anchor-link" href="#test-your-implementation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Test your implementation”</span></a></div>
 <ol>
 <li>Switch tabs with arrows. Check that the focus ring and selected state are distinguishable with and without forced colors.</li>
-<li>Disable a tab and check that pointer and keyboard activation both skip it. Disabling the current tab leaves its panel selected.</li>
+<li>Focus a disabled tab with an arrow key. Check that the focus ring moves, the selected panel stays visible and clicks, Enter and Space leave selection unchanged.</li>
 <li>Press Tab from the list. Confirm you can reach the start of the active content and leave the group.</li>
 <li>Check the list name, tab labels, selected state and panel name with your screen reader. Repeat for each nested group.</li>
 </ol>
