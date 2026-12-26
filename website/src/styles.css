@@ -25,19 +25,13 @@
 }
 
 .site-title::after {
-  content: 'v7 preview';
+  content: 'v7 RC';
   padding: 0.1rem 0.45rem;
   border-radius: 0.35rem;
   color: var(--sl-color-accent-high);
   background: var(--sl-color-accent-low);
   font: 600 0.75rem/1.6 var(--sl-font);
   letter-spacing: 0;
-}
-
-@media (max-width: 22rem) {
-  .site-title::after {
-    content: 'v7';
-  }
 }
 
 h1,
