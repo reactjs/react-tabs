@@ -1,0 +1,37 @@
+---
+title: Tabs in the URL
+description: Share a link to a tab, keep it selected on refresh and follow the browser’s Back and Forward buttons.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import UrlTabs from '../../../examples/UrlTabs.tsx';
+import source from '../../../examples/UrlTabs.tsx?raw';
+
+Select **Activity**, then **Settings**. The address now includes `?tab=settings`. Refresh the page or open the link in a new window. Settings opens again.
+
+<div class="demo not-content" data-pagefind-ignore>
+  <UrlTabs client:load />
+</div>
+
+<noscript>Enable JavaScript to switch tabs and read the URL.</noscript>
+
+Try **Back** and **Forward** to revisit your selections. You can also open [Activity](?tab=activity) directly or try an [unknown key](?tab=missing) to see the fallback to Overview.
+
+## Keep the URL and selection in sync
+
+The same string identifies each tab, its panel and the `tab` query parameter. Renaming a label or moving a tab leaves shared links intact.
+
+- **On selection**, `onSelect` changes only the `tab` parameter, preserving other parameters and the page fragment. Selecting the active tab again adds no history entry.
+- **On Back or Forward**, the browser fires `popstate`. The handler reads the URL and updates [`selectedKey`](../../guides/selection/#control-the-active-panel) without adding another history entry.
+
+If your app uses a router, read and update the query through its search parameter API instead of managing browser history yourself.
+
+## Handle the first render
+
+This site generates static HTML before it knows the visitor’s URL. The server and browser both start with a placeholder that reserves space for the tabs. After hydration, an effect reads the URL and opens the requested panel. A link to Settings goes straight there without flashing Overview.
+
+If your server receives the request URL, validate the key there and pass the same initial value to the server and browser. That way the [first HTML response](../../guides/server-rendering/#hydrate-the-same-tree) already contains the requested panel.
+
+## Copy the example
+
+<Code code={source} lang="tsx" title="UrlTabs.tsx" />

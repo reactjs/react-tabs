@@ -40,6 +40,8 @@ Use stable IDs from your data. A random key or a value read from browser storage
 - Check that the selected pair exists in the initial data. [Automatic recovery](../dynamic-tabs/#when-a-key-disappears) needs the mounted DOM.
 - To restore a browser preference later, start with a shared key and update [controlled state](../selection/#control-the-active-panel) after hydration. Changing `defaultKey` later has no effect.
 
+On a static site, reading `window.location` during the first browser render can select a different tab from the one in the HTML. See [Tabs in the URL](../../examples/url/) for a working example that reads the query parameter after hydration.
+
 ## React Server Components
 
 The package entry point has a `'use client'` directive. A Server Component can import the tab components and supply serializable props. Put state, refs and callbacks such as `onSelect` in a Client Component. In an islands framework, hydrate the entire group together so all four components share the same React context.

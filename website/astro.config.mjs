@@ -65,6 +65,7 @@ export default defineConfig({
           items: [
             { slug: 'examples/disabled' },
             { slug: 'examples/nested' },
+            { slug: 'examples/url' },
             { slug: 'examples/scrollable' },
             { slug: 'examples/responsive' },
             { slug: 'examples/avengers' },

@@ -76,6 +76,8 @@ export default function Order() {
 
 To reject a request, leave the state unchanged. To support an asynchronous check, wait for the result in your own handler before setting state. Keep the same selection model for the lifetime of the group.
 
+To share a link to a panel and keep it open on refresh, [store the selected key in the URL](../../examples/url/). The example also handles Back and Forward.
+
 ## Understand the callback
 
 - On a click or key press, `onSelect(next, previous, event)` runs before the change. Activating the current tab can send the same key twice.
