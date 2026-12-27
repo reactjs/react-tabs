@@ -1,0 +1,57 @@
+---
+title: Closable and draggable tabs
+description: Edit documents, add and close tabs, and change their order with a mouse, touch or keyboard.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import LiveExample from '../../../components/LiveExample.tsx';
+import documents from '../../../examples/documents.jsx?raw';
+import '../../../examples/documents.css';
+import css from '../../../examples/documents.css?raw';
+
+Edit **README.md**, then drag its dotted handle onto another tab. Switch files and come back to check your edits. Use **+** to open a new document and **×** to close one.
+
+<LiveExample code={`${documents}\nrender(<Documents />);`} client:visible />
+
+<noscript>Enable JavaScript to run the example and edit its source.</noscript>
+
+## Try the keyboard
+
+- Focus a tab and press Left or Right to switch files. Press Tab to reach **New document**, then Tab again to edit the file.
+- Press Delete on a tab to close it. Inside the editor, Delete edits the text.
+- Use **Move left** or **Move right** to reorder the selected file without dragging. The position beside the buttons updates after each move.
+
+## Add and close documents
+
+The file list and the [selected key](../../guides/selection/#control-the-active-panel) belong to the editor. Closing the active file selects the next file, or the previous one at the end of the list. Closing another file keeps the current selection. After the last file closes, focus moves to **New document**.
+
+Each `Tab` renders a button. A second grid places the grips and close buttons beside the labels while keeping them outside `TabList`. The Delete shortcut keeps closing available from the keyboard without adding a Tab stop for every ×.
+
+## Reorder without losing edits
+
+Start dragging on a grip and the document strip captures the pointer. Releasing it over a file moves the dragged file to that position. Release outside the list to cancel. The move buttons use the same function.
+
+Each file name serves as a stable React `key` and `itemKey`. [Keeping the panels mounted](../../guides/panels/) preserves each textarea while files move or selection changes. Closing a document or reloading this page discards its edits.
+
+## Copy the example
+
+Save these files together. The example uses React and React Tabs with a local stylesheet.
+
+<details>
+  <summary>Copy Documents.jsx</summary>
+  <Code
+    code={`import * as React from 'react';
+import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import './documents.css';
+
+${documents}
+export default Documents;`}
+    lang="jsx"
+    title="Documents.jsx"
+  />
+</details>
+
+<details>
+  <summary>Copy documents.css</summary>
+  <Code code={css} lang="css" title="documents.css" />
+</details>

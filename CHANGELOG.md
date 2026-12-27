@@ -1,5 +1,19 @@
 # react-tabs
 
+## 7.0.0-rc.1
+
+### Major Changes
+
+- [#652](https://github.com/reactjs/react-tabs/pull/652) [`255abd9`](https://github.com/reactjs/react-tabs/commit/255abd9ccd499e0141ce9a286bd43965106e7162) Thanks [@Jastagar](https://github.com/Jastagar)! - Arrow keys, Home and End now focus disabled tabs so keyboard users can discover them. Moving focus to a disabled tab keeps the current panel open without calling `onSelect`. Press the arrow key again to continue navigating. Adapted from [#538](https://github.com/reactjs/react-tabs/pull/538).
+
+- [#653](https://github.com/reactjs/react-tabs/pull/653) [`d7229d5`](https://github.com/reactjs/react-tabs/commit/d7229d5f44e2e2b8e9fdec9feab279948cb9cc99) Thanks [@danez](https://github.com/danez)! - `TabList` now renders a `div` and `Tab` renders a `button` with `type="button"`. Update element selectors, typed refs and custom styles. Move links and other controls outside the tab. Enter and Space now trigger a native click, so `onClick` runs and `onSelect` receives a click event for these keys.
+
+  TypeScript now checks the HTML props of all four components against their rendered elements. For example, pass `disabled` to `Tab` instead of `TabPanel`.
+
+### Patch Changes
+
+- [#650](https://github.com/reactjs/react-tabs/pull/650) [`ce9737f`](https://github.com/reactjs/react-tabs/commit/ce9737f72a5fbd62341cdbef76f7afb22e53d840) Thanks [@Shiva903-hue](https://github.com/Shiva903-hue)! - Keep the default base class on `Tabs`, `TabList`, `Tab` and `TabPanel` when `className` is `null`. Pass `className=""` to remove it. Adapted from [#599](https://github.com/reactjs/react-tabs/pull/599).
+
 ## 7.0.0-rc.0
 
 ### Major Changes

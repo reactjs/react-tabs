@@ -1,0 +1,77 @@
+@import 'react-tabs/style/underline.css';
+
+.section-picker label {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.section-picker select,
+.section-accordion {
+  border: 1px solid light-dark(#d8dce6, #414754);
+  border-radius: 0.75rem;
+}
+
+.section-picker select {
+  width: 100%;
+  padding: 0.75rem;
+  background: light-dark(#f7f7fc, #242631);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.section-picker p {
+  margin: 1rem 0 0;
+}
+
+.section-accordion > div + div {
+  border-block-start: 1px solid light-dark(#d8dce6, #414754);
+}
+
+.section-accordion h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.section-accordion button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.section-accordion button::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.section-accordion button[aria-expanded='true'] {
+  color: light-dark(#5343dd, #b2a7ff);
+  cursor: default;
+}
+
+.section-accordion button[aria-expanded='true']::after {
+  transform: rotate(225deg);
+}
+
+.section-accordion button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.section-accordion h3 + div {
+  padding: 0 1rem 1rem;
+}

@@ -1,0 +1,210 @@
+.documents,
+.empty-files {
+  --paper: light-dark(white, #1b1e27);
+  --track: light-dark(#f3f4fa, #11131b);
+  --line: light-dark(#d8dce6, #414754);
+  --accent: light-dark(#5343dd, #b2a7ff);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: light-dark(#343849, #e1e3ee);
+  overflow: clip;
+  font:
+    0.875rem/1.5 system-ui,
+    sans-serif;
+}
+
+.documents {
+  container-type: inline-size;
+}
+
+.file-strip,
+.file-actions {
+  padding: 0.5rem;
+  gap: 0.375rem;
+  background: var(--track);
+}
+
+.file-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-block-end: 1px solid var(--line);
+}
+
+/* The controls share the tabs' grid without becoming children of the tablist. */
+.file-strip [role='tablist'],
+.file-controls {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  grid-auto-rows: 2.625rem;
+  gap: 0.375rem;
+}
+
+.file-controls {
+  pointer-events: none;
+}
+
+.file-controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.file-controls button,
+.file-controls [data-grip] {
+  pointer-events: auto;
+}
+
+.documents button,
+.empty-files button {
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  padding: 0.375rem 0.5rem;
+  cursor: pointer;
+}
+
+.documents button:hover,
+.empty-files button:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.documents [role='tab'] {
+  padding-inline: 2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+}
+
+.documents [aria-selected='true'] {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #15193212;
+}
+
+.file-controls button,
+.documents .new-file {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font:
+    1.25rem/1 system-ui,
+    sans-serif;
+}
+
+.documents .new-file {
+  margin-block-start: 0.3125rem;
+}
+
+.documents [data-grip] {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 2rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.documents [data-grip]::before {
+  content: '';
+  width: 10px;
+  height: 15px;
+  background: radial-gradient(currentColor 1.3px, transparent 1.5px) 0 0 / 5px
+    5px;
+  opacity: 0.65;
+}
+
+.documents [data-dragging] {
+  opacity: 0.55;
+}
+
+.documents [data-drop='before'] {
+  box-shadow: -3px 0 var(--accent);
+}
+
+.documents [data-drop='after'] {
+  box-shadow: 3px 0 var(--accent);
+}
+
+.documents textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
+  padding: 1rem;
+  border: 0;
+  background: var(--paper);
+  color: inherit;
+  font:
+    0.875rem/1.7 ui-monospace,
+    monospace;
+}
+
+.documents :focus-visible,
+.empty-files button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+
+.file-actions [role='status'] {
+  margin-inline: 0.5rem auto;
+}
+
+.file-actions button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+  background: transparent;
+}
+
+.empty-files {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  color: var(--accent);
+}
+
+@container (width < 24rem) {
+  .file-actions {
+    justify-content: space-between;
+  }
+
+  .file-actions [role='status'] {
+    flex-basis: 100%;
+  }
+
+  .documents [data-drop='before'] {
+    box-shadow: 0 -3px var(--accent);
+  }
+
+  .documents [data-drop='after'] {
+    box-shadow: 0 3px var(--accent);
+  }
+}
+
+@media (forced-colors: active) {
+  .documents [aria-selected='true'] {
+    border-color: Highlight;
+  }
+
+  .documents [data-grip]::before {
+    content: '⠿';
+    height: auto;
+  }
+}

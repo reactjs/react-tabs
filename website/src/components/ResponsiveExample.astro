@@ -1,0 +1,66 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import LiveExample from './LiveExample.tsx';
+import tabs from '../examples/responsive-tabs.jsx?raw';
+
+interface Props {
+  code: string;
+  title: string;
+}
+
+const { code, title } = Astro.props;
+const source = `${code}\n${tabs}`;
+const file = `import * as React from 'react';
+import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import './responsive.css';
+
+${source}
+export default Example;`;
+---
+
+<div class="preview">
+  <LiveExample code={`${source}\nrender(<Example />);`} client:visible>
+    <label>
+      <input type="checkbox" checked />
+      Narrow preview
+    </label>
+  </LiveExample>
+</div>
+<details>
+  <summary>Copy {title}</summary>
+  <Code code={file} lang="jsx" title={title} />
+</details>
+
+<style>
+  .preview :global(.live-example) {
+    container-type: inline-size;
+  }
+
+  label {
+    display: none;
+  }
+
+  @container (width >= 420px) {
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      margin-block-end: 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    input {
+      width: 1.125rem;
+      height: 1.125rem;
+      accent-color: var(--sl-color-text-accent);
+    }
+
+    .preview:has(label input:checked) :global(.responsive-tabs) {
+      max-inline-size: 320px;
+      margin-inline: auto;
+    }
+  }
+</style>
