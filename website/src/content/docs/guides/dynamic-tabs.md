@@ -50,6 +50,8 @@ export default function Documents() {
 
 Here the file names are unique and fixed. For renameable files use a separate ID. Keep the close button outside the tab so it has its own keyboard stop.
 
+Try the [document editor](../../examples/documents/) to close individual tabs with × or Delete and reorder them by dragging or using the move buttons.
+
 ## When a key disappears
 
 **Uncontrolled groups** select the first enabled pair in tab order if the initial or selected key has no match. If no enabled pair exists, the group waits for one. Adding the missing pair later leaves an already recovered selection alone.
