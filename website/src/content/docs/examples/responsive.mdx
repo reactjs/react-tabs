@@ -1,0 +1,46 @@
+---
+title: Responsive tabs
+description: Switch from tabs to a dropdown or an accordion in narrow containers while keeping the selected section.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ResponsiveExample from '../../../components/ResponsiveExample.astro';
+import dropdown from '../../../examples/dropdown.jsx?raw';
+import accordion from '../../../examples/accordion.jsx?raw';
+import '../../../examples/responsive.css';
+import css from '../../../examples/responsive.css?raw';
+
+When space runs out, you can [wrap or scroll the tabs](../scrollable/) or switch to a different control. Both examples below show tabs when the group has at least 420 pixels of space.
+
+On wider screens, **Narrow preview** limits the example to 320 pixels. Clear the checkbox to give it the full width.
+
+<noscript>Enable JavaScript to run the examples and edit their source.</noscript>
+
+## Tabs to dropdown
+
+Choose **Bike** in the dropdown, then turn off **Narrow preview**. Bike is now the selected tab. Use the arrow keys to select **Walking** and switch back.
+
+<ResponsiveExample code={dropdown} title="Directions.jsx" />
+
+The native `select` lists every route and uses the device’s own picker. The description updates in a polite live region so a screen reader can announce it while focus stays on the dropdown.
+
+## Tabs to accordion
+
+Open **Lockers**. The previous section closes and the locker location appears below the heading. Switch to tabs and back to check that Lockers stays open.
+
+<ResponsiveExample code={accordion} title="Visit.jsx" />
+
+Each heading contains a button. Press Tab to move between headings and Enter or Space to open one. The open section stays expanded until you choose another. Its button uses `aria-disabled` so it stays focusable and communicates that it cannot collapse.
+
+## Use these examples
+
+Copy either JSX file and save the shared styles next to it. The styles import [Underline](../../styling/underline/) for the wide layout.
+
+<details>
+  <summary>Copy responsive.css</summary>
+  <Code code={css} lang="css" title="responsive.css" />
+</details>
+
+The local `ResponsiveTabs` component uses a `ResizeObserver` to measure the container. Change `420` to suit your labels. Only one layout is mounted at a time. If focus was inside the group, it moves to the selected control in the new layout.
+
+Both layouts read the same [controlled selection](../../guides/selection/#control-the-active-panel). Changing layouts unmounts the previous content, so keep any state you want to preserve, such as a form draft, above the switch.
