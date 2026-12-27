@@ -33,5 +33,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          comment-report: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
           hide-files: '*.{js,css}.map'
           display-size: uncompressed, gzip
