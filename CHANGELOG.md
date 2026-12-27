@@ -1,5 +1,11 @@
 # react-tabs
 
+## 7.0.0-rc.2
+
+### Patch Changes
+
+- [#655](https://github.com/reactjs/react-tabs/pull/655) [`cef7068`](https://github.com/reactjs/react-tabs/commit/cef70687e5533e83887591ce2d4e5de27ac980ea) Thanks [@berktugates](https://github.com/berktugates)! - Restore keyboard focus to the first enabled tab when a focused tab is removed and a controlled group has no matching selected key. This does not change selection or call `onSelect`.
+
 ## 7.0.0-rc.1
 
 ### Major Changes

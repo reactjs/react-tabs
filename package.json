@@ -1,6 +1,6 @@
 {
   "name": "react-tabs",
-  "version": "7.0.0-rc.1",
+  "version": "7.0.0-rc.2",
   "description": "An accessible and easy tab component for ReactJS",
   "type": "module",
   "types": "./esm/index.d.ts",
