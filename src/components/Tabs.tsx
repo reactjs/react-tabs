@@ -155,15 +155,16 @@ const Tabs = (props: TabsProps) => {
       const collection = getTabCollection(root);
       const entries = getTabEntries(collection);
       entriesRef.current = entries;
+      const requestedTab = entries.find(({ key }) => key === requestedKey);
+      const fallbackTab = requestedTab
+        ? undefined
+        : entries.find(({ disabled }) => !disabled);
       const focused = lastFocusedTabRef.current;
       // A focused disabled tab can disappear without changing selection.
       if (focused && !root.contains(focused)) {
         setFocusedDisabledKey(undefined);
         const replacement =
-          entries.find(({ key }) => key === requestedKey) ??
-          (isControlled
-            ? entries.find(({ disabled }) => !disabled)
-            : undefined);
+          requestedTab ?? (isControlled ? fallbackTab : undefined);
         replacement?.node.focus();
       }
       if (process.env.NODE_ENV !== 'production') {
@@ -175,11 +176,11 @@ const Tabs = (props: TabsProps) => {
         }
         reportedProblemsRef.current = problems;
       }
-      if (entries.some(({ key }) => key === requestedKey)) {
+      if (requestedTab) {
         if (missing) setMissing(undefined);
         return;
       }
-      const firstEnabled = entries.find(({ disabled }) => !disabled)?.key;
+      const firstEnabled = fallbackTab?.key;
       if (!isControlled && firstEnabled !== undefined) {
         pendingRecoveryRef.current = {
           key: firstEnabled,
