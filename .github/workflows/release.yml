@@ -13,8 +13,7 @@ jobs:
       group: release
       cancel-in-progress: false
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
       id-token: write
 
     steps:
@@ -38,4 +37,5 @@ jobs:
       - name: Version or publish
         uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
+          github-token: ${{ secrets.CHANGESETS_TOKEN }}
           publish-script: pnpm exec changeset publish
