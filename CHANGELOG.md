@@ -1,5 +1,11 @@
 # react-tabs
 
+## 7.0.0-rc.3
+
+### Patch Changes
+
+- [#658](https://github.com/reactjs/react-tabs/pull/658) [`9547967`](https://github.com/reactjs/react-tabs/commit/9547967a3569bf3ae6f27ced87954a64f2b12582) Thanks [@Klimptoon](https://github.com/Klimptoon)! - Respect empty group-level selected and disabled class names instead of falling back to individual tab and panel state classes.
+
 ## 7.0.0-rc.2
 
 ### Patch Changes
