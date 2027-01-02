@@ -27,8 +27,8 @@ const Tab = ({
       {...attributes}
       type="button"
       className={cx(className ?? DEFAULT_CLASS, {
-        [group?.selectedTabClassName || selectedClassName]: selected,
-        [group?.disabledTabClassName || disabledClassName]: disabled,
+        [group?.selectedTabClassName ?? selectedClassName]: selected,
+        [group?.disabledTabClassName ?? disabledClassName]: disabled,
       })}
       role="tab"
       id={tabId ?? ownId}

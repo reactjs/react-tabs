@@ -23,7 +23,7 @@ const TabPanel = ({
     <div
       {...attributes}
       className={cx(className ?? DEFAULT_CLASS, {
-        [group?.selectedTabPanelClassName || selectedClassName]: selected,
+        [group?.selectedTabPanelClassName ?? selectedClassName]: selected,
       })}
       role="tabpanel"
       hidden={!selected || hidden}
